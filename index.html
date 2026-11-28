@@ -108,6 +108,27 @@
       box-shadow: 0 24px 55px -15px rgba(112, 65, 184, 0.48), inset 0 1px 0 0 rgba(167, 139, 250, 0.22);
     }
     .progress-bar-sweep { position: relative; overflow: hidden; }
+    @keyframes liquidVert1 {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+    @keyframes liquidVert2 {
+      0% { transform: translateY(-50%); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes liquidSurge {
+      0%, 100% { transform: scaleX(0.985); }
+      50% { transform: scaleX(1.018); }
+    }
+    @keyframes bubbleDrift {
+      0% { transform: translateX(-12px) scale(0.7); opacity: 0; }
+      25% { opacity: 0.85; }
+      100% { transform: translateX(48px) scale(1.15); opacity: 0; }
+    }
+    .liquid-vert-1 { animation: liquidVert1 2.2s linear infinite; will-change: transform; }
+    .liquid-vert-2 { animation: liquidVert2 3.4s linear infinite; will-change: transform; }
+    .liquid-surge { animation: liquidSurge 2.8s ease-in-out infinite; transform-origin: left center; will-change: transform; }
+    .liquid-bubble { animation: bubbleDrift 2.6s ease-out infinite; will-change: transform, opacity; }
     .progress-bar-sweep::after {
       content: "";
       position: absolute;
@@ -201,6 +222,40 @@
             </span>
           </span>
         </h1>
+        <!-- 75.0% Sloshing Green Liquid Meter (Full-Height Left-to-Right Fill) -->
+        <div class="max-w-md space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-mono">
+            <span class="text-[#AAA3B5] uppercase tracking-wider">Decided Win Rate Meter</span>
+            <span class="text-emerald-400 font-bold">75.0% (18–6–1)</span>
+          </div>
+          <div class="relative h-10 w-full rounded-full bg-[#07050D] border border-emerald-500/40 overflow-hidden shadow-[inset_0_3px_14px_rgba(0,0,0,0.95),0_0_24px_-6px_rgba(16,185,129,0.5)]">
+            <!-- Full-Height Liquid Column Filling 75.0% Left-to-Right -->
+            <div class="liquid-surge relative h-full" style="width: 75%;">
+              <!-- Solid Glowing Emerald Core -->
+              <div class="absolute inset-y-0 left-0 right-3 bg-gradient-to-r from-emerald-700 via-emerald-500 to-emerald-400"></div>
+              <!-- Vertical Sloshing Liquid Meniscus Edge (Back Wave) -->
+              <svg class="liquid-vert-2 absolute top-0 -right-1 w-6 h-[200%] text-teal-300/65" viewBox="0 0 24 200" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0,0 L12,0 C20,16 4,34 12,50 C20,66 4,84 12,100 C20,116 4,134 12,150 C20,166 4,184 12,200 L0,200 Z"/>
+              </svg>
+              <!-- Vertical Sloshing Liquid Meniscus Edge (Front Wave) -->
+              <svg class="liquid-vert-1 absolute top-0 right-0 w-5 h-[200%] text-emerald-400" viewBox="0 0 24 200" preserveAspectRatio="none">
+                <path fill="currentColor" d="M0,0 L10,0 C2,16 18,34 10,50 C2,66 18,84 10,100 C2,116 18,134 10,150 C2,166 18,184 10,200 L0,200 Z"/>
+              </svg>
+              <!-- Flowing Micro-Bubbles -->
+              <span class="liquid-bubble absolute top-2 left-[18%] w-1.5 h-1.5 rounded-full bg-emerald-100/75"></span>
+              <span class="liquid-bubble absolute bottom-2 left-[42%] w-1 h-1 rounded-full bg-teal-100/80" style="animation-delay: -0.8s; animation-duration: 2.1s;"></span>
+              <span class="liquid-bubble absolute top-3.5 left-[65%] w-2 h-2 rounded-full bg-emerald-100/60" style="animation-delay: -1.5s; animation-duration: 2.9s;"></span>
+              <span class="liquid-bubble absolute bottom-2.5 left-[78%] w-1 h-1 rounded-full bg-white/80" style="animation-delay: -2.1s; animation-duration: 2.3s;"></span>
+            </div>
+            <!-- Top Glass Tube Highlight -->
+            <div class="absolute inset-x-3 top-1 h-1.5 rounded-full bg-gradient-to-r from-white/25 via-white/10 to-white/20 pointer-events-none"></div>
+            <!-- Label Overlay -->
+            <div class="absolute inset-0 flex items-center justify-between px-4 text-xs font-mono font-extrabold pointer-events-none">
+              <span class="text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] tracking-wide">75.0% WIN RATE</span>
+              <span class="text-[#AAA3B5] text-[11px]">75 / 100</span>
+            </div>
+          </div>
+        </div>
         <p class="text-base sm:text-lg text-[#AAA3B5] max-w-2xl leading-relaxed">
           MMA Math Predictions pairs an independent fighter-level model (<strong class="text-[#F5F3F8] font-semibold">Engine v5.1</strong>) with 1,000-run bout simulations to publish pre-fight probabilities and disciplined +EV spots—audited publicly on our Road to 100 Fights.
         </p>
