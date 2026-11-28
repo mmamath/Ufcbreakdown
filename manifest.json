@@ -1,0 +1,25 @@
+{
+  "name": "MMA Math Predictions \u00b7 Engine v5.1",
+  "short_name": "MMA Math",
+  "description": "Quantitative UFC predictions, 1,000-run Monte Carlo simulations, and 78-fighter analytics powered by Engine v5.1.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#100D19",
+  "theme_color": "#7041B8",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
