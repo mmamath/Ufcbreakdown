@@ -99,7 +99,7 @@
       </div>
     </a>
     <nav class="max-lg:hidden lg:flex items-center gap-1">
-                        <a href="index.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Home</a>
+                              <a href="index.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Home</a>
       <a href="next-card.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Next Card</a>
       <a href="fighters.html" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[#7041B8] text-[#F5F3F8] whitespace-nowrap">Fighters <span class="ml-1 px-1 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40">BETA</span></a>
       <a href="tools.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Quant Tools</a>
@@ -118,7 +118,7 @@
     </button>
   </div>
   <div id="mobile-nav" class="hidden lg:hidden border-t border-[#332941] bg-[#100D19] px-4 py-3 space-y-1">
-                <a href="index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Home</a>
+                    <a href="index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Home</a>
     <a href="next-card.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Next Card</a>
     <a href="fighters.html" class="block px-3 py-2 rounded-md text-sm font-semibold bg-[#7041B8] text-[#F5F3F8]">Fighters <span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40">BETA</span></a>
     <a href="tools.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Quant Tools</a>
@@ -311,55 +311,6 @@ let currentFilter = "ALL";
 function renderDirectory() {
   const app = document.getElementById("fighters-app");
   const meta = window.FIGHTERS_DB.meta;
-  const mb = f.method_breakdown || {
-    ko_for: 0, ko_against: 0, sub_for: 0, sub_against: 0, dec_for: 0, dec_against: 0,
-    ko_rounds_for: { R1: 0, R2: 0, R3: 0, R4: 0, R5: 0 },
-    ko_rounds_against: { R1: 0, R2: 0, R3: 0, R4: 0, R5: 0 }
-  };
-  const fullRec = f.full_record || [];
-  const fullRecHtml = fullRec.length
-    ? fullRec.map(b => {
-        const r = String(b.res || "").toUpperCase();
-        const rCls = r === "W"
-          ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-          : (r === "L"
-            ? "bg-rose-500/20 text-rose-300 border-rose-500/40"
-            : "bg-amber-500/20 text-amber-300 border-amber-500/40");
-        const rndTxt = b.round ? ("R" + b.round + (b.time ? " · " + b.time : "")) : (b.time || "");
-        return `
-          <div class="bg-[#100D19] border border-[#332941] rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="flex items-start sm:items-center gap-2.5 min-w-0">
-              <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold border ${rCls} shrink-0">${esc(r)}</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${promoBadgeCls(b.promo)} shrink-0">${esc(b.promo || "PRO")}</span>
-              <div class="min-w-0">
-                <div class="text-xs font-semibold text-[#F5F3F8] truncate">vs. ${esc(b.opp)}</div>
-                <div class="text-[11px] text-[#AAA3B5] truncate">${esc(b.method)}${rndTxt ? " (" + esc(rndTxt) + ")" : ""}</div>
-              </div>
-            </div>
-            <div class="text-left sm:text-right shrink-0 pl-8 sm:pl-0">
-              <div class="text-[11px] text-[#F5F3F8]/90 truncate max-w-[260px]">${esc(b.event || "")}</div>
-              <div class="text-[10px] font-mono text-[#AAA3B5]">${esc(b.date || "")}</div>
-            </div>
-          </div>
-        `;
-      }).join("")
-    : `<div class="text-xs text-[#AAA3B5]">Full fight log unavailable.</div>`;
-
-  const koRoundCells = ["R1", "R2", "R3", "R4", "R5"].map(rk => {
-    const wf = (mb.ko_rounds_for && mb.ko_rounds_for[rk]) || 0;
-    const wa = (mb.ko_rounds_against && mb.ko_rounds_against[rk]) || 0;
-    return `
-      <div class="bg-[#100D19] border border-[#332941] rounded-xl p-3 text-center space-y-1">
-        <div class="text-[10px] font-mono uppercase text-[#AAA3B5]">${rk} KO/TKO</div>
-        <div class="flex items-center justify-center gap-2 font-mono text-xs font-bold">
-          <span class="text-emerald-300" title="KOs For">${wf} For</span>
-          <span class="text-[#332941]">/</span>
-          <span class="text-rose-300" title="KOs Against">${wa} Ag</span>
-        </div>
-      </div>
-    `;
-  }).join("");
-
   app.innerHTML = `
     <section class="bg-gradient-to-br from-[#171321] via-[#171321] to-[#211735] border border-[#332941] rounded-2xl p-6 sm:p-8 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-4">
@@ -582,6 +533,55 @@ function renderProfile(f) {
           <div class="text-[11px] font-mono text-[#AAA3B5]">Model Pick: <span class="text-[#F5F3F8]">${esc(h.predDetail)}</span> · Outcome: <span class="text-[#F5F3F8]">${esc(h.resultDetail)}</span></div>
         </div>
         <a href="${esc(h.href)}" class="px-3 py-1.5 rounded-lg bg-[#211735] hover:bg-[#7041B8] border border-[#332941] text-xs font-semibold text-[#F5F3F8] shrink-0 self-start sm:self-center transition">View Card →</a>
+      </div>
+    `;
+  }).join("");
+
+  const mb = f.method_breakdown || {
+    ko_for: 0, ko_against: 0, sub_for: 0, sub_against: 0, dec_for: 0, dec_against: 0,
+    ko_rounds_for: { R1: 0, R2: 0, R3: 0, R4: 0, R5: 0 },
+    ko_rounds_against: { R1: 0, R2: 0, R3: 0, R4: 0, R5: 0 }
+  };
+  const fullRec = f.full_record || [];
+  const fullRecHtml = fullRec.length
+    ? fullRec.map(b => {
+        const r = String(b.res || "").toUpperCase();
+        const rCls = r === "W"
+          ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+          : (r === "L"
+            ? "bg-rose-500/20 text-rose-300 border-rose-500/40"
+            : "bg-amber-500/20 text-amber-300 border-amber-500/40");
+        const rndTxt = b.round ? ("R" + b.round + (b.time ? " · " + b.time : "")) : (b.time || "");
+        return `
+          <div class="bg-[#100D19] border border-[#332941] rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold border ${rCls} shrink-0">${esc(r)}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${promoBadgeCls(b.promo)} shrink-0">${esc(b.promo || "PRO")}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-[#F5F3F8] truncate">vs. ${esc(b.opp)}</div>
+                <div class="text-[11px] text-[#AAA3B5] truncate">${esc(b.method)}${rndTxt ? " (" + esc(rndTxt) + ")" : ""}</div>
+              </div>
+            </div>
+            <div class="text-left sm:text-right shrink-0 pl-8 sm:pl-0">
+              <div class="text-[11px] text-[#F5F3F8]/90 truncate max-w-[260px]">${esc(b.event || "")}</div>
+              <div class="text-[10px] font-mono text-[#AAA3B5]">${esc(b.date || "")}</div>
+            </div>
+          </div>
+        `;
+      }).join("")
+    : `<div class="text-xs text-[#AAA3B5]">Full fight log unavailable.</div>`;
+
+  const koRoundCells = ["R1", "R2", "R3", "R4", "R5"].map(rk => {
+    const wf = (mb.ko_rounds_for && mb.ko_rounds_for[rk]) || 0;
+    const wa = (mb.ko_rounds_against && mb.ko_rounds_against[rk]) || 0;
+    return `
+      <div class="bg-[#100D19] border border-[#332941] rounded-xl p-3 text-center space-y-1">
+        <div class="text-[10px] font-mono uppercase text-[#AAA3B5]">${rk} KO/TKO</div>
+        <div class="flex items-center justify-center gap-2 font-mono text-xs font-bold">
+          <span class="text-emerald-300" title="KOs For">${wf} For</span>
+          <span class="text-[#332941]">/</span>
+          <span class="text-rose-300" title="KOs Against">${wa} Ag</span>
+        </div>
       </div>
     `;
   }).join("");
