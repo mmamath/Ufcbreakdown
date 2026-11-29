@@ -41,6 +41,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="MMA Math"/>
   <link rel="apple-touch-icon" href="./apple-touch-icon.png"/>
+  <style id="mma-a11y-style">
+    :focus-visible { outline: 2px solid #A78BFA; outline-offset: 2px; border-radius: 4px; }
+    .bar-fill { transition: width 420ms cubic-bezier(.22,1,.36,1); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
 <body class="bg-[#100D19] text-[#F5F3F8] min-h-screen flex flex-col">
 
@@ -62,7 +69,7 @@
       </div>
     </a>
     <nav class="max-lg:hidden lg:flex items-center gap-1">
-                                                <a href="index.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Home</a>
+                                                      <a href="index.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Home</a>
       <a href="next-card.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Next Card</a>
       <a href="fighters.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Fighters <span class="ml-1 px-1 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40">BETA</span></a>
       <a href="tools.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Quant Tools</a>
@@ -81,7 +88,7 @@
     </button>
   </div>
   <div id="mobile-nav" class="hidden lg:hidden border-t border-[#332941] bg-[#100D19] px-4 py-3 space-y-1">
-                                <a href="index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Home</a>
+                                    <a href="index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Home</a>
     <a href="next-card.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Next Card</a>
     <a href="fighters.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Fighters <span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40">BETA</span></a>
     <a href="tools.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Quant Tools</a>
@@ -627,6 +634,16 @@ function toggleAll(open) {
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function() {
+    let hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener("controllerchange", function() {
+      if (!hadController) { hadController = true; return; }
+      if (document.getElementById("pwa-update-toast")) return;
+      const t = document.createElement("div");
+      t.id = "pwa-update-toast";
+      t.className = "fixed bottom-4 right-4 z-[80] bg-[#171321] border border-[#7041B8] text-[#F5F3F8] rounded-xl px-4 py-3 shadow-2xl flex items-center gap-3 text-xs";
+      t.innerHTML = '<span>New Engine v5.1 update ready.</span><button type="button" onclick="window.location.reload()" class="min-h-[36px] px-3 py-1 rounded-lg bg-[#7041B8] hover:bg-[#8252CE] font-bold text-[#F5F3F8]">Refresh</button>';
+      document.body.appendChild(t);
+    });
     navigator.serviceWorker.register("./sw.js").catch(function() {});
   });
 }

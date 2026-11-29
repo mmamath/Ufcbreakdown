@@ -93,6 +93,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="MMA Math"/>
   <link rel="apple-touch-icon" href="./apple-touch-icon.png"/>
+  <style id="mma-a11y-style">
+    :focus-visible { outline: 2px solid #A78BFA; outline-offset: 2px; border-radius: 4px; }
+    .bar-fill { transition: width 420ms cubic-bezier(.22,1,.36,1); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
 <body class="bg-[#100D19] text-[#F5F3F8] antialiased min-h-screen flex flex-col">
 <header class="sticky top-0 z-50 bg-[#100D19] border-b border-[#332941]">
@@ -105,7 +112,7 @@
       </div>
     </a>
     <nav class="max-lg:hidden lg:flex items-center gap-1">
-                                                <a href="index.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Home</a>
+                                                      <a href="index.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Home</a>
       <a href="next-card.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Next Card</a>
       <a href="fighters.html" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[#7041B8] text-[#F5F3F8] whitespace-nowrap">Fighters <span class="ml-1 px-1 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40">BETA</span></a>
       <a href="tools.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Quant Tools</a>
@@ -124,7 +131,7 @@
     </button>
   </div>
   <div id="mobile-nav" class="hidden lg:hidden border-t border-[#332941] bg-[#100D19] px-4 py-3 space-y-1">
-                                <a href="index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Home</a>
+                                    <a href="index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Home</a>
     <a href="next-card.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Next Card</a>
     <a href="fighters.html" class="block px-3 py-2 rounded-md text-sm font-semibold bg-[#7041B8] text-[#F5F3F8]">Fighters <span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40">BETA</span></a>
     <a href="tools.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Quant Tools</a>
@@ -346,7 +353,7 @@ function renderDirectory() {
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-2 max-w-2xl">
           <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#7041B8]/20 border border-[#7041B8]/40 text-[11px] font-mono text-[#A78BFA]">
-            <span>ENGINE v5.1 FIGHTER DATABASE</span><span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold">BETA</span>
+            <span>ENGINE v5.1 FIGHTER DATABASE</span><span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold">BETA</span></div><div class="pt-1"><a href="fighters.html?compare=israel-adesanya,shara-magomedov" class="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#7041B8] hover:bg-[#8252CE] text-xs font-bold text-[#F5F3F8] transition">⇄ Head-to-Head Fighter Compare →</a>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F5F3F8]">Fighter Profiles &amp; Engine Track Record</h1>
           <p class="text-sm text-[#AAA3B5]">
@@ -636,9 +643,12 @@ function renderProfile(f) {
   app.innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-3">
       <a href="fighters.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A78BFA] hover:text-[#F5F3F8] transition">← All 78 Fighter Profiles</a>
-      <a href="${esc(f.bout_ref)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#211735] hover:bg-[#7041B8] border border-[#332941] text-xs font-semibold text-[#F5F3F8] transition">
-        ${f.event_type === "upcoming" ? "Open Bout on Next Card →" : "View in Fight Archive →"}
-      </a>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="fighters.html?compare=${encodeURIComponent(f.slug)},${encodeURIComponent((rec.history[0] && fightersById[rec.history[0].oppId]) ? fightersById[rec.history[0].oppId].slug : 'israel-adesanya')}" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#7041B8] hover:bg-[#8252CE] text-xs font-bold text-[#F5F3F8] transition">⇄ Compare H2H</a>
+        <a href="${esc(f.bout_ref)}" class="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#211735] hover:bg-[#7041B8] border border-[#332941] text-xs font-semibold text-[#F5F3F8] transition">
+          ${f.event_type === "upcoming" ? "Open Bout on Next Card →" : "View in Fight Archive →"}
+        </a>
+      </div>
     </div>
 
     <!-- Profile Hero -->
@@ -797,15 +807,386 @@ function renderProfile(f) {
   `;
 }
 
+
+const FIGHTERS_BY_SLUG = {};
+const FIGHTERS_BY_ID = {};
+(window.FIGHTERS_DB.fighters || []).forEach(f => {
+  const s = String(f.slug || "").toLowerCase().trim();
+  if (s) FIGHTERS_BY_SLUG[s] = f;
+  if (f.fighter_id) FIGHTERS_BY_ID[f.fighter_id] = f;
+});
+
+function sanitizeSlug(raw) {
+  const s = String(raw || "").toLowerCase().trim().replace(/[^a-z0-9-]/g, "");
+  return FIGHTERS_BY_SLUG[s] ? s : null;
+}
+
+function parseTdd(v) {
+  if (!v) return null;
+  const m = String(v).match(/(\d+)%\s*TDD/i);
+  return m ? parseFloat(m[1]) : null;
+}
+
+function locRank(loc) {
+  const map = { "A+": 9, "A": 8, "A-": 7, "B+": 6, "B": 5, "B-": 4, "C+": 3, "C": 2, "C-": 1 };
+  return map[loc] || 0;
+}
+
+function mirroredRow(label, rawA, rawB, maxVal, lowerIsBetter) {
+  const a = parseNum(rawA);
+  const b = parseNum(rawB);
+  const pctA = a !== null ? Math.min(100, Math.max(6, Math.round((a / maxVal) * 100))) : 0;
+  const pctB = b !== null ? Math.min(100, Math.max(6, Math.round((b / maxVal) * 100))) : 0;
+  let winA = false, winB = false;
+  if (a !== null && b !== null && a !== b) {
+    winA = lowerIsBetter ? (a < b) : (a > b);
+    winB = !winA;
+  }
+  const dispA = (rawA !== null && rawA !== undefined && rawA !== "") ? esc(rawA) : "N/A";
+  const dispB = (rawB !== null && rawB !== undefined && rawB !== "") ? esc(rawB) : "N/A";
+  return `
+    <div class="space-y-1.5">
+      <div class="grid grid-cols-3 items-center text-xs gap-1">
+        <div class="font-mono font-bold ${winA ? 'text-emerald-300' : 'text-[#F5F3F8]'}">${dispA}</div>
+        <div class="text-center text-[11px] font-semibold text-[#AAA3B5]">${esc(label)}</div>
+        <div class="text-right font-mono font-bold ${winB ? 'text-amber-300' : 'text-[#F5F3F8]'}">${dispB}</div>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5 items-center">
+        <div class="h-2.5 rounded-l-full bg-[#100D19] border border-[#332941] overflow-hidden flex justify-end">
+          <div class="bar-fill h-full rounded-l-full ${a !== null ? (winA ? 'bg-emerald-400' : 'bg-emerald-500/45') : 'bg-[#332941]'}" style="width:${a !== null ? pctA : 0}%"></div>
+        </div>
+        <div class="h-2.5 rounded-r-full bg-[#100D19] border border-[#332941] overflow-hidden flex justify-start">
+          <div class="bar-fill h-full rounded-r-full ${b !== null ? (winB ? 'bg-amber-400' : 'bg-amber-500/45') : 'bg-[#332941]'}" style="width:${b !== null ? pctB : 0}%"></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function heatCell(val, tone) {
+  if (!val) return `<span class="text-[#AAA3B5]/40 font-mono">0</span>`;
+  if (tone === "for") {
+    const cls = val >= 4 ? "bg-emerald-500/35 text-emerald-200 border-emerald-400/60" : "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
+    return `<span class="inline-block px-2 py-0.5 rounded border font-mono font-bold ${cls}">${val}</span>`;
+  }
+  const cls = val >= 3 ? "bg-rose-500/35 text-rose-200 border-rose-400/60" : "bg-rose-500/15 text-rose-300 border-rose-500/35";
+  return `<span class="inline-block px-2 py-0.5 rounded border font-mono font-bold ${cls}">${val}</span>`;
+}
+
+let cmpSlugA = "israel-adesanya";
+let cmpSlugB = "shara-magomedov";
+
+function renderCompareView(rawA, rawB) {
+  const sA = sanitizeSlug(rawA) || "israel-adesanya";
+  const sB = sanitizeSlug(rawB) || (sA === "shara-magomedov" ? "israel-adesanya" : "shara-magomedov");
+  cmpSlugA = sA;
+  cmpSlugB = sB;
+  const hadInvalid = Boolean((rawA && !sanitizeSlug(rawA)) || (rawB && !sanitizeSlug(rawB)));
+
+  const sorted = [...(window.FIGHTERS_DB.fighters || [])].sort((a, b) => a.name.localeCompare(b.name));
+  const opts = sorted.map(f => `<option value="${esc(f.slug)}">${esc(f.name)} (${esc(f.pro_record.display)}) · ${esc(f.weight_class)}</option>`).join("");
+  const presets = (window.FIGHTERS_DB.upcoming_bouts || []).map(b => {
+    const fa = FIGHTERS_BY_ID[b.fighter_a_id];
+    const fb = FIGHTERS_BY_ID[b.fighter_b_id];
+    if (!fa || !fb) return "";
+    const lbl = fa.name.split(" ").slice(-1)[0] + " vs " + fb.name.split(" ").slice(-1)[0];
+    return `<button type="button" onclick="pickComparePreset('${esc(fa.slug)}','${esc(fb.slug)}')" class="min-h-[44px] px-3 py-2 rounded-lg bg-[#100D19] hover:bg-[#7041B8]/30 border border-[#332941] hover:border-[#7041B8] text-xs font-semibold text-[#F5F3F8] whitespace-nowrap shrink-0 transition">#${b.num_id} ${esc(lbl)}</button>`;
+  }).join("");
+
+  const app = document.getElementById("fighters-app");
+  app.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a href="fighters.html" class="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-semibold text-[#A78BFA] hover:text-[#F5F3F8] transition">← All 78 Fighter Profiles</a>
+      <button type="button" id="cmp-copy-btn" onclick="copyCompareLink()" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#211735] hover:bg-[#7041B8] border border-[#332941] text-xs font-semibold text-[#F5F3F8] transition">Copy Matchup Link ↗</button>
+    </div>
+
+    <section class="bg-gradient-to-br from-[#171321] via-[#171321] to-[#211735] border border-[#332941] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-[#A78BFA]">Head-to-Head Analytics · 78 Fighters</div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#F5F3F8]">Fighter Comparison Tool</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="swapCompare()" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#100D19] hover:bg-[#211735] border border-[#332941] text-xs font-semibold text-[#F5F3F8] transition">⇄ Swap</button>
+          <button type="button" onclick="randomCompare()" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-[#100D19] hover:bg-[#211735] border border-[#332941] text-xs font-semibold text-[#A78BFA] hover:text-[#F5F3F8] transition">🎲 Random</button>
+        </div>
+      </div>
+
+      ${hadInvalid ? '<div class="bg-amber-500/10 border border-amber-500/40 rounded-xl px-3.5 py-2 text-xs text-amber-300">One or more fighter slugs in the URL were not found; loaded default matchup instead.</div>' : ''}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-[#100D19] border border-emerald-500/40 rounded-xl p-3">
+          <label for="cmp-sel-a" class="block text-[10px] font-mono uppercase tracking-wider text-emerald-300 mb-1.5">Fighter A (Left · Emerald)</label>
+          <select id="cmp-sel-a" onchange="onCompareSelect()" class="w-full min-h-[44px] bg-[#171321] border border-[#332941] focus:border-emerald-400 rounded-lg px-3 py-2 text-sm font-semibold text-[#F5F3F8] outline-none">${opts}</select>
+        </div>
+        <div class="bg-[#100D19] border border-amber-500/40 rounded-xl p-3">
+          <label for="cmp-sel-b" class="block text-[10px] font-mono uppercase tracking-wider text-amber-300 mb-1.5">Fighter B (Right · Amber)</label>
+          <select id="cmp-sel-b" onchange="onCompareSelect()" class="w-full min-h-[44px] bg-[#171321] border border-[#332941] focus:border-amber-400 rounded-lg px-3 py-2 text-sm font-semibold text-[#F5F3F8] outline-none">${opts}</select>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-[10px] font-mono uppercase tracking-wider text-[#AAA3B5]">1-Click UFC Riyadh Presets (Dec 5, 2026)</div>
+        <div class="flex gap-2 overflow-x-auto pb-1">${presets}</div>
+      </div>
+    </section>
+
+    <div id="cmp-body" class="space-y-6"></div>
+  `;
+  const selA = document.getElementById("cmp-sel-a");
+  const selB = document.getElementById("cmp-sel-b");
+  if (selA) selA.value = cmpSlugA;
+  if (selB) selB.value = cmpSlugB;
+  renderCompareBody();
+}
+
+function renderCompareBody() {
+  const root = document.getElementById("cmp-body");
+  if (!root) return;
+  const fa = FIGHTERS_BY_SLUG[cmpSlugA];
+  const fb = FIGHTERS_BY_SLUG[cmpSlugB];
+  if (!fa || !fb) {
+    root.innerHTML = `<div class="bg-[#171321] border border-rose-500/40 rounded-xl p-6 text-sm text-rose-300 text-center">Select two valid fighters from the roster to compare.</div>`;
+    return;
+  }
+  if (fa.slug === fb.slug) {
+    root.innerHTML = `<div class="bg-[#171321] border border-amber-500/40 rounded-xl p-6 text-sm text-amber-300 text-center">Select two <strong>different</strong> fighters to run a Head-to-Head comparison.</div>`;
+    return;
+  }
+  document.title = fa.name + " vs " + fb.name + " · Head-to-Head | MMA Math Predictions";
+
+  const rBout = (window.FIGHTERS_DB.upcoming_bouts || []).find(b =>
+    (b.fighter_a_id === fa.fighter_id && b.fighter_b_id === fb.fighter_id) ||
+    (b.fighter_a_id === fb.fighter_id && b.fighter_b_id === fa.fighter_id)
+  );
+  const engineBanner = rBout
+    ? `<div class="bg-gradient-to-r from-[#7041B8]/25 via-[#211735] to-[#7041B8]/25 border border-[#7041B8]/60 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-[#7041B8] text-[#F5F3F8] font-mono font-bold text-[10px]">UFC RIYADH · ${esc(rBout.card.toUpperCase())}</span>
+          <span class="text-[#F5F3F8] font-semibold">Engine v5.1 Pick: <strong class="text-emerald-300">${esc(rBout.predicted_winner_name)} (${rBout.prob}%)</strong></span>
+        </div>
+        <a href="next-card.html?bout=${rBout.num_id}" class="font-mono text-[#A78BFA] hover:text-[#F5F3F8] underline">Open Bout #${rBout.num_id} →</a>
+      </div>`
+    : `<div class="bg-[#171321] border border-[#332941] rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-[#AAA3B5]">Cross-Card / Dream Matchup Comparison</span>
+        <span class="font-mono text-[11px] text-[#A78BFA]">${esc(fa.weight_class)} vs ${esc(fb.weight_class)}</span>
+      </div>`;
+
+  const reachDiff = (fa.reach_in !== null && fb.reach_in !== null) ? (fa.reach_in - fb.reach_in) : null;
+  const ageDiff = (fa.age !== null && fb.age !== null) ? +(fa.age - fb.age).toFixed(1) : null;
+  const locDiff = locRank(fa.loc_grade) - locRank(fb.loc_grade);
+  const mbA = fa.method_breakdown || {};
+  const mbB = fb.method_breakdown || {};
+  const stA = fa.stats || {};
+  const stB = fb.stats || {};
+
+  const clashes = [];
+  ["R1","R2","R3","R4","R5"].forEach(rk => {
+    const aKoF = (mbA.ko_rounds_for && mbA.ko_rounds_for[rk]) || 0;
+    const bKoA = (mbB.ko_rounds_against && mbB.ko_rounds_against[rk]) || 0;
+    const bKoF = (mbB.ko_rounds_for && mbB.ko_rounds_for[rk]) || 0;
+    const aKoA = (mbA.ko_rounds_against && mbA.ko_rounds_against[rk]) || 0;
+    const aSubF = (mbA.sub_rounds_for && mbA.sub_rounds_for[rk]) || 0;
+    const bSubA = (mbB.sub_rounds_against && mbB.sub_rounds_against[rk]) || 0;
+    const bSubF = (mbB.sub_rounds_for && mbB.sub_rounds_for[rk]) || 0;
+    const aSubA = (mbA.sub_rounds_against && mbA.sub_rounds_against[rk]) || 0;
+    if (aKoF >= 2 && bKoA >= 1) clashes.push(`<span class="text-emerald-300 font-bold">${esc(fa.name)}</span> (${aKoF} ${rk} KOs) vs. <span class="text-rose-300">${esc(fb.name)}</span> (${bKoA} ${rk} KO loss${bKoA>1?'es':''})`);
+    if (bKoF >= 2 && aKoA >= 1) clashes.push(`<span class="text-amber-300 font-bold">${esc(fb.name)}</span> (${bKoF} ${rk} KOs) vs. <span class="text-rose-300">${esc(fa.name)}</span> (${aKoA} ${rk} KO loss${aKoA>1?'es':''})`);
+    if (aSubF >= 2 && bSubA >= 1) clashes.push(`<span class="text-emerald-300 font-bold">${esc(fa.name)}</span> (${aSubF} ${rk} Subs) vs. <span class="text-rose-300">${esc(fb.name)}</span> (${bSubA} ${rk} Sub loss${bSubA>1?'es':''})`);
+    if (bSubF >= 2 && aSubA >= 1) clashes.push(`<span class="text-amber-300 font-bold">${esc(fb.name)}</span> (${bSubF} ${rk} Subs) vs. <span class="text-rose-300">${esc(fa.name)}</span> (${aSubA} ${rk} Sub loss${aSubA>1?'es':''})`);
+  });
+
+  const clashHtml = clashes.length
+    ? `<div class="bg-rose-500/10 border border-rose-500/35 rounded-xl p-3.5 space-y-1.5">
+        <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300">🔥 Round Danger Clash Detected</div>
+        <ul class="space-y-1 text-xs text-[#F5F3F8]">${clashes.slice(0,4).map(c => `<li>• ${c}</li>`).join("")}</ul>
+      </div>`
+    : "";
+
+  const roundRows = ["R1","R2","R3","R4","R5"].map(rk => `
+    <tr class="border-t border-[#332941]/70 text-xs">
+      <td class="py-2 px-1.5 text-center">${heatCell((mbA.ko_rounds_for||{})[rk]||0, "for")} / ${heatCell((mbA.ko_rounds_against||{})[rk]||0, "ag")}</td>
+      <td class="py-2 px-1.5 text-center">${heatCell((mbA.sub_rounds_for||{})[rk]||0, "for")} / ${heatCell((mbA.sub_rounds_against||{})[rk]||0, "ag")}</td>
+      <td class="py-2 px-1.5 text-center font-mono font-black text-[#A78BFA] bg-[#100D19]">${rk}</td>
+      <td class="py-2 px-1.5 text-center">${heatCell((mbB.ko_rounds_for||{})[rk]||0, "for")} / ${heatCell((mbB.ko_rounds_against||{})[rk]||0, "ag")}</td>
+      <td class="py-2 px-1.5 text-center">${heatCell((mbB.sub_rounds_for||{})[rk]||0, "for")} / ${heatCell((mbB.sub_rounds_against||{})[rk]||0, "ag")}</td>
+    </tr>
+  `).join("");
+
+  root.innerHTML = `
+    ${engineBanner}
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-[#171321] border border-emerald-500/40 rounded-2xl p-5 flex items-center gap-4">
+        ${avatarTag(fa, "w-16 h-16 sm:w-20 sm:h-20")}
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-lg sm:text-xl font-black text-[#F5F3F8] truncate">${esc(fa.name)}</h2>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${locBadgeCls(fa.loc_grade)}">LoC ${esc(fa.loc_grade)}</span>
+          </div>
+          <div class="text-xs font-mono text-emerald-300 font-bold">${esc(fa.pro_record.display)} · <span class="text-[#AAA3B5] font-normal">${esc(fa.stance)}</span></div>
+          <div class="text-[11px] text-[#AAA3B5] truncate">${esc(fa.height)} · ${fa.reach_in !== null ? fa.reach_in + '"' : 'N/A'} Reach · Age ${fa.age !== null ? fa.age : 'N/A'}</div>
+          <a href="fighters.html?fighter=${encodeURIComponent(fa.slug)}" class="inline-block text-[11px] font-semibold text-[#A78BFA] hover:underline pt-0.5">Full Profile &amp; Pro Record →</a>
+        </div>
+      </div>
+
+      <div class="bg-[#171321] border border-amber-500/40 rounded-2xl p-5 flex items-center gap-4 md:flex-row-reverse md:text-right">
+        ${avatarTag(fb, "w-16 h-16 sm:w-20 sm:h-20")}
+        <div class="min-w-0 flex-1 space-y-1">
+          <div class="flex items-center gap-2 flex-wrap md:justify-end">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${locBadgeCls(fb.loc_grade)}">LoC ${esc(fb.loc_grade)}</span>
+            <h2 class="text-lg sm:text-xl font-black text-[#F5F3F8] truncate">${esc(fb.name)}</h2>
+          </div>
+          <div class="text-xs font-mono text-amber-300 font-bold">${esc(fb.pro_record.display)} · <span class="text-[#AAA3B5] font-normal">${esc(fb.stance)}</span></div>
+          <div class="text-[11px] text-[#AAA3B5] truncate">${esc(fb.height)} · ${fb.reach_in !== null ? fb.reach_in + '"' : 'N/A'} Reach · Age ${fb.age !== null ? fb.age : 'N/A'}</div>
+          <a href="fighters.html?fighter=${encodeURIComponent(fb.slug)}" class="inline-block text-[11px] font-semibold text-[#A78BFA] hover:underline pt-0.5">Full Profile &amp; Pro Record →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+      <div class="bg-[#171321] border border-[#332941] rounded-xl p-3.5 text-center">
+        <div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Reach Advantage</div>
+        <div class="font-bold text-sm mt-0.5 ${reachDiff > 0 ? 'text-emerald-300' : (reachDiff < 0 ? 'text-amber-300' : 'text-[#F5F3F8]')}">
+          ${reachDiff === null ? 'N/A' : (reachDiff === 0 ? 'Even' : (reachDiff > 0 ? esc(fa.name.split(' ').slice(-1)[0]) + ' +' + reachDiff.toFixed(1).replace(/\.0$/,'') + '"' : esc(fb.name.split(' ').slice(-1)[0]) + ' +' + Math.abs(reachDiff).toFixed(1).replace(/\.0$/,'') + '"'))}
+        </div>
+      </div>
+      <div class="bg-[#171321] border border-[#332941] rounded-xl p-3.5 text-center">
+        <div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Youth Advantage</div>
+        <div class="font-bold text-sm mt-0.5 ${ageDiff < 0 ? 'text-emerald-300' : (ageDiff > 0 ? 'text-amber-300' : 'text-[#F5F3F8]')}">
+          ${ageDiff === null ? 'N/A' : (ageDiff === 0 ? 'Same Age' : (ageDiff < 0 ? esc(fa.name.split(' ').slice(-1)[0]) + ' (' + Math.abs(ageDiff) + 'y younger)' : esc(fb.name.split(' ').slice(-1)[0]) + ' (' + Math.abs(ageDiff) + 'y younger)'))}
+        </div>
+      </div>
+      <div class="bg-[#171321] border border-[#332941] rounded-xl p-3.5 text-center">
+        <div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Level of Competition (LoC)</div>
+        <div class="font-bold text-sm mt-0.5 ${locDiff > 0 ? 'text-emerald-300' : (locDiff < 0 ? 'text-amber-300' : 'text-[#F5F3F8]')}">
+          ${locDiff === 0 ? ('Even (' + esc(fa.loc_grade) + ')') : (locDiff > 0 ? esc(fa.name.split(' ').slice(-1)[0]) + ' (' + esc(fa.loc_grade) + ' vs ' + esc(fb.loc_grade) + ')' : esc(fb.name.split(' ').slice(-1)[0]) + ' (' + esc(fb.loc_grade) + ' vs ' + esc(fa.loc_grade) + ')')}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#171321] border border-[#332941] rounded-2xl p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between text-xs gap-2">
+        <span class="font-bold text-emerald-300 truncate">${esc(fa.name)}</span>
+        <span class="text-[11px] font-mono uppercase tracking-wider text-[#A78BFA] shrink-0">Mirrored UFCStats</span>
+        <span class="font-bold text-amber-300 truncate text-right">${esc(fb.name)}</span>
+      </div>
+      <div class="space-y-3.5">
+        ${mirroredRow("Strikes Landed / Min (SLpM)", stA.slpm, stB.slpm, 8.5, false)}
+        ${mirroredRow("Strikes Absorbed / Min (lower better)", stA.sapm, stB.sapm, 8.5, true)}
+        ${mirroredRow("Striking Defense", stA.str_def, stB.str_def, 100, false)}
+        ${mirroredRow("Takedowns / 15m", parseNum(stA.td_tdd), parseNum(stB.td_tdd), 5.0, false)}
+        ${mirroredRow("Takedown Defense %", parseTdd(stA.td_tdd) !== null ? parseTdd(stA.td_tdd) + "%" : null, parseTdd(stB.td_tdd) !== null ? parseTdd(stB.td_tdd) + "%" : null, 100, false)}
+      </div>
+    </section>
+
+    <section class="bg-[#171321] border border-[#332941] rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[#A78BFA]">Career Finish Splits &amp; R1–R5 Danger Grid</h2>
+        <span class="text-[11px] font-mono text-[#AAA3B5]">Green = For · Red = Against</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="bg-[#100D19] border border-[#332941] rounded-xl p-3.5 flex items-center justify-between">
+          <div class="font-mono"><span class="text-emerald-300 font-bold">${mbA.ko_for ?? "N/A"}</span> / <span class="text-rose-300 font-bold">${mbA.ko_against ?? "N/A"}</span></div>
+          <div class="text-[10px] font-mono uppercase text-[#AAA3B5]">KO / TKO</div>
+          <div class="font-mono"><span class="text-emerald-300 font-bold">${mbB.ko_for ?? "N/A"}</span> / <span class="text-rose-300 font-bold">${mbB.ko_against ?? "N/A"}</span></div>
+        </div>
+        <div class="bg-[#100D19] border border-[#332941] rounded-xl p-3.5 flex items-center justify-between">
+          <div class="font-mono"><span class="text-emerald-300 font-bold">${mbA.sub_for ?? "N/A"}</span> / <span class="text-rose-300 font-bold">${mbA.sub_against ?? "N/A"}</span></div>
+          <div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Submissions</div>
+          <div class="font-mono"><span class="text-emerald-300 font-bold">${mbB.sub_for ?? "N/A"}</span> / <span class="text-rose-300 font-bold">${mbB.sub_against ?? "N/A"}</span></div>
+        </div>
+        <div class="bg-[#100D19] border border-[#332941] rounded-xl p-3.5 flex items-center justify-between">
+          <div class="font-mono"><span class="text-emerald-300 font-bold">${mbA.dec_for ?? "N/A"}</span> / <span class="text-rose-300 font-bold">${mbA.dec_against ?? "N/A"}</span></div>
+          <div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Decisions</div>
+          <div class="font-mono"><span class="text-emerald-300 font-bold">${mbB.dec_for ?? "N/A"}</span> / <span class="text-rose-300 font-bold">${mbB.dec_against ?? "N/A"}</span></div>
+        </div>
+      </div>
+
+      ${clashHtml}
+
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-center">
+          <thead>
+            <tr class="text-[10px] font-mono uppercase text-[#AAA3B5] border-b border-[#332941]">
+              <th class="py-2 px-1.5 text-emerald-300">${esc(fa.name.split(' ').slice(-1)[0])} KO (F/A)</th>
+              <th class="py-2 px-1.5 text-emerald-300">${esc(fa.name.split(' ').slice(-1)[0])} SUB (F/A)</th>
+              <th class="py-2 px-1.5 bg-[#100D19] text-[#F5F3F8]">RND</th>
+              <th class="py-2 px-1.5 text-amber-300">${esc(fb.name.split(' ').slice(-1)[0])} KO (F/A)</th>
+              <th class="py-2 px-1.5 text-amber-300">${esc(fb.name.split(' ').slice(-1)[0])} SUB (F/A)</th>
+            </tr>
+          </thead>
+          <tbody>${roundRows}</tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function pickComparePreset(a, b) {
+  cmpSlugA = sanitizeSlug(a) || cmpSlugA;
+  cmpSlugB = sanitizeSlug(b) || cmpSlugB;
+  const selA = document.getElementById("cmp-sel-a");
+  const selB = document.getElementById("cmp-sel-b");
+  if (selA) selA.value = cmpSlugA;
+  if (selB) selB.value = cmpSlugB;
+  renderCompareBody();
+}
+
+function onCompareSelect() {
+  const selA = document.getElementById("cmp-sel-a");
+  const selB = document.getElementById("cmp-sel-b");
+  if (selA) cmpSlugA = sanitizeSlug(selA.value) || cmpSlugA;
+  if (selB) cmpSlugB = sanitizeSlug(selB.value) || cmpSlugB;
+  renderCompareBody();
+}
+
+function swapCompare() {
+  const tmp = cmpSlugA; cmpSlugA = cmpSlugB; cmpSlugB = tmp;
+  const selA = document.getElementById("cmp-sel-a");
+  const selB = document.getElementById("cmp-sel-b");
+  if (selA) selA.value = cmpSlugA;
+  if (selB) selB.value = cmpSlugB;
+  renderCompareBody();
+}
+
+function randomCompare() {
+  const list = window.FIGHTERS_DB.fighters || [];
+  if (list.length < 2) return;
+  const i = Math.floor(Math.random() * list.length);
+  let j = Math.floor(Math.random() * list.length);
+  while (j === i) j = Math.floor(Math.random() * list.length);
+  pickComparePreset(list[i].slug, list[j].slug);
+}
+
+function copyCompareLink() {
+  const url = "https://mmamathpredictions.com/fighters.html?compare=" + encodeURIComponent(cmpSlugA) + "," + encodeURIComponent(cmpSlugB);
+  const btn = document.getElementById("cmp-copy-btn");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      if (btn) { btn.textContent = "Copied Link ✓"; setTimeout(() => btn.textContent = "Copy Matchup Link ↗", 1800); }
+    }).catch(() => {});
+  }
+}
+
 (function initFightersPage() {
   try {
     const params = new URLSearchParams(window.location.search);
-    const slug = params.get("fighter");
-    if (!slug) {
+    const cmpParam = params.get("compare");
+    if (cmpParam !== null) {
+      const parts = String(cmpParam).split(",");
+      renderCompareView(parts[0], parts[1]);
+      return;
+    }
+    const rawSlug = params.get("fighter");
+    if (!rawSlug) {
       renderDirectory();
       return;
     }
-    const match = (window.FIGHTERS_DB.fighters || []).find(f => f.slug === slug);
+    const safeSlug = sanitizeSlug(rawSlug);
+    const match = safeSlug ? FIGHTERS_BY_SLUG[safeSlug] : null;
+    const slug = rawSlug;
     if (!match) {
       renderNotFound(slug);
       return;
@@ -817,13 +1198,6 @@ function renderProfile(f) {
     if (app) app.innerHTML = `<div class="bg-[#171321] border border-rose-500/40 rounded-xl p-6 text-sm text-rose-300">Error loading fighter profiles: ${esc(err && err.message ? err.message : err)}</div>`;
   }
 })();
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function() {
-    navigator.serviceWorker.register("./sw.js").catch(function() {});
-  });
-}
 </script>
 
 <script>
@@ -849,6 +1223,23 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", syncNavAuthBadge);
 } else {
   syncNavAuthBadge();
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    let hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener("controllerchange", function() {
+      if (!hadController) { hadController = true; return; }
+      if (document.getElementById("pwa-update-toast")) return;
+      const t = document.createElement("div");
+      t.id = "pwa-update-toast";
+      t.className = "fixed bottom-4 right-4 z-[80] bg-[#171321] border border-[#7041B8] text-[#F5F3F8] rounded-xl px-4 py-3 shadow-2xl flex items-center gap-3 text-xs";
+      t.innerHTML = '<span>New Engine v5.1 update ready.</span><button type="button" onclick="window.location.reload()" class="min-h-[36px] px-3 py-1 rounded-lg bg-[#7041B8] hover:bg-[#8252CE] font-bold text-[#F5F3F8]">Refresh</button>';
+      document.body.appendChild(t);
+    });
+    navigator.serviceWorker.register("./sw.js").catch(function() {});
+  });
 }
 </script>
 </body>

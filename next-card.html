@@ -93,6 +93,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="MMA Math"/>
   <link rel="apple-touch-icon" href="./apple-touch-icon.png"/>
+  <style id="mma-a11y-style">
+    :focus-visible { outline: 2px solid #A78BFA; outline-offset: 2px; border-radius: 4px; }
+    .bar-fill { transition: width 420ms cubic-bezier(.22,1,.36,1); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
 <body class="bg-[#100D19] text-[#F5F3F8] min-h-screen flex flex-col">
 
@@ -114,7 +121,7 @@
       </div>
     </a>
     <nav class="max-lg:hidden lg:flex items-center gap-1">
-                                                <a href="index.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Home</a>
+                                                      <a href="index.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Home</a>
       <a href="next-card.html" class="px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[#7041B8] text-[#F5F3F8] whitespace-nowrap">Next Card</a>
       <a href="fighters.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Fighters <span class="ml-1 px-1 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40">BETA</span></a>
       <a href="tools.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Quant Tools</a>
@@ -133,7 +140,7 @@
     </button>
   </div>
   <div id="mobile-nav" class="hidden lg:hidden border-t border-[#332941] bg-[#100D19] px-4 py-3 space-y-1">
-                                <a href="index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Home</a>
+                                    <a href="index.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Home</a>
     <a href="next-card.html" class="block px-3 py-2 rounded-md text-sm font-semibold bg-[#7041B8] text-[#F5F3F8]">Next Card</a>
     <a href="fighters.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Fighters <span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40">BETA</span></a>
     <a href="tools.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Quant Tools</a>
@@ -198,6 +205,21 @@
       </div>
     </div>
   </section>
+
+  <!-- Fight-Week Line Watch (Single Source of Truth: RIYADH_DATA + MMA_META) -->
+  <section id="line-watch-section" class="bg-gradient-to-br from-[#171321] via-[#1B1429] to-[#211735] border border-[#332941] rounded-2xl p-5 sm:p-6 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-wider text-[#A78BFA]">Fight-Week Line Watch · Mon Open · Wed Mid-Week · Fri Weigh-In</div>
+        <h2 class="text-lg sm:text-xl font-black text-[#F5F3F8]">Active +EV Plays &amp; Price Checkpoints</h2>
+      </div>
+      <div id="lw-freshness-badge" class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
+        Checking timestamp...
+      </div>
+    </div>
+    <div id="lw-rows" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+  </section>
+
 
   <!-- Full 14-Bout Fight Breakdown Cards -->
   <section id="riyadh-doha-section" class="space-y-4">
@@ -1332,6 +1354,16 @@ function toggleAll(open) {
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function() {
+    let hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener("controllerchange", function() {
+      if (!hadController) { hadController = true; return; }
+      if (document.getElementById("pwa-update-toast")) return;
+      const t = document.createElement("div");
+      t.id = "pwa-update-toast";
+      t.className = "fixed bottom-4 right-4 z-[80] bg-[#171321] border border-[#7041B8] text-[#F5F3F8] rounded-xl px-4 py-3 shadow-2xl flex items-center gap-3 text-xs";
+      t.innerHTML = '<span>New Engine v5.1 update ready.</span><button type="button" onclick="window.location.reload()" class="min-h-[36px] px-3 py-1 rounded-lg bg-[#7041B8] hover:bg-[#8252CE] font-bold text-[#F5F3F8]">Refresh</button>';
+      document.body.appendChild(t);
+    });
     navigator.serviceWorker.register("./sw.js").catch(function() {});
   });
 }
@@ -1362,5 +1394,67 @@ if (document.readyState === "loading") {
   syncNavAuthBadge();
 }
 </script>
+
+<script>
+(function renderLineWatch() {
+  const meta = window.MMA_META || {};
+  const data = window.RIYADH_DATA || [];
+  const evPlays = data.filter(b => b.status === "POLY_EV");
+  const lockedMs = meta.lockedAt ? Date.parse(meta.lockedAt) : NaN;
+  const ageHrs = !isNaN(lockedMs) ? (Date.now() - lockedMs) / 3600000 : 0;
+  const isStale = !isNaN(lockedMs) && ageHrs > 24;
+
+  // 1. Update badge on next-card.html
+  const badge = document.getElementById("lw-freshness-badge");
+  if (badge) {
+    const dtStr = !isNaN(lockedMs) ? new Date(lockedMs).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "Recent";
+    if (isStale) {
+      badge.textContent = "⚠ Lines >24h old (" + dtStr + ") — Verify live book";
+      badge.className = "px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40";
+    } else {
+      badge.textContent = "✓ Fresh Checkpoint · Locked " + dtStr;
+      badge.className = "px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40";
+    }
+  }
+
+  // 2. Render rows on next-card.html
+  const rowsEl = document.getElementById("lw-rows");
+  if (rowsEl && evPlays.length) {
+    const fmt = (a) => (typeof fmtAmer === "function" ? fmtAmer(a) : (a > 0 ? "+" + a : String(a)));
+    const slugFn = (n) => (typeof fighterSlug === "function" ? fighterSlug(n) : String(n || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
+    rowsEl.innerHTML = evPlays.map(b => {
+      const cmpUrl = "fighters.html?compare=" + encodeURIComponent(slugFn(b.f1)) + "," + encodeURIComponent(slugFn(b.f2));
+      return '<div class="bg-[#100D19] border border-emerald-500/35 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">' +
+        '<div class="space-y-1">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">+' + b.ev_pct + '% EV · ' + Number(b.kelly).toFixed(2) + 'u</span>' +
+            '<span class="font-mono text-[10px] text-[#AAA3B5]">' + (b.book || "Consensus") + '</span>' +
+          '</div>' +
+          '<div class="font-bold text-sm text-[#F5F3F8]">' + b.pick + ' <span class="font-mono text-emerald-300">' + fmt(b.retail_amer) + '</span></div>' +
+          '<div class="text-[11px] text-[#AAA3B5]">vs ' + (b.pick === b.f1 ? b.f2 : b.f1) + ' · Model ' + b.prob + '%</div>' +
+        '</div>' +
+        '<div class="flex items-center justify-between gap-2 pt-2 border-t border-[#332941]/70">' +
+          '<a href="#bout-' + b.id + '" class="text-[11px] font-semibold text-[#F5F3F8] hover:text-[#A78BFA]">Bout #' + b.id + ' ↓</a>' +
+          '<a href="' + cmpUrl + '" class="text-[11px] font-semibold text-[#A78BFA] hover:underline">Compare H2H →</a>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+  }
+
+  // 3. Render 1-line summary bar on index.html
+  const idxBar = document.getElementById("idx-line-watch-text");
+  const idxStale = document.getElementById("idx-line-watch-stale");
+  if (idxBar && evPlays.length) {
+    const topPlay = [...evPlays].sort((a, b) => b.ev_pct - a.ev_pct)[0];
+    const fmt = (a) => (typeof fmtAmer === "function" ? fmtAmer(a) : (a > 0 ? "+" + a : String(a)));
+    idxBar.innerHTML = '<strong>' + evPlays.length + ' Active +EV Plays</strong> for UFC Riyadh — Top Edge: <span class="text-emerald-300 font-mono font-bold">' + topPlay.pick + ' ' + fmt(topPlay.retail_amer) + ' (+' + topPlay.ev_pct + '% EV · ' + (topPlay.book || "") + ')</span>';
+    if (idxStale && isStale) {
+      idxStale.textContent = "Verify live book";
+      idxStale.className = "px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-[10px] font-mono font-bold text-amber-300 shrink-0";
+    }
+  }
+})();
+</script>
+
 </body>
 </html>
