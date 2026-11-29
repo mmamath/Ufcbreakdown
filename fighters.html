@@ -842,13 +842,14 @@ function renderProfile(f) {
       <div class="bg-[#171321] border border-[#332941] rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-bold uppercase tracking-wider text-[#A78BFA]">Official UFCStats Metrics</h2>
-          <span class="text-[10px] font-mono text-[#AAA3B5]">Finish: ${esc(st.finish || "N/A")}</span>
+          <span class="text-[10px] font-mono text-[#AAA3B5]">Finish Rate: ${((mb.ko_for || 0) + (mb.sub_for || 0) + (mb.dec_for || 0)) > 0 ? Math.round(((mb.ko_for || 0) / ((mb.ko_for || 0) + (mb.sub_for || 0) + (mb.dec_for || 0))) * 100) + "% KO / " + Math.round(((mb.sub_for || 0) / ((mb.ko_for || 0) + (mb.sub_for || 0) + (mb.dec_for || 0))) * 100) + "% Sub" : esc(st.finish || "N/A")}</span>
         </div>
         <div class="space-y-3">
           ${statBar("Strikes Landed / Min (SLpM)", st.slpm, 8.0, "bg-emerald-400")}
           ${statBar("Strikes Absorbed / Min (SApM)", st.sapm, 8.0, "bg-rose-400")}
           ${statBar("Striking Defense", st.str_def, 100.0, "bg-[#A78BFA]")}
-          ${statBar("Takedown Avg / Defense", st.td_tdd, 5.0, "bg-sky-400")}
+          ${statBar("Takedowns / 15 Min (TD Avg)", parseNum(st.td_tdd) !== null ? parseNum(st.td_tdd).toFixed(2) : null, 5.0, "bg-sky-400")}
+          ${statBar("Takedown Defense (TDD)", parseTdd(st.td_tdd) !== null ? parseTdd(st.td_tdd) + "%" : null, 100.0, "bg-cyan-400")}
         </div>
       </div>
     </section>

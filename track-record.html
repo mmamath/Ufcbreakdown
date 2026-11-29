@@ -126,6 +126,89 @@
 
 <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8 w-full">
 
+  <!-- Model Virtual Bankroll -->
+  <section id="virtual-bankroll-section" class="bg-[#171321] border border-[#332941] rounded-xl p-5 sm:p-6 space-y-5 shadow-xl">
+    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 border-b border-[#332941] pb-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#211735] text-[#A78BFA] border border-[#7041B8]/40">
+            Paper Tracker · Simulation
+          </span>
+          <span class="text-[11px] text-[#AAA3B5]">No Real-Money Wagering</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#F5F3F8] mt-2">
+          Model Virtual Bankroll
+        </h2>
+        <p class="text-xs text-[#AAA3B5] mt-0.5">
+          Anchored at <span class="font-mono text-[#F5F3F8]">100.00u</span> &middot; Auto-settled every Sunday after official UFC results
+        </p>
+      </div>
+
+      <div class="bg-[#100D19] border border-[#332941] rounded-xl px-4 py-3 sm:text-right">
+        <div class="text-[11px] uppercase tracking-wider text-[#AAA3B5]">Current Balance</div>
+        <div class="text-2xl font-black font-mono text-emerald-400 mt-0.5">
+          135.35u <span class="text-base text-[#F5F3F8] font-bold" id="vb-hdr-usd">($1,353.50)</span>
+        </div>
+        <div class="text-[11px] font-mono text-emerald-400/90 mt-0.5">+35.35% since launch</div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-[#100D19] border border-[#332941] rounded-lg p-3.5">
+        <div class="text-[11px] text-[#AAA3B5]">Starting Bankroll</div>
+        <div class="text-base font-bold font-mono text-[#F5F3F8] mt-1">100.00u</div>
+        <div class="text-xs font-mono text-[#AAA3B5]" id="vb-start-usd">$1,000.00</div>
+      </div>
+
+      <div class="bg-[#100D19] border border-[#332941] rounded-lg p-3.5">
+        <div class="text-[11px] text-[#AAA3B5]">Settled P&amp;L (Doha)</div>
+        <div class="text-base font-bold font-mono text-emerald-400 mt-1">+35.35u</div>
+        <div class="text-xs font-mono text-emerald-400/80" id="vb-pnl-usd">+$353.50 (+101% ROI)</div>
+      </div>
+
+      <div class="bg-[#100D19] border border-[#332941] rounded-lg p-3.5">
+        <div class="text-[11px] text-[#AAA3B5]">Pending (Riyadh &middot; 5)</div>
+        <div class="text-base font-bold font-mono text-amber-300 mt-1">12.83u</div>
+        <div class="text-xs font-mono text-amber-300/80" id="vb-pending-usd">$128.30</div>
+      </div>
+
+      <div class="bg-[#100D19] border border-[#332941] rounded-lg p-3.5">
+        <div class="text-[11px] text-[#AAA3B5]">Available Balance</div>
+        <div class="text-base font-bold font-mono text-[#F5F3F8] mt-1">122.52u</div>
+        <div class="text-xs font-mono text-[#AAA3B5]" id="vb-avail-usd">$1,225.20</div>
+      </div>
+    </div>
+
+    <div class="bg-[#211735]/60 border border-[#7041B8]/40 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="text-xs font-bold text-[#F5F3F8]">Your Personal Unit Size (1u)</div>
+        <div class="text-[11px] text-[#AAA3B5]">
+          Scales the 100u model ledger to your personal paper-tracking stakes (saved in browser)
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="setBankrollUnit(5)" class="vb-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-[#100D19] border border-[#332941] text-[#AAA3B5] hover:text-[#F5F3F8]">$5</button>
+        <button type="button" onclick="setBankrollUnit(10)" class="vb-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-[#7041B8] border border-[#A78BFA] text-white font-bold">$10</button>
+        <button type="button" onclick="setBankrollUnit(25)" class="vb-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-[#100D19] border border-[#332941] text-[#AAA3B5] hover:text-[#F5F3F8]">$25</button>
+        <button type="button" onclick="setBankrollUnit(50)" class="vb-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-[#100D19] border border-[#332941] text-[#AAA3B5] hover:text-[#F5F3F8]">$50</button>
+        <div class="flex items-center bg-[#100D19] border border-[#332941] rounded-lg px-2.5 py-1.5 min-w-[88px]">
+          <span class="text-xs font-mono text-[#AAA3B5] mr-1">$</span>
+          <input id="vb-unit-input" type="number" min="1" step="1" value="10" oninput="renderBankrollUSD()" aria-label="Custom unit size in dollars" class="w-14 bg-transparent text-xs font-mono text-[#F5F3F8] focus:outline-none" />
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#AAA3B5]">
+          Active Fight-Week Tickets &middot; UFC Riyadh (Sat, Dec 5)
+        </h3>
+        <span class="text-[11px] font-mono text-amber-300">5 Singles &middot; 3% Kelly Cap</span>
+      </div>
+      <div class="divide-y divide-[#332941] bg-[#100D19] border border-[#332941] rounded-lg overflow-hidden" id="vb-tickets-list"></div>
+    </div>
+  </section>
+
   <!-- Confidence Buckets & Audit Policy -->
   <section class="bg-[#171321] border border-[#332941] rounded-lg p-5 sm:p-6 space-y-4">
     <div class="flex flex-wrap items-baseline justify-between gap-2">
@@ -701,6 +784,96 @@ if (document.readyState === "loading") {
 } else {
   syncNavAuthBadge();
 }
+</script>
+
+<script>
+(function() {
+  const VB_TICKETS = [
+    { bout: "#1", fighter: "Shara Magomedov", odds: "+145", book: "Caesars", ev: "+22.7% EV", units: 2.00 },
+    { bout: "#7", fighter: "Luke Riley", odds: "-145", book: "Caesars", ev: "+5.4% EV", units: 1.97 },
+    { bout: "#8", fighter: "Jafel Filho", odds: "-130", book: "Caesars", ev: "+8.8% EV", units: 2.86 },
+    { bout: "#12", fighter: "Modestino Rodrigues", odds: "+116", book: "FanDuel", ev: "+14.9% EV", units: 3.00 },
+    { bout: "#13", fighter: "Hecher Sosa", odds: "+150", book: "Caesars", ev: "+32.2% EV", units: 3.00 }
+  ];
+
+  function fmtUSD(val) {
+    return "$" + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function updatePresetStyles(u) {
+    document.querySelectorAll(".vb-preset-btn").forEach((btn) => {
+      const active = btn.textContent.trim() === "$" + String(u);
+      btn.className = active
+        ? "vb-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-[#7041B8] border border-[#A78BFA] text-white font-bold"
+        : "vb-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-mono bg-[#100D19] border border-[#332941] text-[#AAA3B5] hover:text-[#F5F3F8]";
+    });
+  }
+
+  window.setBankrollUnit = function(val) {
+    const inp = document.getElementById("vb-unit-input");
+    if (inp) inp.value = val;
+    try { localStorage.setItem("mma_math_unit_usd", String(val)); } catch (e) {}
+    updatePresetStyles(val);
+    window.renderBankrollUSD();
+  };
+
+  window.renderBankrollUSD = function() {
+    const inp = document.getElementById("vb-unit-input");
+    if (!inp) return;
+    const raw = parseFloat(inp.value);
+    const u = (!isNaN(raw) && raw >= 1) ? raw : 10;
+    try { localStorage.setItem("mma_math_unit_usd", String(u)); } catch (e) {}
+    updatePresetStyles(u);
+
+    const hdr = document.getElementById("vb-hdr-usd");
+    const st = document.getElementById("vb-start-usd");
+    const pnl = document.getElementById("vb-pnl-usd");
+    const pend = document.getElementById("vb-pending-usd");
+    const avail = document.getElementById("vb-avail-usd");
+    const list = document.getElementById("vb-tickets-list");
+
+    if (hdr) hdr.textContent = "(" + fmtUSD(135.35 * u) + ")";
+    if (st) st.textContent = fmtUSD(100 * u);
+    if (pnl) pnl.textContent = "+" + fmtUSD(35.35 * u) + " (+101% ROI)";
+    if (pend) pend.textContent = fmtUSD(12.83 * u);
+    if (avail) avail.textContent = fmtUSD(122.52 * u);
+
+    if (list) {
+      list.innerHTML = VB_TICKETS.map((t) =>
+        '<div class="px-4 py-3 flex items-center justify-between gap-3 text-xs">' +
+          '<div class="min-w-0">' +
+            '<div class="font-bold text-[#F5F3F8] truncate">' +
+              '<span class="text-[#A78BFA] font-mono mr-1.5">' + t.bout + '</span>' + t.fighter +
+              '<span class="font-mono text-[#AAA3B5] ml-1.5">' + t.odds + ' &middot; ' + t.book + '</span>' +
+            '</div>' +
+            '<div class="text-[11px] font-mono text-emerald-400 mt-0.5">' + t.ev + '</div>' +
+          '</div>' +
+          '<div class="text-right shrink-0">' +
+            '<div class="font-mono font-bold text-[#F5F3F8]">' + t.units.toFixed(2) + 'u <span class="text-[#AAA3B5] font-normal">(' + fmtUSD(t.units * u) + ')</span></div>' +
+            '<div class="text-[10px] uppercase tracking-wider font-semibold text-amber-300">Pending</div>' +
+          '</div>' +
+        '</div>'
+      ).join("");
+    }
+  };
+
+  function initBankroll() {
+    let saved = 10;
+    try {
+      const s = parseFloat(localStorage.getItem("mma_math_unit_usd") || "10");
+      if (!isNaN(s) && s >= 1) saved = s;
+    } catch (e) {}
+    const inp = document.getElementById("vb-unit-input");
+    if (inp) inp.value = saved;
+    window.renderBankrollUSD();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBankroll);
+  } else {
+    initBankroll();
+  }
+})();
 </script>
 </body>
 </html>
