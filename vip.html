@@ -194,6 +194,40 @@
     </div>
   </section>
 
+
+  <!-- Top Beer Supporters (Ko-fi Shoutouts) -->
+  <section id="top-supporters-section" class="bg-gradient-to-br from-[#171321] via-[#1B1429] to-[#211735] border border-amber-500/35 rounded-xl p-6 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-wider text-amber-300">Community Shoutouts</div>
+        <h2 class="text-xl font-black text-[#F5F3F8]">Top Beer Supporters</h2>
+      </div>
+      <a href="https://ko-fi.com/mmamathpredictions" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#100D19] text-xs font-extrabold transition">Buy a Beer on Ko-fi ↗</a>
+    </div>
+    <div id="top-supporters-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+      <div class="col-span-full bg-[#100D19] border border-[#332941] rounded-xl p-4 text-center text-[#AAA3B5]">
+        Loading supporters...
+      </div>
+    </div>
+  </section>
+
+  <!-- Founding 100 Wall -->
+  <section id="founding-wall-section" class="bg-[#171321] border border-[#332941] rounded-xl p-6 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-wider text-[#A78BFA]">Verified Early Members</div>
+        <h2 class="text-xl font-black text-[#F5F3F8]">Founding 100 Wall</h2>
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-[#211735] border border-[#332941] text-[11px] font-mono text-emerald-300">Opt-In Usernames · Emails Private</span>
+    </div>
+    <div id="founding-wall-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 text-xs">
+      <div class="col-span-full bg-[#100D19] border border-[#332941] rounded-lg p-4 text-center text-[#AAA3B5]">
+        Loading Founding 100 Wall...
+      </div>
+    </div>
+    <p class="text-[11px] text-[#AAA3B5]">Emails are never displayed. Members appear as &ldquo;Founding Member&rdquo; until they set an opt-in @username in their profile.</p>
+  </section>
+
 </main>
 
 <footer class="mt-auto border-t border-[#332941] bg-[#0B0812] text-xs text-[#AAA3B5]">
@@ -595,6 +629,59 @@ function renderFoundingBadge(num) {
   if (form) form.classList.add("hidden");
 }
 
+
+function escVip(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+async function loadPublicWalls(sb) {
+  const wallGrid = document.getElementById("founding-wall-grid");
+  const supGrid = document.getElementById("top-supporters-grid");
+  if (!sb) return;
+
+  if (wallGrid) {
+    try {
+      const { data: wallRows, error: wallErr } = await sb.rpc("get_founding_wall");
+      if (!wallErr && Array.isArray(wallRows) && wallRows.length > 0) {
+        wallGrid.innerHTML = wallRows.map(r => {
+          const num = "#" + String(r.member_number).padStart(3, "0");
+          const hasHandle = r.display_name && r.display_name !== "Founding Member";
+          const nameHtml = hasHandle
+            ? '<span class="font-mono text-[#F5F3F8] truncate ml-2">@' + escVip(r.display_name.replace(/^@/, "")) + '</span>'
+            : '<span class="text-[#AAA3B5] italic truncate ml-2">Founding Member</span>';
+          const borderCls = r.member_number === 1 ? "border-amber-400/50" : "border-[#332941]";
+          const numCls = r.member_number === 1 ? "text-amber-300" : "text-[#A78BFA]";
+          return '<div class="bg-[#100D19] border ' + borderCls + ' rounded-lg px-3 py-2.5 flex items-center justify-between"><span class="font-mono ' + numCls + ' font-bold">' + num + '</span>' + nameHtml + '</div>';
+        }).join("");
+      } else {
+        wallGrid.innerHTML = '<div class="col-span-full bg-[#100D19] border border-[#332941] rounded-lg p-4 text-center text-[#AAA3B5]">Founding 100 Wall is syncing — claim your spot above to appear here.</div>';
+      }
+    } catch (e) {
+      wallGrid.innerHTML = '<div class="col-span-full bg-[#100D19] border border-[#332941] rounded-lg p-4 text-center text-[#AAA3B5]">Founding 100 Wall will appear once SQL setup is applied.</div>';
+    }
+  }
+
+  if (supGrid) {
+    try {
+      const { data: supRows, error: supErr } = await sb.from("top_supporters").select("rank,display_name,badge").order("rank", { ascending: true }).limit(5);
+      if (!supErr && Array.isArray(supRows) && supRows.length > 0) {
+        const medals = ["🥇", "🥈", "🥉", "🍺", "🍺"];
+        supGrid.innerHTML = supRows.map((r, idx) => {
+          const medal = medals[idx] || "🍺";
+          const bCls = idx === 0 ? "border-amber-400/50" : "border-[#332941]";
+          const sub = idx === 0 ? "Top Supporter · 🍺" : (r.badge || "Supporter · 🍺");
+          const subCls = idx === 0 ? "text-amber-300" : "text-[#AAA3B5]";
+          return '<div class="bg-[#100D19] border ' + bCls + ' rounded-xl p-3.5 flex items-center gap-3"><span class="text-xl">' + medal + '</span><div class="min-w-0"><div class="font-mono font-bold text-[#F5F3F8] truncate">' + escVip(r.display_name) + '</div><div class="text-[10px] ' + subCls + '">' + escVip(sub) + '</div></div></div>';
+        }).join("");
+      } else {
+        supGrid.innerHTML = '<div class="col-span-full bg-[#100D19] border border-[#332941] rounded-xl p-4 text-center text-[#AAA3B5]">Be the first supporter on the wall 🍺 — tips help cover hosting and Engine v5.1 data costs.</div>';
+      }
+    } catch (e) {
+      supGrid.innerHTML = '<div class="col-span-full bg-[#100D19] border border-[#332941] rounded-xl p-4 text-center text-[#AAA3B5]">Be the first supporter on the wall 🍺 — tips help cover hosting and Engine v5.1 data costs.</div>';
+    }
+  }
+}
+
 async function initFounding100() {
   const counterEl = document.getElementById("f100-counter");
   const sb = getSupabaseClient();
@@ -602,6 +689,7 @@ async function initFounding100() {
     if (counterEl) counterEl.textContent = "Backend setup pending (Supabase config required)";
     return;
   }
+  loadPublicWalls(sb);
   try {
     const { data: cnt, error: cntErr } = await sb.rpc("get_founding_count");
     if (cntErr) throw cntErr;
@@ -710,6 +798,7 @@ async function saveMemberProfile(e) {
   if (!sb) return;
   if (btn) { btn.disabled = true; btn.textContent = "Saving..."; }
   const { data, error } = await sb.auth.updateUser({ data: { username: uRaw, favorite_division: divVal } });
+  try { await sb.rpc("set_founding_username", { new_username: uRaw }); loadPublicWalls(sb); } catch(rpcErr) {}
   if (btn) { btn.disabled = false; btn.textContent = "Save Profile"; }
   if (error) {
     if (msg) { msg.textContent = "Save failed: " + error.message; msg.className = "text-[11px] font-semibold text-rose-300"; msg.classList.remove("hidden"); }
