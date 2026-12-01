@@ -212,6 +212,43 @@
     </div>
   </div>
 </header>
+<!-- Ultra-Slim Fight-Week Wire -->
+<div id="fight-week-wire" class="bg-[#18101C] border-b border-rose-500/30">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5">
+    <div class="flex items-center justify-between gap-2 text-[11px] leading-tight">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center gap-1 text-rose-300 font-mono font-bold uppercase text-[10px] shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
+          Wire &middot; Nov 30:
+        </span>
+        <span class="text-[#F5F3F8] truncate">
+          <strong class="text-rose-200">Pinto vs. Spivac off</strong> &middot; <span class="text-[#AAA3B5]">Riley vs. Santos moved to Main Card (5 +EV plays intact)</span>
+        </span>
+      </div>
+      <button type="button" onclick="(function(){var d=document.getElementById('wire-details');var b=document.getElementById('wire-toggle-btn');if(!d||!b)return;var open=d.classList.contains('hidden');d.classList.toggle('hidden',!open);b.textContent=open?'Hide ▴':'Details ▾';})()" id="wire-toggle-btn" class="text-[10px] font-mono font-bold text-rose-300 hover:text-rose-200 underline underline-offset-2 shrink-0">
+        Details &#9662;
+      </button>
+    </div>
+    <div id="wire-details" class="hidden mt-2 pt-2 pb-1 border-t border-[#332941]/70 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+      <div class="bg-[#100D19] border border-[#332941] rounded-md px-2.5 py-2">
+        <span class="font-mono text-[10px] font-bold text-rose-300">SCRATCHED:</span>
+        <span class="text-[#F5F3F8] font-semibold"> Pinto vs. Spivac</span>
+        <span class="text-[#AAA3B5]"> &mdash; Was PASS (0u); zero bankroll impact.</span>
+      </div>
+      <div class="bg-[#100D19] border border-[#332941] rounded-md px-2.5 py-2">
+        <span class="font-mono text-[10px] font-bold text-emerald-300">MAIN CARD:</span>
+        <span class="text-[#F5F3F8] font-semibold"> Riley vs. Santos</span>
+        <span class="text-[#AAA3B5]"> &mdash; Promoted on UFC.com; +5.4% EV (1.97u) live.</span>
+      </div>
+      <div class="bg-[#100D19] border border-[#332941] rounded-md px-2.5 py-2">
+        <span class="font-mono text-[10px] font-bold text-amber-300">WATCH:</span>
+        <span class="text-[#F5F3F8] font-semibold"> Daniyalbekov vs. Bryczek</span>
+        <span class="text-[#AAA3B5]"> &mdash; Queued for Wed once books post odds.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-14 w-full">
 

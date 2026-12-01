@@ -1,4 +1,4 @@
-const CACHE_NAME = "mma-math-v5-1-riyadh-v15";
+const CACHE_NAME = "mma-math-v5-1-riyadh-v16";
 const STATIC_ASSETS = [
   "./manifest.json",
   "./icon-192.png",

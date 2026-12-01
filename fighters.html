@@ -784,6 +784,7 @@ function renderProfile(f) {
           </div>
           <div class="text-sm font-mono text-[#F5F3F8]">Pro Record: <button type="button" onclick="jumpToFullRecord()" class="text-emerald-300 hover:text-emerald-200 font-bold underline decoration-emerald-500/50 underline-offset-2">${esc(f.pro_record.display)}</button> · <span class="text-[#AAA3B5]">${esc(f.weight_class)}</span></div>
           <div class="text-xs text-[#AAA3B5]">${esc(f.country)} · Gym: <span class="text-[#F5F3F8]">${esc(f.gym)}</span></div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">${getStyleArchetypes(f).map(t => `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${t.cls}">${esc(t.txt)}</span>`).join("")}</div>
           <div class="pt-1.5">
             <button type="button" onclick="openFighterSupportModal('${esc(f.slug)}')" class="min-h-[44px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl ${f.support_link ? 'bg-gradient-to-r from-emerald-500/20 to-[#7041B8]/25 hover:from-emerald-500/30 hover:to-[#7041B8]/40 border border-emerald-400/50 text-emerald-200 font-bold' : 'bg-[#100D19] hover:bg-[#211735] border border-[#332941] text-[#AAA3B5] hover:text-[#F5F3F8] font-semibold'} text-xs transition">
               <span>🥊 ${f.support_link ? ('Support ' + esc(f.name) + ' Directly ↗') : 'Support This Fighter'}</span>
@@ -947,6 +948,29 @@ const FIGHTERS_BY_ID = {};
 function sanitizeSlug(raw) {
   const s = String(raw || "").toLowerCase().trim().replace(/[^a-z0-9-]/g, "");
   return FIGHTERS_BY_SLUG[s] ? s : null;
+}
+
+function getStyleArchetypes(f) {
+  const st = f.stats || {};
+  const mb = f.method_breakdown || {};
+  const slpm = parseNum(st.slpm);
+  const td = parseNum(st.td_tdd);
+  const tdd = parseTdd(st.td_tdd);
+  const r1Ko = (mb.ko_rounds_for && mb.ko_rounds_for.R1) || 0;
+  const koFor = mb.ko_for || 0;
+  const subFor = mb.sub_for || 0;
+  const decFor = mb.dec_for || 0;
+  const totalW = koFor + subFor + decFor;
+  const koRate = totalW > 0 ? Math.round((koFor / totalW) * 100) : 0;
+  const tags = [];
+  if (slpm !== null && slpm >= 5.2) tags.push({ txt: "⚡ Volume Striker", cls: "bg-rose-500/15 text-rose-300 border-rose-500/35" });
+  if (td !== null && td >= 2.2) tags.push({ txt: "🤼 Chain Wrestler", cls: "bg-sky-500/15 text-sky-300 border-sky-500/35" });
+  if (r1Ko >= 4) tags.push({ txt: "🔥 R1 Finisher", cls: "bg-amber-500/15 text-amber-300 border-amber-500/35" });
+  else if (koRate >= 60 && koFor >= 4) tags.push({ txt: "💥 KO Threat (" + koRate + "% KO)", cls: "bg-amber-500/15 text-amber-300 border-amber-500/35" });
+  if (subFor >= 5) tags.push({ txt: "🐍 Sub Hunter", cls: "bg-cyan-500/15 text-cyan-300 border-cyan-500/35" });
+  if (tdd !== null && tdd >= 78 && tags.length < 2) tags.push({ txt: "🛡️ Sprawl (" + tdd + "% TDD)", cls: "bg-[#211735] text-[#A78BFA] border-[#7041B8]/40" });
+  if (tags.length === 0) tags.push({ txt: "🎯 Well-Rounded", cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/35" });
+  return tags.slice(0, 2);
 }
 
 function parseTdd(v) {
