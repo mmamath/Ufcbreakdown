@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T04:57:25.495785+00:00",
-  "credits_remaining": "498",
+  "updated_at": "2026-12-02T08:05:53.666895+00:00",
+  "credits_remaining": "497",
   "bout_count": 58,
   "bouts": [
     {
@@ -90,6 +90,7 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -323,
+            "BetMGM": -325,
             "Bovada": -330,
             "FanDuel": -340,
             "BetUS": -325,
@@ -102,6 +103,7 @@
           "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": 264,
+            "BetMGM": 260,
             "Bovada": 270,
             "FanDuel": 250,
             "BetUS": 264,
@@ -147,7 +149,8 @@
             "FanDuel": -245,
             "BetUS": -230,
             "Bovada": -230,
-            "BetOnline.ag": -230
+            "BetOnline.ag": -230,
+            "BetMGM": -235
           }
         },
         "Robert Bryczek": {
@@ -158,7 +161,8 @@
             "FanDuel": 186,
             "BetUS": 190,
             "Bovada": 190,
-            "BetOnline.ag": 193
+            "BetOnline.ag": 193,
+            "BetMGM": 190
           }
         }
       }
@@ -174,6 +178,7 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -130,
+            "BetMGM": -140,
             "Bovada": -130,
             "FanDuel": -150,
             "BetUS": -130,
@@ -186,6 +191,7 @@
           "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": 111,
+            "BetMGM": 115,
             "Bovada": 110,
             "FanDuel": 118,
             "BetUS": 110,
@@ -234,10 +240,11 @@
       "away": "Luke Riley",
       "best": {
         "Gabriel Santos": {
-          "odds": 112,
-          "book": "Bovada",
+          "odds": 120,
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 110,
+            "BetMGM": 120,
             "Bovada": 112,
             "BetUS": 110,
             "DraftKings": 105,
@@ -250,6 +257,7 @@
           "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": -129,
+            "BetMGM": -145,
             "Bovada": -133,
             "BetUS": -130,
             "DraftKings": -125,
@@ -270,6 +278,7 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 153,
+            "BetMGM": 150,
             "Bovada": 150,
             "FanDuel": 146,
             "BetUS": 150,
@@ -282,6 +291,7 @@
           "book": "Bovada",
           "all_books": {
             "BetOnline.ag": -180,
+            "BetMGM": -185,
             "Bovada": -175,
             "FanDuel": -188,
             "BetUS": -180,
@@ -302,6 +312,7 @@
           "book": "Bovada",
           "all_books": {
             "BetOnline.ag": -161,
+            "BetMGM": -165,
             "Bovada": -160,
             "FanDuel": -174,
             "BetUS": -160,
@@ -314,6 +325,7 @@
           "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": 137,
+            "BetMGM": 135,
             "Bovada": 135,
             "FanDuel": 136,
             "BetUS": 134,
@@ -338,6 +350,7 @@
             "BetOnline.ag": 116,
             "Bovada": 125,
             "DraftKings": 120,
+            "BetMGM": 120,
             "BetRivers": 120
           }
         },
@@ -350,6 +363,7 @@
             "BetOnline.ag": -135,
             "Bovada": -145,
             "DraftKings": -142,
+            "BetMGM": -145,
             "BetRivers": -150
           }
         }
@@ -400,7 +414,8 @@
             "BetOnline.ag": -123,
             "Bovada": -130,
             "FanDuel": -150,
-            "BetUS": -125
+            "BetUS": -125,
+            "BetMGM": -140
           }
         },
         "Modestino Rodrigues": {
@@ -410,7 +425,8 @@
             "BetOnline.ag": 105,
             "Bovada": 110,
             "FanDuel": 118,
-            "BetUS": 105
+            "BetUS": 105,
+            "BetMGM": 115
           }
         }
       }
@@ -428,6 +444,7 @@
             "Bovada": 115,
             "FanDuel": 110,
             "DraftKings": 114,
+            "BetMGM": 110,
             "BetRivers": 114,
             "BetUS": 114,
             "BetOnline.ag": 116
@@ -440,6 +457,7 @@
             "Bovada": -135,
             "FanDuel": -140,
             "DraftKings": -135,
+            "BetMGM": -135,
             "BetRivers": -141,
             "BetUS": -135,
             "BetOnline.ag": -135
@@ -454,17 +472,17 @@
       "away": "Alexander O'Sullivan",
       "best": {
         "Milad Ahady": {
-          "odds": 100,
+          "odds": 107,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 100
+            "BetOnline.ag": 107
           }
         },
         "Alexander O'Sullivan": {
-          "odds": -140,
+          "odds": -147,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -140
+            "BetOnline.ag": -147
           }
         }
       }
@@ -498,17 +516,17 @@
       "away": "Leon Aliu",
       "best": {
         "Chris Bungard": {
-          "odds": -250,
+          "odds": -375,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -250
+            "BetOnline.ag": -375
           }
         },
         "Leon Aliu": {
-          "odds": 170,
+          "odds": 240,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 170
+            "BetOnline.ag": 240
           }
         }
       }
@@ -542,17 +560,17 @@
       "away": "Cristiano Oliveira",
       "best": {
         "Stevie Lee": {
-          "odds": -600,
+          "odds": -650,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -600
+            "BetOnline.ag": -650
           }
         },
         "Cristiano Oliveira": {
-          "odds": 350,
+          "odds": 375,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 350
+            "BetOnline.ag": 375
           }
         }
       }
@@ -586,17 +604,17 @@
       "away": "Gavin Hughes",
       "best": {
         "George Hardwick": {
-          "odds": -400,
+          "odds": -575,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -400
+            "BetOnline.ag": -575
           }
         },
         "Gavin Hughes": {
-          "odds": 250,
+          "odds": 350,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 250
+            "BetOnline.ag": 350
           }
         }
       }
@@ -655,13 +673,14 @@
       "best": {
         "Ian Garry": {
           "odds": -165,
-          "book": "Bovada",
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": -175,
             "BetUS": -175,
             "BetRivers": -182,
             "DraftKings": -166,
             "FanDuel": -178,
+            "BetMGM": -165,
             "Bovada": -165
           }
         },
@@ -674,6 +693,7 @@
             "BetRivers": 145,
             "DraftKings": 140,
             "FanDuel": 138,
+            "BetMGM": 135,
             "Bovada": 140
           }
         }
@@ -694,18 +714,20 @@
             "BetRivers": -165,
             "DraftKings": -166,
             "FanDuel": -178,
+            "BetMGM": -180,
             "Bovada": -168
           }
         },
         "Shara Magomedov": {
-          "odds": 142,
-          "book": "Bovada",
+          "odds": 145,
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 138,
             "BetUS": 134,
             "BetRivers": 132,
             "DraftKings": 140,
             "FanDuel": 138,
+            "BetMGM": 145,
             "Bovada": 142
           }
         }
