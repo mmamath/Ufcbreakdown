@@ -356,7 +356,7 @@
           <tr class="border-b border-[#332941] text-[#AAA3B5] text-[11px] font-semibold">
             <th class="py-3 px-3">Bout &amp; Path-to-Victory</th>
             <th class="py-3 px-3">v5.1 Pick &amp; Win %</th>
-            <th class="py-3 px-3">Best Odds (Poly / Book)</th>
+            <th class="py-3 px-3">Posted / Live Odds</th>
             <th class="py-3 px-3">Max Playable</th>
             <th class="py-3 px-3">Sim Prop Lean</th>
             <th class="py-3 px-3">Status</th>
@@ -678,15 +678,20 @@ function fmtAmer(a) {
 function applyOddsFormatUI() {
   document.querySelectorAll(".odds-fmt-btn").forEach(btn => {
     const active = btn.getAttribute("data-odds-btn") === window.ODDS_FMT;
+    const isMob = !!btn.closest("#mobile-nav");
+    const sz = isMob ? "px-2.5 py-1.5 min-h-[36px] text-xs" : "px-2 py-1 text-[11px]";
     btn.className = active
-      ? "odds-fmt-btn px-2 py-1 rounded text-[11px] font-bold bg-[#7041B8] text-[#F5F3F8]"
-      : "odds-fmt-btn px-2 py-1 rounded text-[11px] font-bold text-[#AAA3B5] hover:text-[#F5F3F8]";
+      ? "odds-fmt-btn " + sz + " rounded font-bold bg-[#7041B8] text-[#F5F3F8]"
+      : "odds-fmt-btn " + sz + " rounded font-bold text-[#AAA3B5] hover:text-[#F5F3F8]";
   });
   document.querySelectorAll("[data-amer]").forEach(el => {
     el.textContent = fmtAmer(Number(el.getAttribute("data-amer")));
   });
   if (typeof renderRiyadhRadar === "function" && document.getElementById("riyadh-radar-body")) {
     renderRiyadhRadar(window.CURRENT_RADAR_FILTER || "ALL");
+  }
+  if (typeof window.renderLineWatch === "function") {
+    window.renderLineWatch();
   }
   if (typeof calcKelly === "function" && document.getElementById("kelly-prob")) {
     calcKelly();
@@ -862,7 +867,7 @@ function renderRiyadhRadar(filter) {
     tr.innerHTML =
       '<td class="py-3 px-3"><div class="font-bold text-[#F5F3F8]"><button type="button" onclick="openFightModal(' + b.id + ')" class="text-left hover:text-[#A78BFA] transition">' + b.matchup + '</button>' + (b.high_conv ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-[#7041B8]/25 text-[#A78BFA] border border-[#7041B8]/40 text-[10px] font-bold">CONFIDENT PICK</span>' : ' <span class="ml-1 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] text-[10px]">COIN-FLIP LEAN</span>') + '</div><div class="text-[11px] text-[#AAA3B5]">' + b.card + ' · ' + b.weight + ' · ' + b.script + '</div></td>' +
       '<td class="py-3 px-3 font-semibold text-[#A78BFA]">' + b.pick + ' <span class="font-mono text-[#F5F3F8]">(' + b.prob + '%)</span> <span class="text-[10px] text-[#AAA3B5] font-mono">[' + b.pure_prob + '% raw]</span></td>' +
-      '<td class="py-3 px-3 font-mono text-[#F5F3F8]">' + fmtAmer(b.sharp_amer) + ' / ' + fmtAmer(b.retail_amer) + '</td>' +
+      '<td class="py-3 px-3 font-mono text-[#F5F3F8]"><div>' + fmtAmer(b.sharp_amer) + ' / ' + fmtAmer(b.retail_amer) + '</div>' + (typeof window.renderLivePillHtml === "function" ? window.renderLivePillHtml(b, "table") : "") + '</td>' +
       '<td class="py-3 px-3 font-mono font-bold text-amber-300">' + fmtAmer(b.max_amer) + '</td>' +
       '<td class="py-3 px-3 text-[#F5F3F8]">' + b.prop_lean + '</td>' +
       '<td class="py-3 px-3"><span class="px-2 py-0.5 rounded border text-[11px] font-bold ' + badgeCls + '">' + b.status_label + '</span></td>' +
@@ -1081,7 +1086,7 @@ const BOUT_VIDEOS = {
               const edgeSign = edge >= 0 ? "+" : "";
               const edgeCls = edge >= 2.0 ? "text-emerald-400" : (edge >= 0 ? "text-amber-300" : "text-rose-400");
               return '<div class="bg-[#100D19] border border-[#332941] rounded-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">' +
-                '<div class="text-[#AAA3B5]">Pick Edge (<strong class="text-[#F5F3F8]">' + b.pick + '</strong> · ' + (b.book || "Book") + ' <span class="font-mono text-[#F5F3F8]">' + fmtAmer(b.retail_amer) + '</span>)</div>' +
+                '<div class="flex flex-wrap items-center gap-2 text-[#AAA3B5]"><span>Posted (<strong class="text-[#F5F3F8]">' + b.pick + '</strong> · ' + (b.book || "Book") + ' <span class="font-mono text-[#F5F3F8]">' + fmtAmer(b.retail_amer) + '</span>)</span>' + (typeof window.renderLivePillHtml === "function" ? window.renderLivePillHtml(b, "inline") : "") + '</div>' +
                 '<div class="font-mono font-bold text-[#F5F3F8]">' + b.prob.toFixed(1) + '% Model vs. ' + impPct.toFixed(1) + '% Book <span class="' + edgeCls + '">(' + edgeSign + edge.toFixed(1) + '% Edge)</span></div>' +
               '</div>';
             })() +
@@ -1507,61 +1512,265 @@ if (document.readyState === "loading") {
 
 <script>
 (function renderLineWatch() {
-  const meta = window.MMA_META || {};
-  const data = window.RIYADH_DATA || [];
-  const evPlays = data.filter(b => b.status === "POLY_EV");
-  const lockedMs = meta.lockedAt ? Date.parse(meta.lockedAt) : NaN;
-  const ageHrs = !isNaN(lockedMs) ? (Date.now() - lockedMs) / 3600000 : 0;
-  const isStale = !isNaN(lockedMs) && ageHrs > 24;
 
-  // 1. Update badge on next-card.html
-  const badge = document.getElementById("lw-freshness-badge");
-  if (badge) {
-    const dtStr = !isNaN(lockedMs) ? new Date(lockedMs).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "Recent";
-    if (isStale) {
-      badge.textContent = "⚠ Lines >24h old (" + dtStr + ") — Verify live book";
-      badge.className = "px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40";
-    } else {
-      badge.textContent = "✓ Fresh Checkpoint · Locked " + dtStr;
-      badge.className = "px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40";
-    }
+  const BOOK_ABBR = {
+    "DraftKings": "DK",
+    "FanDuel": "FD",
+    "Caesars": "CZR",
+    "BetMGM": "MGM",
+    "BetRivers": "BR",
+    "ESPN BET": "ESPN",
+    "Bovada": "BOV",
+    "BetOnline.ag": "BOL",
+    "MyBookie.ag": "MB",
+    "LowVig.ag": "LV",
+    "Hard Rock Bet": "HR",
+    "Fanatics": "FAN"
+  };
+
+  function getUserBetPrefs() {
+    try {
+      const raw = localStorage.getItem("mma_bet_prefs");
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p && typeof p === "object") {
+          return {
+            preferredBook: p.preferredBook || "BEST",
+            unitSize: Number(p.unitSize) > 0 ? Number(p.unitSize) : 0,
+            startBankroll: Number(p.startBankroll) >= 0 ? Number(p.startBankroll) : 1000
+          };
+        }
+      }
+    } catch (e) {}
+    return { preferredBook: "BEST", unitSize: 0, startBankroll: 1000 };
   }
 
-  // 2. Render rows on next-card.html
-  const rowsEl = document.getElementById("lw-rows");
-  if (rowsEl && evPlays.length) {
+  function normName(s) {
+    return String(s || "")
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function escLive(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function amerToDecLocal(a) {
+    a = Number(a);
+    if (!Number.isFinite(a) || Math.abs(a) < 100) return 1.0;
+    return a > 0 ? (1 + a / 100) : (1 + 100 / Math.abs(a));
+  }
+
+  function shortBook(book) {
+    if (!book) return "Book";
+    return BOOK_ABBR[book] || book.slice(0, 6);
+  }
+
+  function findLiveQuoteForPick(bout) {
+    if (!bout || bout.scratched) return null;
+    const feed = window.LIVE_ODDS_FEED;
+    if (!feed || !Array.isArray(feed.bouts)) return null;
+    const target = normName(bout.pick);
+    const targetParts = target.split(" ");
+    const targetLast = targetParts[targetParts.length - 1] || "";
+    const prefs = getUserBetPrefs();
+
+    for (const lb of feed.bouts) {
+      if (!lb || !lb.best) continue;
+      for (const [fName, quote] of Object.entries(lb.best)) {
+        const nf = normName(fName);
+        if (nf === target || (targetLast.length > 3 && nf.endsWith(" " + targetLast) && nf[0] === target[0])) {
+          if (prefs.preferredBook && prefs.preferredBook !== "BEST") {
+            const allBooks = quote.all_books || {};
+            if (Number.isFinite(allBooks[prefs.preferredBook]) && Math.abs(allBooks[prefs.preferredBook]) >= 100) {
+              return { odds: allBooks[prefs.preferredBook], book: prefs.preferredBook, commence_time: lb.commence_time || null, isFallback: false };
+            }
+            return { odds: quote.odds, book: quote.book, commence_time: lb.commence_time || null, isFallback: true, missingBook: prefs.preferredBook };
+          }
+          return { odds: quote.odds, book: quote.book, commence_time: lb.commence_time || null, isFallback: false };
+        }
+      }
+    }
+    return null;
+  }
+
+  function evaluateLiveState(bout, quote) {
+    if (!quote || !Number.isFinite(quote.odds) || Math.abs(quote.odds) < 100) return null;
+    const liveDec = amerToDecLocal(quote.odds);
+    const maxDec = amerToDecLocal(bout.max_amer);
+    const liveEv = ((bout.prob / 100) * liveDec - 1) * 100;
+    const isPlayable = liveDec >= maxDec - 0.0001;
+    const bookTag = quote.isFallback ? ("Best " + shortBook(quote.book)) : shortBook(quote.book);
+
+    if (isPlayable) {
+      return {
+        state: "PLAYABLE",
+        label: (bout.status === "POLY_EV" ? "Still +EV" : "Now +EV"),
+        liveOdds: quote.odds,
+        book: quote.book,
+        bookShort: bookTag,
+        isFallback: !!quote.isFallback,
+        missingBook: quote.missingBook || "",
+        liveEv: liveEv,
+        pillCls: "bg-emerald-500/15 border-emerald-400/45 text-emerald-300",
+        boxCls: "bg-emerald-500/10 border-emerald-400/45",
+        badgeCls: "bg-emerald-500/20 text-emerald-200",
+        priceCls: "text-emerald-300"
+      };
+    }
+    if (bout.status === "POLY_EV") {
+      return {
+        state: "PAST_MAX",
+        label: "Past Max (+CLV)",
+        liveOdds: quote.odds,
+        book: quote.book,
+        bookShort: bookTag,
+        isFallback: !!quote.isFallback,
+        missingBook: quote.missingBook || "",
+        liveEv: liveEv,
+        pillCls: "bg-amber-500/15 border-amber-400/45 text-amber-300",
+        boxCls: "bg-amber-500/10 border-amber-400/45",
+        badgeCls: "bg-amber-500/20 text-amber-200",
+        priceCls: "text-amber-300"
+      };
+    }
+    return {
+      state: "PASS",
+      label: "Still PASS",
+      liveOdds: quote.odds,
+      book: quote.book,
+      bookShort: bookTag,
+      isFallback: !!quote.isFallback,
+      missingBook: quote.missingBook || "",
+      liveEv: liveEv,
+      pillCls: "bg-[#211735] border-[#332941] text-[#AAA3B5]",
+      boxCls: "bg-[#171321] border-[#332941]",
+      badgeCls: "bg-[#211735] text-[#AAA3B5]",
+      priceCls: "text-[#F5F3F8]"
+    };
+  }
+
+  function formatAgo(isoStr) {
+    const ms = Date.parse(isoStr);
+    if (isNaN(ms)) return "Recently";
+    const mins = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    if (mins < 60) return mins + "m ago";
+    const hrs = Math.round(mins / 60);
+    return hrs + "h ago";
+  }
+
+  window.LIVE_ODDS_FEED = null;
+
+  window.renderLivePillHtml = function(bout, mode) {
+    const ls = evaluateLiveState(bout, findLiveQuoteForPick(bout));
+    if (!ls) return "";
     const fmt = (a) => (typeof fmtAmer === "function" ? fmtAmer(a) : (a > 0 ? "+" + a : String(a)));
-    const slugFn = (n) => (typeof fighterSlug === "function" ? fighterSlug(n) : String(n || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
-    rowsEl.innerHTML = evPlays.map(b => {
-      const cmpUrl = "fighters.html?compare=" + encodeURIComponent(slugFn(b.f1)) + "," + encodeURIComponent(slugFn(b.f2));
-      return '<div class="bg-[#100D19] border border-emerald-500/35 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">' +
-        '<div class="space-y-1">' +
-          '<div class="flex items-center justify-between gap-2">' +
-            '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">+' + b.ev_pct + '% EV · ' + Number(b.kelly).toFixed(2) + 'u</span>' +
-            '<span class="font-mono text-[10px] text-[#AAA3B5]">' + (b.book || "Consensus") + '</span>' +
+    if (mode === "table") {
+      return '<div class="mt-1"><span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border text-[10px] font-mono font-bold whitespace-nowrap ' + ls.pillCls + '">LIVE ' + fmt(ls.liveOdds) + ' ' + escLive(ls.bookShort) + ' · ' + ls.label + '</span></div>';
+    }
+    return '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[10px] font-mono font-bold ' + ls.pillCls + '">LIVE: ' + fmt(ls.liveOdds) + ' ' + escLive(ls.bookShort) + ' · ' + ls.label + '</span>';
+  };
+
+  function drawLineWatch() {
+    const meta = window.MMA_META || {};
+    const data = window.RIYADH_DATA || [];
+    const evPlays = data.filter(b => b.status === "POLY_EV" && !b.scratched);
+    const feed = window.LIVE_ODDS_FEED;
+    const prefs = getUserBetPrefs();
+    const lockedMs = meta.lockedAt ? Date.parse(meta.lockedAt) : NaN;
+    const ageHrs = !isNaN(lockedMs) ? (Date.now() - lockedMs) / 3600000 : 0;
+    const isStale = !isNaN(lockedMs) && ageHrs > 24;
+
+    const badge = document.getElementById("lw-freshness-badge");
+    if (badge) {
+      if (feed && feed.updated_at) {
+        const bookTag = (prefs.preferredBook && prefs.preferredBook !== "BEST") ? (" · " + escLive(prefs.preferredBook)) : "";
+        badge.innerHTML = '<span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Live Odds · Updated ' + formatAgo(feed.updated_at) + bookTag + '</span>';
+        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40";
+      } else {
+        const dtStr = !isNaN(lockedMs) ? new Date(lockedMs).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "Recent";
+        if (isStale) {
+          badge.textContent = "Lines >24h old (" + dtStr + "): Verify live book";
+          badge.className = "px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40";
+        } else {
+          badge.textContent = "Fresh Checkpoint · Locked " + dtStr;
+          badge.className = "px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40";
+        }
+      }
+    }
+
+    const rowsEl = document.getElementById("lw-rows");
+    if (rowsEl && evPlays.length) {
+      const fmt = (a) => (typeof fmtAmer === "function" ? fmtAmer(a) : (a > 0 ? "+" + a : String(a)));
+      const slugFn = (n) => (typeof fighterSlug === "function" ? fighterSlug(n) : String(n || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
+      rowsEl.innerHTML = evPlays.map(b => {
+        const cmpUrl = "fighters.html?compare=" + encodeURIComponent(slugFn(b.f1)) + "," + encodeURIComponent(slugFn(b.f2));
+        const ls = evaluateLiveState(b, findLiveQuoteForPick(b));
+        const cardBorder = ls && ls.state === "PAST_MAX" ? "border-amber-500/40" : "border-emerald-500/35";
+        const dollarHint = prefs.unitSize > 0 ? (" ($" + (Number(b.kelly) * prefs.unitSize).toFixed(2) + ")") : "";
+        const liveEvStr = ls ? ((ls.liveEv >= 0 ? "+" : "") + ls.liveEv.toFixed(1) + "% EV") : "";
+
+        const oddsBoxesHtml = ls
+          ? '<div class="grid grid-cols-2 gap-2 pt-1">' +
+              '<div class="bg-[#171321] border border-[#332941] rounded-lg p-2.5">' +
+                '<div class="text-[9px] font-mono uppercase text-[#AAA3B5]">Posted (Locked)</div>' +
+                '<div class="text-sm font-black font-mono text-[#F5F3F8] mt-0.5">' + fmt(b.retail_amer) + '</div>' +
+                '<div class="text-[10px] font-mono text-[#A78BFA] mt-0.5">' + (b.book || "Consensus") + ' · +' + b.ev_pct + '%</div>' +
+              '</div>' +
+              '<div class="border rounded-lg p-2.5 ' + ls.boxCls + '">' +
+                '<div class="flex items-center justify-between gap-1">' +
+                  '<span class="text-[9px] font-mono uppercase font-bold ' + ls.priceCls + '">Live Now</span>' +
+                  '<span class="text-[8px] font-mono px-1 py-0.5 rounded font-bold ' + ls.badgeCls + '">' + (ls.state === "PLAYABLE" ? "PLAYABLE" : "+CLV") + '</span>' +
+                '</div>' +
+                '<div class="text-sm font-black font-mono mt-0.5 ' + ls.priceCls + '">' + fmt(ls.liveOdds) + '</div>' +
+                '<div class="text-[10px] font-mono text-[#F5F3F8]/80 mt-0.5">' + escLive(ls.bookShort) + ' · ' + (ls.state === "PLAYABLE" ? liveEvStr : "Past Max") + '</div>' +
+              '</div>' +
+            '</div>'
+          : '<div class="text-[11px] text-[#AAA3B5]">vs ' + (b.pick === b.f1 ? b.f2 : b.f1) + '</div>';
+
+        return '<div class="bg-[#100D19] border ' + cardBorder + ' rounded-xl p-3.5 flex flex-col justify-between gap-2.5">' +
+          '<div class="space-y-2">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">Stake ' + Number(b.kelly).toFixed(2) + 'u' + dollarHint + ' · Max ' + fmt(b.max_amer) + '</span>' +
+              '<span class="font-mono text-[10px] text-[#AAA3B5]">Model ' + b.prob + '%</span>' +
+            '</div>' +
+            (ls
+              ? '<div><div class="font-bold text-sm text-[#F5F3F8]">' + b.pick + '</div><div class="text-[11px] text-[#AAA3B5]">vs ' + (b.pick === b.f1 ? b.f2 : b.f1) + '</div></div>'
+              : '<div class="font-bold text-sm text-[#F5F3F8]">' + b.pick + ' <span class="font-mono text-emerald-300">' + fmt(b.retail_amer) + '</span> <span class="text-[10px] font-mono text-[#AAA3B5]">(' + (b.book || "Consensus") + ')</span></div>') +
+            oddsBoxesHtml +
           '</div>' +
-          '<div class="font-bold text-sm text-[#F5F3F8]">' + b.pick + ' <span class="font-mono text-emerald-300">' + fmt(b.retail_amer) + '</span></div>' +
-          '<div class="text-[11px] text-[#AAA3B5]">vs ' + (b.pick === b.f1 ? b.f2 : b.f1) + ' · Model ' + b.prob + '%</div>' +
-        '</div>' +
-        '<div class="flex items-center justify-between gap-2 pt-2 border-t border-[#332941]/70">' +
-          '<a href="#bout-' + b.id + '" class="text-[11px] font-semibold text-[#F5F3F8] hover:text-[#A78BFA]">Bout #' + b.id + ' ↓</a>' +
-          '<a href="' + cmpUrl + '" class="text-[11px] font-semibold text-[#A78BFA] hover:underline">Compare H2H →</a>' +
-        '</div>' +
-      '</div>';
-    }).join("");
+          '<div class="flex items-center justify-between gap-2 pt-2 border-t border-[#332941]/70">' +
+            '<a href="#bout-' + b.id + '" class="text-[11px] font-semibold text-[#F5F3F8] hover:text-[#A78BFA]">Bout #' + b.id + ' ↓</a>' +
+            '<div class="flex items-center gap-2.5">' +
+              '<a href="vip.html?track=' + b.id + '#member-bet-locker" class="text-[11px] font-bold text-emerald-300 hover:underline">+ Track</a>' +
+              '<a href="' + cmpUrl + '" class="text-[11px] font-semibold text-[#A78BFA] hover:underline">Compare H2H →</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
   }
 
-  // 3. Render 1-line summary bar on index.html
-  const idxBar = document.getElementById("idx-line-watch-text");
-  const idxStale = document.getElementById("idx-line-watch-stale");
-  if (idxBar && evPlays.length) {
-    const topPlay = [...evPlays].sort((a, b) => b.ev_pct - a.ev_pct)[0];
-    const fmt = (a) => (typeof fmtAmer === "function" ? fmtAmer(a) : (a > 0 ? "+" + a : String(a)));
-    idxBar.innerHTML = '<strong>' + evPlays.length + ' Active +EV Plays</strong> for UFC Riyadh — Top Edge: <span class="text-emerald-300 font-mono font-bold">' + topPlay.pick + ' ' + fmt(topPlay.retail_amer) + ' (+' + topPlay.ev_pct + '% EV · ' + (topPlay.book || "") + ')</span>';
-    if (idxStale && isStale) {
-      idxStale.textContent = "Verify live book";
-      idxStale.className = "px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-[10px] font-mono font-bold text-amber-300 shrink-0";
-    }
+  window.renderLineWatch = drawLineWatch;
+  drawLineWatch();
+
+  if (typeof fetch === "function") {
+    fetch("./live-odds.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+      .then(r => (r.ok ? r.json() : null))
+      .then(json => {
+        if (json && Array.isArray(json.bouts) && json.bouts.length) {
+          window.LIVE_ODDS_FEED = json;
+          drawLineWatch();
+          if (typeof renderRiyadhRadar === "function" && document.getElementById("riyadh-radar-body")) {
+            renderRiyadhRadar(window.CURRENT_RADAR_FILTER || "ALL");
+          }
+        }
+      })
+      .catch(() => {});
   }
 })();
 </script>

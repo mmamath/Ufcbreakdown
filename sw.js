@@ -1,4 +1,4 @@
-const CACHE_NAME = "mma-math-2026-12-01-r1";
+const CACHE_NAME = "mma-math-2026-12-01-r2";
 const STATIC_ASSETS = [
   "./manifest.json",
   "./icon-192.png",
@@ -37,7 +37,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  const isStatic = /\.(png|jpg|jpeg|webp|svg|ico|json)$/i.test(url.pathname);
+  const isLiveOdds = /\/live-odds\.json$/i.test(url.pathname);
+  const isStatic = !isLiveOdds && /\.(png|jpg|jpeg|webp|svg|ico|json)$/i.test(url.pathname);
   if (isStatic) {
     // Cache-first for versioned static assets
     event.respondWith(
@@ -66,12 +67,16 @@ self.addEventListener("fetch", (event) => {
         return res;
       })
       .catch(() =>
-        caches.match(event.request).then((cached) =>
-          cached || caches.match("./index.html") || new Response(
+        caches.match(event.request).then((cached) => {
+          if (cached) return cached;
+          if (isLiveOdds) {
+            return new Response("{}", { status: 503, headers: { "Content-Type": "application/json" } });
+          }
+          return caches.match("./index.html") || new Response(
             "<!DOCTYPE html><html><body style='background:#100D19;color:#F5F3F8;font-family:sans-serif;padding:2rem;text-align:center'><h2>Offline</h2><p>Reconnect to view the latest Engine v5.1 odds and predictions.</p></body></html>",
             { headers: { "Content-Type": "text/html; charset=utf-8" } }
-          )
-        )
+          );
+        })
       )
   );
 });

@@ -202,6 +202,190 @@
   </section>
 
 
+
+  <!-- Member Sportsbook, Bankroll & Personal Bet Locker -->
+  <section id="member-bet-locker" class="bg-gradient-to-br from-[#171321] via-[#1B1429] to-[#211735] border border-[#7041B8]/45 rounded-xl p-5 sm:p-6 space-y-6">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-bold">Personal Betting Workspace · Private via RLS</div>
+        <h2 class="text-xl sm:text-2xl font-black text-[#F5F3F8] mt-0.5">My Sportsbook &amp; Bet Locker</h2>
+        <p class="text-xs text-[#AAA3B5] mt-1">Pick your casino so Next Card and Home show live odds from your book, set your unit size, and log moneyline, method, or round bets before walkouts.</p>
+      </div>
+      <span id="locker-sync-pill" class="px-2.5 py-1 rounded-full bg-[#100D19] border border-[#332941] text-[11px] font-mono font-bold text-[#A78BFA]">
+        Local Mode · Sign in to cloud sync
+      </span>
+    </div>
+
+    <!-- 4 Live Bankroll KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-[#100D19] border border-[#332941] rounded-xl p-3.5">
+        <div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Current Bankroll</div>
+        <div id="bl-kpi-roll" class="text-lg sm:text-xl font-black font-mono text-[#F5F3F8] mt-0.5">$1,000.00</div>
+        <div id="bl-kpi-pnl" class="text-[11px] font-mono text-emerald-400 mt-0.5">+$0.00 (+0.00u)</div>
+      </div>
+      <div class="bg-[#100D19] border border-[#332941] rounded-xl p-3.5">
+        <div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Personal Record</div>
+        <div id="bl-kpi-rec" class="text-lg sm:text-xl font-black font-mono text-[#F5F3F8] mt-0.5">0-0-0</div>
+        <div id="bl-kpi-roi" class="text-[11px] font-mono text-[#A78BFA] mt-0.5">0.0% Win · +0.0% ROI</div>
+      </div>
+      <div class="bg-[#100D19] border border-[#332941] rounded-xl p-3.5">
+        <div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Pending Risk</div>
+        <div id="bl-kpi-pend" class="text-lg sm:text-xl font-black font-mono text-amber-300 mt-0.5">$0.00</div>
+        <div id="bl-kpi-avail" class="text-[11px] font-mono text-[#AAA3B5] mt-0.5">Available: $1,000.00</div>
+      </div>
+      <div class="bg-[#100D19] border border-emerald-500/35 rounded-xl p-3.5">
+        <div class="text-[10px] font-mono uppercase text-emerald-300">Active Sportsbook</div>
+        <div id="bl-kpi-book" class="text-base sm:text-lg font-black text-[#F5F3F8] mt-0.5 truncate">Best Available</div>
+        <div id="bl-kpi-unit" class="text-[11px] font-mono text-emerald-300/90 mt-0.5">1u = $10.00</div>
+      </div>
+    </div>
+
+    <!-- Sportsbook & Unit Controls -->
+    <div class="bg-[#100D19] border border-[#332941] rounded-xl p-4 space-y-4">
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[#F5F3F8]">1. Preferred Sportsbook / Casino</span>
+          <span class="text-[11px] text-[#AAA3B5]">Applies automatically on Next Card &amp; Home</span>
+        </div>
+        <div id="bl-book-picker" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-[#332941]/70">
+        <div class="space-y-2">
+          <span class="text-xs font-bold text-[#F5F3F8]">2. Unit Size (1u in $)</span>
+          <div id="bl-unit-presets" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex items-center gap-2 pt-1">
+            <span class="text-[11px] text-[#AAA3B5]">Custom 1u:</span>
+            <div class="flex items-center bg-[#171321] border border-[#332941] focus-within:border-[#7041B8] rounded-md px-2.5 py-1.5 w-28">
+              <span class="text-xs font-mono text-[#A78BFA] mr-1">$</span>
+              <input id="bl-unit-input" type="number" min="1" step="1" value="10" onchange="blUpdatePrefs()" class="w-full bg-transparent text-xs font-mono text-[#F5F3F8] outline-none"/>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <span class="text-xs font-bold text-[#F5F3F8]">3. Starting Bankroll ($)</span>
+          <div class="flex items-center gap-2.5">
+            <div class="flex items-center bg-[#171321] border border-[#332941] focus-within:border-[#7041B8] rounded-md px-3 py-1.5 w-40">
+              <span class="text-xs font-mono text-[#A78BFA] mr-1">$</span>
+              <input id="bl-roll-input" type="number" min="10" step="10" value="1000" onchange="blUpdatePrefs()" class="w-full bg-transparent text-xs font-mono text-[#F5F3F8] outline-none"/>
+            </div>
+            <button type="button" onclick="blSavePrefsToCloud(true)" class="px-3.5 py-1.5 rounded-md bg-[#7041B8] hover:bg-[#8B5CF6] text-xs font-bold text-[#F5F3F8] transition">Save Settings</button>
+          </div>
+          <div id="bl-pref-msg" class="hidden text-[11px] font-semibold text-emerald-300"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Log UFC Riyadh +EV Plays -->
+    <div class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-bold">UFC Riyadh (Dec 5) · No Backdating</div>
+          <h3 class="text-base font-black text-[#F5F3F8]">Quick-Log Active +EV Plays (<span id="bl-logger-book" class="text-emerald-300">Best Available</span>)</h3>
+        </div>
+        <button type="button" onclick="blOpenModal(1)" class="px-3.5 py-2 rounded-lg bg-[#7041B8] hover:bg-[#8B5CF6] text-xs font-bold text-[#F5F3F8] transition">+ Log Any Bout / Prop</button>
+      </div>
+      <div id="bl-quick-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </div>
+
+    <!-- Personal Bet Locker Ticket List -->
+    <div class="space-y-3 pt-2 border-t border-[#332941]/70">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-base font-black text-[#F5F3F8]">My Logged Tickets</h3>
+        <div class="flex items-center gap-1.5 text-xs">
+          <button type="button" onclick="blSetFilter('ALL')" data-bllf="ALL" class="px-2.5 py-1 rounded-md font-bold bg-[#7041B8] text-[#F5F3F8]">All</button>
+          <button type="button" onclick="blSetFilter('PENDING')" data-bllf="PENDING" class="px-2.5 py-1 rounded-md font-bold bg-[#100D19] border border-[#332941] text-[#AAA3B5]">Pending</button>
+          <button type="button" onclick="blSetFilter('GRADED')" data-bllf="GRADED" class="px-2.5 py-1 rounded-md font-bold bg-[#100D19] border border-[#332941] text-[#AAA3B5]">Graded</button>
+        </div>
+      </div>
+      <div id="bl-ticket-list" class="space-y-2.5"></div>
+    </div>
+  </section>
+
+  <!-- Bet Logger Modal (Supports Moneyline, Methods, ITD, Totals & Exact Rounds + Anti-Backdating) -->
+  <div id="bl-modal" onclick="if(event.target===this)blCloseModal()" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#171321] border border-[#7041B8]/60 rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[10px] font-mono uppercase text-emerald-400 font-bold">Pre-Fight Lock · No Backdating</div>
+          <h3 id="bl-modal-title" class="text-lg font-black text-[#F5F3F8]">Log Ticket</h3>
+        </div>
+        <button type="button" onclick="blCloseModal()" class="px-2.5 py-1 rounded-md bg-[#100D19] border border-[#332941] text-xs text-[#AAA3B5] hover:text-[#F5F3F8]">Close</button>
+      </div>
+
+      <div id="bl-modal-lock-warn" class="hidden rounded-lg bg-rose-500/15 border border-rose-500/40 px-3 py-2 text-xs text-rose-200 font-semibold">
+        Betting window closed: this bout has already started. Backdating is disabled.
+      </div>
+
+      <form onsubmit="blSubmitTicket(event)" class="space-y-3 text-xs">
+        <div>
+          <label for="bl-m-bout" class="block text-[11px] font-semibold text-[#AAA3B5] mb-1">UFC Riyadh Bout</label>
+          <select id="bl-m-bout" onchange="blOnModalBoutChange()" class="w-full bg-[#100D19] border border-[#332941] rounded-lg px-3 py-2 text-[#F5F3F8] outline-none focus:border-[#7041B8]"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="bl-m-side" class="block text-[11px] font-semibold text-[#AAA3B5] mb-1">Side / Fighter</label>
+            <select id="bl-m-side" onchange="blOnModalMarketChange()" class="w-full bg-[#100D19] border border-[#332941] rounded-lg px-3 py-2 text-[#F5F3F8] outline-none focus:border-[#7041B8]"></select>
+          </div>
+          <div>
+            <label for="bl-m-market" class="block text-[11px] font-semibold text-[#AAA3B5] mb-1">Bet Type / Prop</label>
+            <select id="bl-m-market" onchange="blOnModalMarketChange()" class="w-full bg-[#100D19] border border-[#332941] rounded-lg px-3 py-2 text-[#F5F3F8] outline-none focus:border-[#7041B8]">
+              <option value="ML">Moneyline (ML)</option>
+              <option value="KO">By KO / TKO</option>
+              <option value="SUB">By Submission</option>
+              <option value="DEC">By Decision</option>
+              <option value="ITD">Inside the Distance (ITD)</option>
+              <option value="OU">Over / Under Rounds</option>
+              <option value="RND">Exact Round</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="bl-m-detail-wrap" class="hidden">
+          <label for="bl-m-detail" class="block text-[11px] font-semibold text-[#AAA3B5] mb-1">Prop Detail (e.g., Under 2.5 Rounds or Round 1)</label>
+          <input id="bl-m-detail" type="text" maxlength="40" placeholder="e.g. Under 2.5 Rounds or Round 1" class="w-full bg-[#100D19] border border-[#332941] rounded-lg px-3 py-2 text-[#F5F3F8] outline-none focus:border-[#7041B8]"/>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="bl-m-book" class="block text-[11px] font-semibold text-[#AAA3B5] mb-1">Sportsbook</label>
+            <select id="bl-m-book" onchange="blOnModalMarketChange()" class="w-full bg-[#100D19] border border-[#332941] rounded-lg px-3 py-2 text-[#F5F3F8] outline-none focus:border-[#7041B8]"></select>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+              <label for="bl-m-odds" class="text-[11px] font-semibold text-[#AAA3B5]">Odds Taken (US)</label>
+              <span id="bl-m-fair-hint" class="text-[10px] font-mono text-[#A78BFA]"></span>
+            </div>
+            <input id="bl-m-odds" type="number" required placeholder="e.g. +145 or -130" oninput="blUpdateModalCalc()" class="w-full bg-[#100D19] border border-[#332941] rounded-lg px-3 py-2 font-mono text-[#F5F3F8] outline-none focus:border-[#7041B8]"/>
+          </div>
+        </div>
+
+        <div>
+          <label for="bl-m-stake" class="block text-[11px] font-semibold text-[#AAA3B5] mb-1">Amount Risked ($)</label>
+          <input id="bl-m-stake" type="number" min="0.5" step="0.5" required oninput="blUpdateModalCalc()" class="w-full bg-[#100D19] border border-[#332941] rounded-lg px-3 py-2 font-mono text-[#F5F3F8] outline-none focus:border-[#7041B8]"/>
+        </div>
+
+        <div class="bg-[#100D19] border border-[#332941] rounded-xl p-3 flex items-center justify-between font-mono">
+          <div>
+            <div class="text-[10px] text-[#AAA3B5]">Unit Equivalent</div>
+            <div id="bl-m-units" class="text-sm font-bold text-[#A78BFA]">1.00u</div>
+          </div>
+          <div class="text-right">
+            <div class="text-[10px] text-[#AAA3B5]">Est. Profit if Win</div>
+            <div id="bl-m-profit" class="text-sm font-bold text-emerald-400">+$0.00</div>
+          </div>
+        </div>
+
+        <div id="bl-m-err" class="hidden text-[11px] font-semibold text-rose-300"></div>
+
+        <button id="bl-m-submit" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#100D19] font-black text-sm transition">
+          Lock Pre-Fight Ticket
+        </button>
+      </form>
+    </div>
+  </div>
+
+
   <!-- Top Beer Supporters -->
   <section id="top-supporters-section" class="bg-gradient-to-br from-[#171321] via-[#1B1429] to-[#211735] border border-amber-500/35 rounded-xl p-6 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -270,7 +454,7 @@
   </div>
 </footer>
 <script>
-window.MMA_META = {"release": "Riyadh v1", "engine": "Engine v5.1", "event": "UFC Fight Night: Adesanya vs. Magomedov", "eventDate": "2026-12-05", "lockedAt": "2026-11-28T09:19:00-08:00", "simRuns": 1000};
+window.MMA_META = {"release": "Riyadh v1", "engine": "Engine v5.1", "event": "UFC Fight Night: Adesanya vs. Magomedov", "eventDate": "2026-12-05", "lockedAt": "2026-11-30T09:53:00-08:00", "simRuns": 1000};
 window.RIYADH_DATA = [{"id": 1, "card": "Main", "weight": "Middleweight", "rounds": 5, "matchup": "Israel Adesanya vs. Shara Magomedov", "f1": "Israel Adesanya", "f2": "Shara Magomedov", "pick": "Shara Magomedov", "prob": 50.1, "opp_prob": 49.9, "pure_prob": 52.5, "sharp_prob": 40.4, "sharp_amer": 144, "retail_amer": 145, "book": "Caesars", "max_amer": 107, "ev_pct": 22.7, "retail_ev": 22.7, "sharp_ev": 22.7, "kelly": 2.0, "high_conv": false, "conf_tier": "Coin-Flip Lean", "ko_pct": 39.8, "sub_pct": 8.2, "dec_pct": 52.0, "prop_lean": "Decision (52%)", "status": "POLY_EV", "status_label": "+EV DOG 2.00u (+22.7% EV)", "script": "5-round Middleweight · Sim: 40% KO / 8% Sub / 52% Dec", "key_drivers": ["Volume & durability gap: Shara fires 7.53 SLpM against Adesanya's fading 3.93 SLpM after back-to-back R2 stoppage losses", "Frame vs. youth: Adesanya holds a 7-inch reach edge (80\" vs. 73\"), but Magomedov is nearly five years younger over five rounds", "Price check: Caesars +145 turns a 50.1% Coin-Flip Lean into a +22.7% EV underdog spot (2.00u)"], "uncertainty_note": "At 37 and carrying four straight losses (including back-to-back TKO finishes to Imavov and Pyfer) Adesanya still commands -170 respect from legacy bettors. Shara Magomedov brings chaotic volume and nearly twice the output at range, making +145 Caesars a classic value fade on an aging legend even though our model treats the winner as a virtual coin flip.", "f1_stats": {"ufc_bouts": 19, "age": 37.3, "reach": 80.0, "slpm": 3.93, "sapm": 3.11, "td": 0.05, "td_def": 76, "loc": "A+"}, "f2_stats": {"ufc_bouts": 7, "age": 32.5, "reach": 73.0, "slpm": 7.53, "sapm": 4.33, "td": 0.0, "td_def": 73, "loc": "B+"}}, {"id": 2, "card": "Main", "weight": "Welterweight", "rounds": 5, "matchup": "Ian Machado Garry vs. Yaroslav Amosov", "f1": "Ian Machado Garry", "f2": "Yaroslav Amosov", "pick": "Ian Machado Garry", "prob": 57.6, "opp_prob": 42.4, "pure_prob": 57.2, "sharp_prob": 61.1, "sharp_amer": -163, "retail_amer": -178, "book": "FanDuel", "max_amer": -126, "ev_pct": -10.0, "retail_ev": -10.0, "sharp_ev": -10.0, "kelly": 0.0, "high_conv": true, "conf_tier": "Confident Graded Pick", "ko_pct": 26.6, "sub_pct": 18.0, "dec_pct": 55.4, "prop_lean": "Decision (55%)", "status": "PASS", "status_label": "Pass (-10.0% EV)", "script": "5-round Welterweight · Sim: 27% KO / 18% Sub / 55% Dec", "key_drivers": ["Out-fighting vs. chain wrestling: Garry doubles Amosov's striking output (6.27 vs. 3.40 SLpM) behind 80% UFC takedown defense", "Submission threat: Amosov has tapped Neil Magny and Joel Alvarez in his first two Octagon walks", "Market discipline: At 57.6% Confident Pick vs. FanDuel -178 (-10.0% EV), the math says pass"], "uncertainty_note": "The UFC's #1 welterweight contender vs. an undefeated-until-Jason-Jackson former Bellator champ is style-versus-style at its purest. Garry's sniper footwork should frustrate Amosov across five rounds, but -178 at FanDuel leaves zero betting margin when Amosov brings 3.20 takedowns per 15 minutes and back-to-back UFC chokes.", "f1_stats": {"ufc_bouts": 11, "age": 29.0, "reach": 74.0, "slpm": 6.27, "sapm": 3.49, "td": 0.55, "td_def": 80, "loc": "A+"}, "f2_stats": {"ufc_bouts": 2, "age": 33.2, "reach": 75.0, "slpm": 3.4, "sapm": 2.4, "td": 3.2, "td_def": "N/A (0 att)", "loc": "A-"}}, {"id": 3, "card": "Main", "weight": "Heavyweight", "rounds": 3, "matchup": "Mario Pinto vs. Serghei Spivac", "f1": "Mario Pinto", "f2": "Serghei Spivac", "pick": "Mario Pinto", "prob": 64.0, "opp_prob": 36.0, "pure_prob": 63.2, "sharp_prob": 72.6, "sharp_amer": -270, "retail_amer": -300, "book": "Caesars", "max_amer": -162, "ev_pct": -14.7, "retail_ev": -14.7, "sharp_ev": -14.7, "kelly": 0.0, "high_conv": true, "conf_tier": "Confident Graded Pick", "ko_pct": 44.1, "sub_pct": 19.3, "dec_pct": 36.6, "prop_lean": "KO/TKO (44%)", "status": "AVOID_JUICE", "status_label": "BOUT OFF · Scratched (Nov 30)", "script": "3-round Heavyweight · Sim: 44% KO / 19% Sub / 37% Dec", "key_drivers": ["Clean striking edge: Pinto lands 4.20 SLpM with 44% KO equity in our sim against Spivac's 3.79 SApM", "Grappling wildcard: Spivac averages 4.56 takedowns per 15 minutes and has three recent losses by finish or decision", "Steep chalk: 64.0% Confident Pick is nowhere near enough to lay Caesars -300 (-14.7% EV)"], "uncertainty_note": "Mario Pinto enters unbeaten and athletic enough to stuff Spivac's early entries (100% UFC TDD so far), while Spivac remains a dangerous top-control grappler if he drags this past the first exchange. The matchup favors Pinto clearly, yet -300 on a heavyweight with four UFC appearances is pure pass territory.", "f1_stats": {"ufc_bouts": 4, "age": 28.0, "reach": 79.0, "slpm": 4.2, "sapm": 2.8, "td": 1.2, "td_def": 100, "loc": "B+"}, "f2_stats": {"ufc_bouts": 15, "age": 31.8, "reach": 78.0, "slpm": 3.54, "sapm": 3.79, "td": 4.56, "td_def": 63, "loc": "A"}, "scratched": true}, {"id": 4, "card": "Main", "weight": "Welterweight", "rounds": 3, "matchup": "Islam Dulatov vs. Levan Chokheli", "f1": "Islam Dulatov", "f2": "Levan Chokheli", "pick": "Islam Dulatov", "prob": 60.8, "opp_prob": 39.2, "pure_prob": 57.6, "sharp_prob": 62.5, "sharp_amer": -170, "retail_amer": -170, "book": "Caesars", "max_amer": -142, "ev_pct": -3.4, "retail_ev": -3.4, "sharp_ev": -3.4, "kelly": 0.0, "high_conv": true, "conf_tier": "Confident Graded Pick", "ko_pct": 44.5, "sub_pct": 9.6, "dec_pct": 45.9, "prop_lean": "Decision (46%)", "status": "PASS", "status_label": "Pass (-3.4% EV)", "script": "3-round Welterweight · Sim: 44% KO / 10% Sub / 46% Dec", "key_drivers": ["Reach & snap: Dulatov's 75\" frame lets him counter Chokheli's entries from range", "Early danger: Both men carry high Round 1 finish rates (45% KO simulation split overall)", "Pass on price: 60.8% Confident Pick needs -142 or better; Caesars -170 leaves -3.4% EV"], "uncertainty_note": "Two big welterweights with heavy hands collide here, Dulatov has finished all five opponents in his recent run (four in Round 1), while Chokheli brings Bellator seasoning and leg-kick power. Dulatov's 3-inch reach edge and cleaner boxing give him the nod, though -170 is too rich for a two-fight UFC sample.", "f1_stats": {"ufc_bouts": 2, "age": 28.3, "reach": 75.0, "slpm": 4.5, "sapm": 3.1, "td": 1.8, "td_def": 100, "loc": "B+"}, "f2_stats": {"ufc_bouts": 1, "age": 30.2, "reach": 72.0, "slpm": 4.1, "sapm": 3.4, "td": 1.5, "td_def": "N/A (0 att)", "loc": "B+"}}, {"id": 5, "card": "Main", "weight": "Lightweight", "rounds": 3, "matchup": "Akbar Abdullaev vs. Mairon Santos", "f1": "Akbar Abdullaev", "f2": "Mairon Santos", "pick": "Akbar Abdullaev", "prob": 63.8, "opp_prob": 36.2, "pure_prob": 57.7, "sharp_prob": 72.6, "sharp_amer": -270, "retail_amer": -290, "book": "Caesars", "max_amer": -160, "ev_pct": -14.2, "retail_ev": -14.2, "sharp_ev": -14.2, "kelly": 0.0, "high_conv": true, "conf_tier": "Confident Graded Pick", "ko_pct": 39.0, "sub_pct": 9.9, "dec_pct": 51.1, "prop_lean": "Decision (51%)", "status": "AVOID_JUICE", "status_label": "Odds Too Steep (-290)", "script": "3-round Lightweight · Sim: 39% KO / 10% Sub / 51% Dec", "key_drivers": ["Pace & versatility: Abdullaev blends 4.80 SLpM with 2.40 TD/15m against Santos's 69% takedown defense", "Youth & grit check: Santos is 2.6 years younger with three UFC wins, keeping KO/Dec splits close", "Steep price: 63.8% Confident Pick vs. Caesars -290 juice triggers an automatic pass (-14.2% EV)"], "uncertainty_note": "Former ONE standout Akbar Abdullaev has steamrolled virtually everyone he's touched, pairing crisp striking with timely level changes (2.40 TD/15m). Mairon Santos is a tough 3-round technician, but Abdullaev's pressure should dictate terms, even if -290 makes it unplayable on the moneyline.", "f1_stats": {"ufc_bouts": 2, "age": 28.9, "reach": 72.0, "slpm": 4.8, "sapm": 2.9, "td": 2.4, "td_def": "N/A (0 att)", "loc": "B+"}, "f2_stats": {"ufc_bouts": 4, "age": 26.3, "reach": 72.0, "slpm": 4.2, "sapm": 3.3, "td": 0.6, "td_def": 69, "loc": "B+"}}, {"id": 6, "card": "Main", "weight": "Light Heavyweight", "rounds": 3, "matchup": "Magomed Tuchalov vs. Ion Cutelaba", "f1": "Magomed Tuchalov", "f2": "Ion Cutelaba", "pick": "Magomed Tuchalov", "prob": 60.3, "opp_prob": 39.7, "pure_prob": 58.2, "sharp_prob": 61.5, "sharp_amer": -163, "retail_amer": -185, "book": "DraftKings", "max_amer": -139, "ev_pct": -7.1, "retail_ev": -7.1, "sharp_ev": -7.1, "kelly": 0.0, "high_conv": true, "conf_tier": "Confident Graded Pick", "ko_pct": 39.5, "sub_pct": 23.6, "dec_pct": 36.9, "prop_lean": "KO/TKO (40%)", "status": "PASS", "status_label": "Pass (-7.1% EV)", "script": "3-round Light Heavyweight · Sim: 40% KO / 24% Sub / 37% Dec", "key_drivers": ["Veteran chaos vs. composure: Cutelaba averages 4.17 TD/15m, while Tuchalov hasn't surrendered a UFC takedown yet", "Physical edge: Tuchalov is 5.4 years younger with a 78\" vs. 75\" reach advantage", "No value at -185: 60.3% Confident Pick comes up short of DraftKings' -185 ask (-7.1% EV)"], "uncertainty_note": "Classic undefeated prospect test against a 20-fight UFC veteran who refuses to have a boring round. Cutelaba will shoot early (4.17 TD/15m) and wing hooks, but if Tuchalov's youth and 3-inch reach hold up through Round 1, Cutelaba's fading durability opens the door late.", "f1_stats": {"ufc_bouts": 1, "age": 27.5, "reach": 78.0, "slpm": 4.1, "sapm": 3.0, "td": 2.0, "td_def": 100, "loc": "B"}, "f2_stats": {"ufc_bouts": 20, "age": 32.9, "reach": 75.0, "slpm": 4.44, "sapm": 3.43, "td": 4.17, "td_def": 76, "loc": "A"}}, {"id": 7, "card": "Main", "weight": "Featherweight", "rounds": 3, "matchup": "Luke Riley vs. Gabriel Santos", "f1": "Luke Riley", "f2": "Gabriel Santos", "pick": "Luke Riley", "prob": 62.4, "opp_prob": 37.6, "pure_prob": 59.9, "sharp_prob": 62.5, "sharp_amer": -194, "retail_amer": -145, "book": "Caesars", "max_amer": -152, "ev_pct": 5.4, "retail_ev": 5.4, "sharp_ev": 5.4, "kelly": 1.97, "high_conv": true, "conf_tier": "Confident Graded Pick", "ko_pct": 33.0, "sub_pct": 15.7, "dec_pct": 51.3, "prop_lean": "Decision (51%)", "status": "POLY_EV", "status_label": "BET 1.97u (+5.4% EV)", "script": "3-round Featherweight · Sim: 33% KO / 16% Sub / 51% Dec", "key_drivers": ["Clear steam gap: Caesars -145 sits well below sharp -194, giving a 62.4% Confident Pick +5.4% EV (1.97u)", "Volume vs. takedowns: Riley's 6.67 SLpM meets Santos's 4.34 TD/15m against Riley's 37% UFC takedown defense", "3-Stage Rocket radar: 57.7% of sims pass 2.5 rounds (32.4% Dec / 24.8% KO) if Riley survives early mat control"], "uncertainty_note": "Luke Riley is one of two Confident Picks on the board where the sportsbooks actually hung a playable number. Expect Gabriel Santos to shoot relentlessly to avoid a firefight, yet Riley's 6.67 SLpM boxing pace and 4-for-5 finish streak give him multiple paths against a -145 Caesars line that sharp markets already steamed to -194.", "f1_stats": {"ufc_bouts": 3, "age": 27.4, "reach": 69.0, "slpm": 6.67, "sapm": 3.86, "td": 0.0, "td_def": 37, "loc": "B+"}, "f2_stats": {"ufc_bouts": 4, "age": 30.0, "reach": 70.0, "slpm": 4.35, "sapm": 4.31, "td": 4.34, "td_def": 87, "loc": "B+"}}, {"id": 8, "card": "Prelim", "weight": "Flyweight", "rounds": 3, "matchup": "Jafel Filho vs. Bruno Silva", "f1": "Jafel Filho", "f2": "Bruno Silva", "pick": "Jafel Filho", "prob": 61.5, "opp_prob": 38.5, "pure_prob": 67.3, "sharp_prob": 53.1, "sharp_amer": -127, "retail_amer": -130, "book": "Caesars", "max_amer": -147, "ev_pct": 8.8, "retail_ev": 8.8, "sharp_ev": 8.8, "kelly": 2.86, "high_conv": true, "conf_tier": "Confident Graded Pick", "ko_pct": 24.5, "sub_pct": 24.4, "dec_pct": 51.1, "prop_lean": "Decision (51%)", "status": "POLY_EV", "status_label": "BET 2.86u (+8.8% EV)", "script": "3-round Flyweight · Sim: 24% KO / 24% Sub / 51% Dec", "key_drivers": ["Form divergence: Silva is 1–4 in his last five while Filho holds a 3.1-year age edge and 1.76 SApM defense", "Range vs. mat: Silva doubles Filho's volume at range (3.95 vs. 1.78 SLpM), but Filho carries 24.4% sub equity", "Line flip into +EV: Caesars -130 gives our 61.5% Confident Pick +8.8% EV (2.86u)"], "uncertainty_note": "Bruno Silva has dropped four of his last five (including three inside the distance), and his 6-inch Flyweight reach advantage and higher output are the main reasons sportsbooks haven't priced him as an even bigger underdog. Filho's grappling control (2.40 TD/15m) and tighter defense make him the rightful favorite, and Caesars' -130 line clears our staking bar at +8.8% EV (2.86u).", "f1_stats": {"ufc_bouts": 7, "age": 33.6, "reach": 68.0, "slpm": 1.78, "sapm": 1.76, "td": 2.4, "td_def": 50, "loc": "B+"}, "f2_stats": {"ufc_bouts": 11, "age": 36.7, "reach": 74.0, "slpm": 3.95, "sapm": 4.72, "td": 2.57, "td_def": 74, "loc": "B+"}}, {"id": 9, "card": "Prelim", "weight": "Light Heavyweight", "rounds": 3, "matchup": "Ivan Gnizditskiy vs. Uran Satybaldiev", "f1": "Ivan Gnizditskiy", "f2": "Uran Satybaldiev", "pick": "Ivan Gnizditskiy", "prob": 51.0, "opp_prob": 49.0, "pure_prob": 61.3, "sharp_prob": 48.5, "sharp_amer": 104, "retail_amer": 105, "book": "DraftKings", "max_amer": 103, "ev_pct": 4.5, "retail_ev": 4.5, "sharp_ev": 4.5, "kelly": 0.0, "high_conv": false, "conf_tier": "Coin-Flip Lean", "ko_pct": 41.3, "sub_pct": 24.9, "dec_pct": 33.8, "prop_lean": "KO/TKO (41%)", "status": "PASS", "status_label": "Low Confidence (<52%) · Pass", "script": "3-round Light Heavyweight · Sim: 41% KO / 25% Sub / 34% Dec", "key_drivers": ["High-finish volatility: 60.6% of simulations end Under 2.5 rounds with Satybaldiev's 5-inch reach edge", "Coin-Flip split: Thin UFC tape separates the posterior (51.0% Gnizditskiy) from the round sim (54.7% Satybaldiev)", "Clean pass: Coin-Flip split and thin tape keep DraftKings +105 (+4.5% EV) on hold"], "uncertainty_note": "Two big, raw light heavyweights with regional knockout power and thin Octagon tape, expect an early phone-booth firefight (66% inside-the-distance sim rate). Gnizditskiy edges the blended posterior at 51.0%, while the round sim tilts slightly toward Satybaldiev's UFC submission threat; neither side justifies +105.", "f1_stats": {"ufc_bouts": 0, "age": 30.0, "reach": 74.0, "slpm": 4.1, "sapm": 3.2, "td": 1.3, "td_def": "N/A (0 att)", "loc": "B"}, "f2_stats": {"ufc_bouts": 2, "age": 32.3, "reach": 79.0, "slpm": 3.8, "sapm": 3.3, "td": 1.6, "td_def": 50, "loc": "B"}}, {"id": 10, "card": "Prelim", "weight": "Middleweight", "rounds": 3, "matchup": "Marco Tulio vs. JunYong Park", "f1": "Marco Tulio", "f2": "JunYong Park", "pick": "Marco Tulio", "prob": 54.5, "opp_prob": 45.5, "pure_prob": 55.5, "sharp_prob": 59.6, "sharp_amer": -150, "retail_amer": -170, "book": "DraftKings", "max_amer": -111, "ev_pct": -13.4, "retail_ev": -13.4, "sharp_ev": -13.4, "kelly": 0.0, "high_conv": false, "conf_tier": "Coin-Flip Lean", "ko_pct": 34.3, "sub_pct": 17.5, "dec_pct": 48.2, "prop_lean": "Decision (48%)", "status": "PASS", "status_label": "No Value (-13.4% EV)", "script": "3-round Middleweight · Sim: 34% KO / 18% Sub / 48% Dec", "key_drivers": ["Clean output vs. clinch: Tulio lands 6.02 SLpM while absorbing just 2.97, but Park's 1.69 TD/15m tests his 0% TDD", "Coin-Flip Lean at chalk: 54.5% projection makes DraftKings' -170 line overpriced (-13.4% EV)"], "uncertainty_note": "JunYong Park is a gritty veteran gatekeeper who rarely gets blown out, while Marco Tulio brings crisp 6.02 SLpM volume and a 3.3-year youth edge. Tulio's 0% UFC takedown defense means Park can muddy rounds in the clinch, turning a -170 favorite tag into an easy pass.", "f1_stats": {"ufc_bouts": 6, "age": 32.5, "reach": 74.0, "slpm": 6.02, "sapm": 2.97, "td": 1.05, "td_def": 0, "loc": "B+"}, "f2_stats": {"ufc_bouts": 13, "age": 35.8, "reach": 73.0, "slpm": 4.64, "sapm": 3.82, "td": 1.69, "td_def": 54, "loc": "A-"}}, {"id": 11, "card": "Prelim", "weight": "Bantamweight", "rounds": 3, "matchup": "Pavel Andrusca vs. Mahammadali Osmanli", "f1": "Pavel Andrusca", "f2": "Mahammadali Osmanli", "pick": "Pavel Andrusca", "prob": 56.6, "opp_prob": 43.4, "pure_prob": 56.8, "sharp_prob": 56.5, "sharp_amer": -133, "retail_amer": -135, "book": "DraftKings", "max_amer": -121, "ev_pct": -1.5, "retail_ev": -1.5, "sharp_ev": -1.5, "kelly": 0.0, "high_conv": true, "conf_tier": "Confident Graded Pick", "ko_pct": 34.2, "sub_pct": 11.0, "dec_pct": 54.8, "prop_lean": "Decision (55%)", "status": "PASS", "status_label": "Pass (-1.5% EV)", "script": "3-round Bantamweight · Sim: 34% KO / 11% Sub / 55% Dec", "key_drivers": ["Razor-thin metrics: Nearly identical pace (4.1 vs. 3.9 SLpM) and decision-heavy sim (54.8% Dec)", "Small-sample Confident Pick: 56.6% edge isn't enough to pay DraftKings -135 (-1.5% EV)"], "uncertainty_note": "Pavel Andrusca broke into the UFC by beating Nathaniel Wood in Paris on a five-fight tear, while Osmanli is trying to bounce back from an illegal-knee DQ in his debut. Two well-rounded bantamweights likely headed for a tactical 15 minutes where -135 offers no edge.", "f1_stats": {"ufc_bouts": 0, "age": 26.0, "reach": 70.0, "slpm": 4.1, "sapm": 3.2, "td": 1.6, "td_def": "N/A (0 att)", "loc": "B"}, "f2_stats": {"ufc_bouts": 1, "age": 27.0, "reach": 69.0, "slpm": 3.9, "sapm": 3.3, "td": 1.5, "td_def": "N/A (0 att)", "loc": "B"}}, {"id": 12, "card": "Prelim", "weight": "Middleweight", "rounds": 3, "matchup": "Matthieu Duclos vs. Modestino Rodrigues", "f1": "Matthieu Duclos", "f2": "Modestino Rodrigues", "pick": "Modestino Rodrigues", "prob": 53.2, "opp_prob": 46.8, "pure_prob": 63.2, "sharp_prob": 47.1, "sharp_amer": 108, "retail_amer": 116, "book": "FanDuel", "max_amer": -106, "ev_pct": 14.9, "retail_ev": 14.9, "sharp_ev": 14.9, "kelly": 3.0, "high_conv": false, "conf_tier": "Coin-Flip Lean", "ko_pct": 40.6, "sub_pct": 12.9, "dec_pct": 46.5, "prop_lean": "Decision (46%)", "status": "POLY_EV", "status_label": "BET 3.00u (+14.9% EV)", "script": "3-round Middleweight · Sim: 41% KO / 13% Sub / 46% Dec", "key_drivers": ["Mispriced dog: +116 at FanDuel implies 46.3% against our 53.2% Coin-Flip Lean (+14.9% EV, 3.00u cap)", "Finishers clash: 53.5% inside-the-distance sim rate against Duclos's 4-inch reach advantage"], "uncertainty_note": "Both Duclos and Rodrigues are regional finishers stepping onto the main stage with 100% combined finish streaks on their recent tape. Duclos owns a 4-inch reach edge, but FanDuel hanging +116 on Rodrigues turns a 53.2% Coin-Flip Lean into a genuine +14.9% EV dog shot.", "f1_stats": {"ufc_bouts": 1, "age": 29.0, "reach": 77.0, "slpm": 4.0, "sapm": 3.3, "td": 1.3, "td_def": "N/A (0 att)", "loc": "B"}, "f2_stats": {"ufc_bouts": 0, "age": 28.0, "reach": 73.0, "slpm": 3.9, "sapm": 3.4, "td": 1.4, "td_def": "N/A (0 att)", "loc": "B"}}, {"id": 13, "card": "Prelim", "weight": "Bantamweight", "rounds": 3, "matchup": "Abdul Hussein vs. Hecher Sosa", "f1": "Abdul Hussein", "f2": "Hecher Sosa", "pick": "Hecher Sosa", "prob": 52.9, "opp_prob": 47.1, "pure_prob": 55.5, "sharp_prob": 47.5, "sharp_amer": 108, "retail_amer": 150, "book": "Caesars", "max_amer": -105, "ev_pct": 32.2, "retail_ev": 32.2, "sharp_ev": 32.2, "kelly": 3.0, "high_conv": false, "conf_tier": "Coin-Flip Lean", "ko_pct": 26.0, "sub_pct": 18.0, "dec_pct": 56.0, "prop_lean": "Decision (56%)", "status": "POLY_EV", "status_label": "BET 3.00u (+32.2% EV)", "script": "3-round Bantamweight · Sim: 26% KO / 18% Sub / 56% Dec", "key_drivers": ["Market value vs. sim split: Posterior leans Sosa (52.9% at Caesars +150, +32.2% EV, 3.00u cap) while Hussein wins 52.7% of grappling sims", "Decision profile: 56.0% Decision sim rate favors Sosa's 3-inch reach if he denies early mat control"], "uncertainty_note": "Hussein brings a lethal 100% UFC submission threat, while DWCS grad Hecher Sosa holds a 3-inch reach edge and cleaner 3-round boxing pace. Because Sosa's 69% takedown defense can keep this standing into Round 3, +150 at Caesars clears +32.2% EV despite a Coin-Flip Lean split with the round sim.", "f1_stats": {"ufc_bouts": 1, "age": 29.3, "reach": 67.0, "slpm": 4.2, "sapm": 3.1, "td": 1.8, "td_def": 66, "loc": "B"}, "f2_stats": {"ufc_bouts": 2, "age": 31.2, "reach": 70.0, "slpm": 4.3, "sapm": 3.3, "td": 1.4, "td_def": 69, "loc": "B"}}, {"id": 14, "card": "Prelim", "weight": "Lightweight", "rounds": 3, "matchup": "Mateusz Rebecki vs. Elves Brener", "f1": "Mateusz Rebecki", "f2": "Elves Brener", "pick": "Mateusz Rebecki", "prob": 54.3, "opp_prob": 45.7, "pure_prob": 58.9, "sharp_prob": 52.1, "sharp_amer": -133, "retail_amer": -130, "book": "DraftKings", "max_amer": -111, "ev_pct": -3.9, "retail_ev": -3.9, "sharp_ev": -3.9, "kelly": 0.0, "high_conv": false, "conf_tier": "Coin-Flip Lean", "ko_pct": 39.6, "sub_pct": 12.9, "dec_pct": 47.5, "prop_lean": "Decision (48%)", "status": "PASS", "status_label": "No Value (-3.9% EV)", "script": "3-round Lightweight · Sim: 40% KO / 13% Sub / 48% Dec", "key_drivers": ["Wrestling vs. length: Rebecki's 3.05 TD/15m meets Brener's 76% TDD, 6-inch reach edge, and 5.67 SApM", "Coin-Flip Lean pass: DraftKings -130 leaves -3.9% EV on a volatile veteran matchup"], "uncertainty_note": "Rebecki has dropped three of his last four in tough lightweight wars, yet his 3.05 TD/15m wrestling base still matches up well against Brener's porous defense (5.67 SApM). Even so, Brener's 6-inch reach edge and 4.9-year youth advantage keep this a 54.3% Coin-Flip Lean, no reason to lay -130.", "f1_stats": {"ufc_bouts": 10, "age": 34.1, "reach": 66.0, "slpm": 5.28, "sapm": 4.19, "td": 3.05, "td_def": 53, "loc": "A-"}, "f2_stats": {"ufc_bouts": 6, "age": 29.2, "reach": 72.0, "slpm": 4.82, "sapm": 5.67, "td": 0.94, "td_def": 76, "loc": "B+"}}];
 window.TRACK_RECORD = {"summary": {"wins": 18, "losses": 6, "draws": 1, "cancelled": 0, "void": 0, "pending": 14, "decided_n": 24, "total_graded_n": 25, "decided_win_pct": 75.0, "all_graded_win_pct": 72.0, "brier": 0.2122, "logloss": 0.6196, "goal_target": 100}, "live_brackets": [{"label": "50.0% \u2013 55.9% (Coin-Flip Lean)", "wins": 2, "total": 3, "actual_pct": 66.7, "pred_pct": 53.9}, {"label": "56.0% \u2013 61.9% (Confident Core)", "wins": 7, "total": 8, "actual_pct": 87.5, "pred_pct": 60.0}, {"label": "62.0%+ (High-Conviction Confident)", "wins": 9, "total": 13, "actual_pct": 69.2, "pred_pct": 71.0}], "oos_validation": {"train_n": 7562, "train_period": "2010-01-01 to 2024-12-31", "oos_n": 935, "oos_period": "2025-01-01 to 2026-08-08", "oos_correct": 598, "oos_acc_pct": 63.96, "oos_brier": 0.2255, "oos_logloss": 0.6427, "hc_56_wins": 389, "hc_56_n": 551, "hc_56_pct": 70.6, "brackets": [{"label": "50.0% \u2013 55.9%", "wins": 209, "total": 384, "actual_pct": 54.4, "pred_pct": 52.9}, {"label": "56.0% \u2013 61.9%", "wins": 203, "total": 306, "actual_pct": 66.3, "pred_pct": 58.8}, {"label": "62.0%+", "wins": 186, "total": 245, "actual_pct": 75.9, "pred_pct": 66.2}], "odds_matched_n": 580, "odds_period": "Jan 2025 \u2013 Aug 2026", "roi_unlocked_pct": 17.25, "pnl_unlocked_u": 46.64, "bets_unlocked": "57/103 (55.3%)", "max_dd_unlocked_u": -32.22}};
 </script>
@@ -339,9 +523,11 @@ function fmtAmer(a) {
 function applyOddsFormatUI() {
   document.querySelectorAll(".odds-fmt-btn").forEach(btn => {
     const active = btn.getAttribute("data-odds-btn") === window.ODDS_FMT;
+    const isMob = !!btn.closest("#mobile-nav");
+    const sz = isMob ? "px-2.5 py-1.5 min-h-[36px] text-xs" : "px-2 py-1 text-[11px]";
     btn.className = active
-      ? "odds-fmt-btn px-2 py-1 rounded text-[11px] font-bold bg-[#7041B8] text-[#F5F3F8]"
-      : "odds-fmt-btn px-2 py-1 rounded text-[11px] font-bold text-[#AAA3B5] hover:text-[#F5F3F8]";
+      ? "odds-fmt-btn " + sz + " rounded font-bold bg-[#7041B8] text-[#F5F3F8]"
+      : "odds-fmt-btn " + sz + " rounded font-bold text-[#AAA3B5] hover:text-[#F5F3F8]";
   });
   document.querySelectorAll("[data-amer]").forEach(el => {
     el.textContent = fmtAmer(Number(el.getAttribute("data-amer")));
@@ -354,6 +540,9 @@ function applyOddsFormatUI() {
   }
   if (typeof calcParlay === "function" && document.getElementById("parlay-legs-list")) {
     calcParlay();
+  }
+  if (typeof window.blRenderAll === "function") {
+    window.blRenderAll();
   }
 }
 
@@ -610,10 +799,12 @@ const SUPABASE_ANON_KEY = "sb_publishable_d6Ahodn6hGAXdBrgrr6MGQ_TlZJxR4R";
 const ADMIN_EMAIL = "mmamathpredictions@gmail.com";
 
 function getSupabaseClient() {
+  if (window._MMA_SB_CLIENT) return window._MMA_SB_CLIENT;
   if (!window.supabase || !SUPABASE_URL.startsWith("https://") || SUPABASE_ANON_KEY.startsWith("YOUR_")) {
     return null;
   }
-  return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  window._MMA_SB_CLIENT = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  return window._MMA_SB_CLIENT;
 }
 
 function showVipStatus(text, isError) {
@@ -638,7 +829,7 @@ function renderFoundingBadge(num) {
 
 
 function escVip(s) {
-  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 async function loadPublicWalls(sb) {
@@ -743,12 +934,12 @@ async function initFounding100() {
         const cntLbl = document.getElementById("f100-admin-count");
         if (admErr) {
           if (adm && tbody) {
-            tbody.innerHTML = '<tr><td colspan="3" class="py-2 px-2 text-rose-300">Admin query error: ' + admErr.message + '</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="3" class="py-2 px-2 text-rose-300">Admin query error: ' + escVip(admErr.message) + '</td></tr>';
             adm.classList.remove("hidden");
           }
         } else if (rows && adm && tbody) {
           if (cntLbl) cntLbl.textContent = rows.length + " / 100 Verified";
-          tbody.innerHTML = rows.map(r => '<tr><td class="py-1.5 px-2 font-mono text-amber-300">#' + String(r.member_number).padStart(3, "0") + '</td><td class="py-1.5 px-2 font-mono text-white">' + r.email + '</td><td class="py-1.5 px-2 text-slate-400">' + new Date(r.verified_at).toLocaleString() + '</td></tr>').join("");
+          tbody.innerHTML = rows.map(r => '<tr><td class="py-1.5 px-2 font-mono text-amber-300">#' + String(r.member_number).padStart(3, "0") + '</td><td class="py-1.5 px-2 font-mono text-white">' + escVip(r.email) + '</td><td class="py-1.5 px-2 text-slate-400">' + new Date(r.verified_at).toLocaleString() + '</td></tr>').join("");
           adm.classList.remove("hidden");
         }
       }
@@ -923,6 +1114,671 @@ if (document.readyState === "loading") {
   syncNavAuthBadge();
 }
 </script>
+
+<script>
+(function initMemberBetLocker() {
+  const EVENT_SLUG = "ufc-riyadh-2026-12-05";
+  const PRELIM_START_ISO = "2026-12-05T15:00:00Z";
+  const MAIN_START_ISO = "2026-12-05T18:00:00Z";
+  const BL_SIM_SPLITS = {"1":{"w1_ko":191,"w1_sub":28,"w1_dec":209,"w2_ko":207,"w2_sub":54,"w2_dec":311},"2":{"w1_ko":162,"w1_sub":49,"w1_dec":335,"w2_ko":104,"w2_sub":131,"w2_dec":219},"3":{"w1_ko":303,"w1_sub":85,"w1_dec":234,"w2_ko":138,"w2_sub":108,"w2_dec":132},"4":{"w1_ko":259,"w1_sub":56,"w1_dec":291,"w2_ko":186,"w2_sub":40,"w2_dec":168},"5":{"w1_ko":230,"w1_sub":76,"w1_dec":322,"w2_ko":160,"w2_sub":23,"w2_dec":189},"6":{"w1_ko":232,"w1_sub":96,"w1_dec":229,"w2_ko":163,"w2_sub":140,"w2_dec":140},"7":{"w1_ko":248,"w1_sub":53,"w1_dec":324,"w2_ko":82,"w2_sub":104,"w2_dec":189},"8":{"w1_ko":126,"w1_sub":179,"w1_dec":338,"w2_ko":119,"w2_sub":65,"w2_dec":173},"9":{"w1_ko":216,"w1_sub":79,"w1_dec":158,"w2_ko":197,"w2_sub":170,"w2_dec":180},"10":{"w1_ko":255,"w1_sub":48,"w1_dec":277,"w2_ko":88,"w2_sub":127,"w2_dec":205},"11":{"w1_ko":180,"w1_sub":60,"w1_dec":302,"w2_ko":162,"w2_sub":50,"w2_dec":246},"12":{"w1_ko":213,"w1_sub":62,"w1_dec":216,"w2_ko":193,"w2_sub":67,"w2_dec":249},"13":{"w1_ko":136,"w1_sub":136,"w1_dec":255,"w2_ko":124,"w2_sub":44,"w2_dec":305},"14":{"w1_ko":188,"w1_sub":75,"w1_dec":260,"w2_ko":208,"w2_sub":54,"w2_dec":215}};
+  const BOOKS = [
+    { id: "BEST", label: "Best Available", short: "BEST" },
+    { id: "DraftKings", label: "DraftKings", short: "DK" },
+    { id: "FanDuel", label: "FanDuel", short: "FD" },
+    { id: "Caesars", label: "Caesars", short: "CZR" },
+    { id: "BetMGM", label: "BetMGM", short: "MGM" },
+    { id: "BetRivers", label: "BetRivers", short: "BR" },
+    { id: "Bovada", label: "Bovada", short: "BOV" },
+    { id: "BetOnline.ag", label: "BetOnline", short: "BOL" }
+  ];
+  const MARKET_LABELS = {
+    ML: "Moneyline",
+    KO: "By KO / TKO",
+    SUB: "By Submission",
+    DEC: "By Decision",
+    ITD: "Inside the Distance",
+    OU: "Over / Under Rounds",
+    RND: "Exact Round"
+  };
+
+  let blUser = null;
+  let blCloudReady = false;
+  let blFeed = null;
+  let blFilter = "ALL";
+  let blPrefs = { preferredBook: "BEST", unitSize: 10, startBankroll: 1000 };
+  let blTickets = [];
+
+  try {
+    const savedPrefs = JSON.parse(localStorage.getItem("mma_bet_prefs") || "null");
+    if (savedPrefs && typeof savedPrefs === "object") {
+      blPrefs.preferredBook = savedPrefs.preferredBook || "BEST";
+      blPrefs.unitSize = Number(savedPrefs.unitSize) > 0 ? Number(savedPrefs.unitSize) : 10;
+      blPrefs.startBankroll = Number(savedPrefs.startBankroll) >= 0 ? Number(savedPrefs.startBankroll) : 1000;
+    }
+    const savedTickets = JSON.parse(localStorage.getItem("mma_bet_tickets_local") || "[]");
+    if (Array.isArray(savedTickets)) blTickets = savedTickets;
+  } catch (e) {}
+
+  function escHtml(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function normName(s) {
+    return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function amerToDec(a) {
+    a = Number(a);
+    if (!a || isNaN(a)) return 1.0;
+    return a > 0 ? (1 + a / 100) : (1 + 100 / Math.abs(a));
+  }
+
+  function probToAmer(pct) {
+    const p = Number(pct) / 100;
+    if (!p || p <= 0.01 || p >= 0.99) return 0;
+    const dec = 1 / p;
+    return dec >= 2.0 ? Math.round((dec - 1) * 100) : Math.round(-100 / (dec - 1));
+  }
+
+  function fmtMoney(n) {
+    const sign = n < 0 ? "-" : "";
+    return sign + "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function fmtOdds(a) {
+    return typeof fmtAmer === "function" ? fmtAmer(a) : (a > 0 ? "+" + a : String(a));
+  }
+
+  function bookShort(id) {
+    const b = BOOKS.find(x => x.id === id);
+    return b ? b.short : String(id || "Book").slice(0, 5);
+  }
+
+  function getActiveBouts() {
+    return (window.RIYADH_DATA || []).filter(b => !b.scratched);
+  }
+
+  function findLiveQuote(fighterName, bookOverride) {
+    if (!blFeed || !Array.isArray(blFeed.bouts)) return null;
+    const target = normName(fighterName);
+    const parts = target.split(" ");
+    const last = parts[parts.length - 1] || "";
+    const wantBook = bookOverride || blPrefs.preferredBook;
+
+    for (const lb of blFeed.bouts) {
+      if (!lb || !lb.best) continue;
+      for (const [fn, q] of Object.entries(lb.best)) {
+        const nf = normName(fn);
+        if (nf === target || (last.length > 3 && nf.endsWith(" " + last) && nf[0] === target[0])) {
+          if (wantBook && wantBook !== "BEST") {
+            const ab = q.all_books || {};
+            if (Number.isFinite(ab[wantBook]) && Math.abs(ab[wantBook]) >= 100) {
+              return { odds: ab[wantBook], book: wantBook, commence_time: lb.commence_time || PRELIM_START_ISO, isFallback: false };
+            }
+            return { odds: q.odds, book: q.book, commence_time: lb.commence_time || PRELIM_START_ISO, isFallback: true, missingBook: wantBook };
+          }
+          return { odds: q.odds, book: q.book, commence_time: lb.commence_time || PRELIM_START_ISO, isFallback: false };
+        }
+      }
+    }
+    return null;
+  }
+
+  function getBoutCommenceIso(bout) {
+    if (!bout) return PRELIM_START_ISO;
+    const fallbackIso = bout.card === "Main" ? MAIN_START_ISO : PRELIM_START_ISO;
+    const q = findLiveQuote(bout.pick || bout.f1, "BEST") || findLiveQuote(bout.f2, "BEST");
+    return (q && q.commence_time) || fallbackIso;
+  }
+
+  function isBoutLocked(bout) {
+    const iso = getBoutCommenceIso(bout);
+    const ms = Date.parse(iso);
+    return !isNaN(ms) && Date.now() >= ms;
+  }
+
+  function persistLocal() {
+    try {
+      localStorage.setItem("mma_bet_prefs", JSON.stringify(blPrefs));
+      localStorage.setItem("mma_bet_tickets_local", JSON.stringify(blTickets));
+    } catch (e) {}
+  }
+
+  function ticketProfit(t) {
+    const stake = Number(t.stake) || 0;
+    if (t.status === "WON") return stake * (amerToDec(t.odds_amer) - 1);
+    if (t.status === "LOST") return -stake;
+    return 0;
+  }
+
+  function blRenderAll() {
+    const unitEl = document.getElementById("bl-unit-input");
+    const rollEl = document.getElementById("bl-roll-input");
+    if (unitEl && document.activeElement !== unitEl) unitEl.value = blPrefs.unitSize;
+    if (rollEl && document.activeElement !== rollEl) rollEl.value = blPrefs.startBankroll;
+
+    const bookObj = BOOKS.find(b => b.id === blPrefs.preferredBook) || BOOKS[0];
+    const kBook = document.getElementById("bl-kpi-book");
+    const lBook = document.getElementById("bl-logger-book");
+    const kUnit = document.getElementById("bl-kpi-unit");
+    if (kBook) kBook.textContent = bookObj.label;
+    if (lBook) lBook.textContent = bookObj.label;
+    if (kUnit) kUnit.textContent = "1u = " + fmtMoney(blPrefs.unitSize);
+
+    // KPI math
+    let wins = 0, losses = 0, pushes = 0, netPnl = 0, gradedRisk = 0, pendingRisk = 0;
+    blTickets.forEach(t => {
+      const st = Number(t.stake) || 0;
+      if (t.status === "PENDING") {
+        pendingRisk += st;
+      } else {
+        if (t.status === "WON" || t.status === "LOST") gradedRisk += st;
+        netPnl += ticketProfit(t);
+        if (t.status === "WON") wins++;
+        else if (t.status === "LOST") losses++;
+        else pushes++;
+      }
+    });
+    const curRoll = blPrefs.startBankroll + netPnl;
+    const availRoll = curRoll - pendingRisk;
+    const pnlU = blPrefs.unitSize > 0 ? netPnl / blPrefs.unitSize : 0;
+    const roi = gradedRisk > 0 ? (netPnl / gradedRisk) * 100 : 0;
+    const decided = wins + losses;
+    const winPct = decided > 0 ? ((wins / decided) * 100).toFixed(1) : "0.0";
+
+    const rEl = document.getElementById("bl-kpi-roll");
+    const pEl = document.getElementById("bl-kpi-pnl");
+    const recEl = document.getElementById("bl-kpi-rec");
+    const roiEl = document.getElementById("bl-kpi-roi");
+    const pendEl = document.getElementById("bl-kpi-pend");
+    const avEl = document.getElementById("bl-kpi-avail");
+
+    if (rEl) rEl.textContent = fmtMoney(curRoll);
+    if (pEl) {
+      pEl.textContent = (netPnl >= 0 ? "+" : "") + fmtMoney(netPnl) + " (" + (pnlU >= 0 ? "+" : "") + pnlU.toFixed(2) + "u)";
+      pEl.className = "text-[11px] font-mono mt-0.5 " + (netPnl >= 0 ? "text-emerald-400" : "text-rose-400");
+    }
+    if (recEl) recEl.textContent = wins + "-" + losses + "-" + pushes;
+    if (roiEl) roiEl.textContent = winPct + "% Win · " + (roi >= 0 ? "+" : "") + roi.toFixed(1) + "% ROI";
+    if (pendEl) pendEl.textContent = fmtMoney(pendingRisk);
+    if (avEl) avEl.textContent = "Available: " + fmtMoney(availRoll);
+
+    // Book Picker
+    const bp = document.getElementById("bl-book-picker");
+    if (bp) {
+      bp.innerHTML = BOOKS.map(b => {
+        const active = b.id === blPrefs.preferredBook;
+        return '<button type="button" onclick="blSetBook(\'' + b.id + '\')" class="px-3 py-2 rounded-lg border text-left transition flex items-center justify-between ' +
+          (active ? 'bg-emerald-500/15 border-emerald-400/60 text-[#F5F3F8] font-bold' : 'bg-[#171321] border-[#332941] text-[#AAA3B5] hover:border-[#7041B8] hover:text-[#F5F3F8]') + '">' +
+          '<span class="text-xs truncate">' + b.label + '</span>' +
+          '<span class="text-[10px] font-mono px-1.5 py-0.5 rounded ' + (active ? 'bg-emerald-500/25 text-emerald-200' : 'bg-[#100D19] text-[#AAA3B5]') + '">' + b.short + '</span>' +
+        '</button>';
+      }).join("");
+    }
+
+    // Unit Presets
+    const up = document.getElementById("bl-unit-presets");
+    if (up) {
+      up.innerHTML = [1, 2, 5, 10, 25, 50].map(u => {
+        const active = Number(blPrefs.unitSize) === u;
+        return '<button type="button" onclick="blSetUnit(' + u + ')" class="px-2.5 py-1 rounded-md text-xs font-mono font-bold transition ' +
+          (active ? 'bg-[#7041B8] text-[#F5F3F8]' : 'bg-[#171321] border border-[#332941] text-[#AAA3B5] hover:text-[#F5F3F8]') + '">$' + u + '</button>';
+      }).join("");
+    }
+
+    // Quick-Log Active +EV Plays
+    const qg = document.getElementById("bl-quick-grid");
+    if (qg) {
+      const evPlays = getActiveBouts().filter(b => b.status === "POLY_EV");
+      qg.innerHTML = evPlays.map(b => {
+        const q = findLiveQuote(b.pick);
+        const locked = isBoutLocked(b);
+        const dispOdds = q ? q.odds : b.retail_amer;
+        const dispBook = q ? q.book : (b.book || "Posted");
+        const liveDec = amerToDec(dispOdds);
+        const maxDec = amerToDec(b.max_amer);
+        const isPlayable = liveDec >= maxDec - 0.0001;
+        const suggDollars = Number(b.kelly) * blPrefs.unitSize;
+
+        const badgeHtml = locked
+          ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-mono font-bold">LOCKED · STARTED</span>'
+          : (q
+              ? (isPlayable
+                  ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-bold">LIVE · Still +EV</span>'
+                  : '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-mono font-bold">LIVE · Past Max</span>')
+              : '<span class="px-1.5 py-0.5 rounded bg-[#211735] text-[#A78BFA] border border-[#332941] text-[10px] font-mono font-bold">POSTED LINE</span>');
+
+        const noteHtml = q && q.isFallback
+          ? '<div class="text-[10px] font-mono text-amber-300">No ' + escHtml(bookShort(q.missingBook)) + ' line yet · Best: ' + escHtml(bookShort(q.book)) + '</div>'
+          : '<div class="text-[10px] font-mono text-[#AAA3B5]">' + escHtml(dispBook) + ' · Max ' + fmtOdds(b.max_amer) + '</div>';
+
+        const btnHtml = locked
+          ? '<span class="text-[10px] font-mono text-rose-300 font-bold">Closed</span>'
+          : '<button type="button" onclick="blOpenModal(' + b.id + ')" class="px-3 py-1.5 rounded-lg bg-[#7041B8] hover:bg-[#8B5CF6] text-[#F5F3F8] text-[11px] font-bold transition">+ Log Bet</button>';
+
+        return '<div class="bg-[#100D19] border border-[#332941] rounded-xl p-3.5 flex flex-col justify-between gap-2.5">' +
+          '<div class="space-y-1">' +
+            '<div class="flex items-center justify-between gap-2">' + badgeHtml + '<span class="text-[10px] font-mono text-[#AAA3B5]">Model ' + b.prob + '%</span></div>' +
+            '<div class="flex items-baseline justify-between gap-2 pt-0.5"><div class="font-bold text-sm text-[#F5F3F8]">' + escHtml(b.pick) + '</div><div class="font-mono font-black text-base ' + (isPlayable ? 'text-emerald-300' : 'text-amber-300') + '">' + fmtOdds(dispOdds) + '</div></div>' +
+            '<div class="text-[11px] text-[#AAA3B5]">vs ' + escHtml(b.pick === b.f1 ? b.f2 : b.f1) + '</div>' +
+            noteHtml +
+          '</div>' +
+          '<div class="pt-2 border-t border-[#332941]/70 flex items-center justify-between gap-2">' +
+            '<div class="text-[11px] font-mono text-[#F5F3F8]">' + Number(b.kelly).toFixed(2) + 'u <span class="text-emerald-300 font-bold">(' + fmtMoney(suggDollars) + ')</span></div>' +
+            btnHtml +
+          '</div>' +
+        '</div>';
+      }).join("");
+    }
+
+    // Filter buttons
+    document.querySelectorAll("[data-bllf]").forEach(btn => {
+      const active = btn.getAttribute("data-bllf") === blFilter;
+      btn.className = active
+        ? "px-2.5 py-1 rounded-md font-bold bg-[#7041B8] text-[#F5F3F8]"
+        : "px-2.5 py-1 rounded-md font-bold bg-[#100D19] border border-[#332941] text-[#AAA3B5] hover:text-[#F5F3F8]";
+    });
+
+    // Ticket List
+    const tl = document.getElementById("bl-ticket-list");
+    if (tl) {
+      const list = blTickets.filter(t => {
+        if (blFilter === "PENDING") return t.status === "PENDING";
+        if (blFilter === "GRADED") return t.status !== "PENDING";
+        return true;
+      });
+      if (!list.length) {
+        tl.innerHTML = '<div class="bg-[#100D19] border border-[#332941] rounded-xl p-5 text-center text-xs text-[#AAA3B5]">No tickets logged yet. Tap "+ Log Bet" above to track a moneyline, method, or round pick before fight time.</div>';
+      } else {
+        tl.innerHTML = list.map(t => {
+          const st = Number(t.stake) || 0;
+          const uEq = blPrefs.unitSize > 0 ? st / blPrefs.unitSize : 0;
+          const potWin = st * (amerToDec(t.odds_amer) - 1);
+          const prof = ticketProfit(t);
+          const tid = escHtml(String(t.id));
+
+          let pill = '<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-mono font-bold">PENDING</span>';
+          let rightLine = '<div class="text-xs font-mono text-[#AAA3B5]">Risk <strong class="text-[#F5F3F8]">' + fmtMoney(st) + '</strong> (' + uEq.toFixed(2) + 'u) · Win <strong class="text-emerald-300">+' + fmtMoney(potWin) + '</strong></div>';
+
+          if (t.status === "WON") {
+            pill = '<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono font-bold">WON</span>';
+            rightLine = '<div class="text-xs font-mono font-bold text-emerald-400">+' + fmtMoney(prof) + ' (+' + (blPrefs.unitSize > 0 ? (prof / blPrefs.unitSize).toFixed(2) : "0.00") + 'u)</div>';
+          } else if (t.status === "LOST") {
+            pill = '<span class="px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[10px] font-mono font-bold">LOST</span>';
+            rightLine = '<div class="text-xs font-mono font-bold text-rose-400">' + fmtMoney(prof) + ' (' + (blPrefs.unitSize > 0 ? (prof / blPrefs.unitSize).toFixed(2) : "0.00") + 'u)</div>';
+          } else if (t.status === "PUSH") {
+            pill = '<span class="px-2 py-0.5 rounded bg-[#211735] border border-[#332941] text-[#AAA3B5] text-[10px] font-mono font-bold">PUSH</span>';
+            rightLine = '<div class="text-xs font-mono text-[#AAA3B5]">$0.00 (0.00u)</div>';
+          }
+
+          const actions = t.status === "PENDING"
+            ? '<div class="flex flex-wrap items-center gap-1.5">' +
+                '<button type="button" onclick="blGradeTicket(\'' + tid + '\',\'WON\')" class="px-2 py-0.5 rounded bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold">Won</button>' +
+                '<button type="button" onclick="blGradeTicket(\'' + tid + '\',\'LOST\')" class="px-2 py-0.5 rounded bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-[10px] font-bold">Lost</button>' +
+                '<button type="button" onclick="blGradeTicket(\'' + tid + '\',\'PUSH\')" class="px-2 py-0.5 rounded bg-[#211735] hover:bg-[#332941] border border-[#332941] text-[#AAA3B5] text-[10px] font-bold">Push</button>' +
+                '<button type="button" onclick="blDeleteTicket(\'' + tid + '\')" class="px-1.5 py-0.5 text-[10px] text-[#AAA3B5] hover:text-rose-300">Remove</button>' +
+              '</div>'
+            : '<div class="flex items-center gap-2"><button type="button" onclick="blGradeTicket(\'' + tid + '\',\'PENDING\')" class="text-[10px] text-[#AAA3B5] hover:text-[#F5F3F8] underline">Reset</button><button type="button" onclick="blDeleteTicket(\'' + tid + '\')" class="text-[10px] text-[#AAA3B5] hover:text-rose-300">Remove</button></div>';
+
+          return '<div class="bg-[#100D19] border border-[#332941] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">' +
+            '<div class="space-y-1">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                pill +
+                '<span class="text-sm font-bold text-[#F5F3F8]">' + escHtml(t.fighter) + '</span>' +
+                '<span class="px-1.5 py-0.5 rounded bg-[#7041B8]/25 border border-[#7041B8]/40 text-[10px] font-mono text-[#A78BFA]">' + escHtml(t.market_label || MARKET_LABELS[t.market] || "Moneyline") + '</span>' +
+                '<span class="font-mono text-xs font-bold text-emerald-300">' + fmtOdds(t.odds_amer) + '</span>' +
+                '<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#171321] border border-[#332941] text-[#AAA3B5]">' + escHtml(t.book) + '</span>' +
+              '</div>' +
+              '<div class="text-[11px] text-[#AAA3B5]">vs ' + escHtml(t.opponent || "Opponent") + ' · Locked ' + new Date(t.created_at || Date.now()).toLocaleDateString("en-US", { month: "short", day: "numeric" }) + '</div>' +
+            '</div>' +
+            '<div class="flex flex-col sm:items-end gap-1.5">' + rightLine + actions + '</div>' +
+          '</div>';
+        }).join("");
+      }
+    }
+  }
+
+  window.blRenderAll = blRenderAll;
+
+  window.blSetBook = function(id) {
+    blPrefs.preferredBook = id;
+    persistLocal();
+    blRenderAll();
+    blSavePrefsToCloud(false);
+  };
+
+  window.blSetUnit = function(u) {
+    blPrefs.unitSize = Number(u) || 10;
+    persistLocal();
+    blRenderAll();
+    blSavePrefsToCloud(false);
+  };
+
+  window.blUpdatePrefs = function() {
+    const u = Number((document.getElementById("bl-unit-input") || {}).value);
+    const r = Number((document.getElementById("bl-roll-input") || {}).value);
+    if (!isNaN(u) && u > 0) blPrefs.unitSize = u;
+    if (!isNaN(r) && r >= 0) blPrefs.startBankroll = r;
+    persistLocal();
+    blRenderAll();
+  };
+
+  window.blSetFilter = function(f) {
+    blFilter = f;
+    blRenderAll();
+  };
+
+  window.blSavePrefsToCloud = async function(showToast) {
+    blUpdatePrefs();
+    const msg = document.getElementById("bl-pref-msg");
+    const sb = typeof getSupabaseClient === "function" ? getSupabaseClient() : null;
+    let saveErr = null;
+    if (sb && blUser && blCloudReady) {
+      const res = await sb.from("user_bet_profiles").upsert({
+        user_id: blUser.id,
+        preferred_book: blPrefs.preferredBook,
+        unit_size: blPrefs.unitSize,
+        start_bankroll: blPrefs.startBankroll,
+        updated_at: new Date().toISOString()
+      });
+      if (res && res.error) saveErr = res.error.message;
+    }
+    if (showToast && msg) {
+      msg.textContent = saveErr ? ("Cloud sync error: " + saveErr) : (blCloudReady ? "Saved to your profile & synced across devices." : "Saved locally for Next Card & Home.");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 3000);
+    }
+  };
+
+  window.blOpenModal = function(boutId) {
+    const bouts = getActiveBouts();
+    const sel = document.getElementById("bl-m-bout");
+    const bkSel = document.getElementById("bl-m-book");
+    if (sel) {
+      sel.innerHTML = bouts.map(b => '<option value="' + b.id + '">#' + b.id + ' · ' + escHtml(b.matchup) + '</option>').join("");
+      sel.value = String(bouts.some(b => b.id === boutId) ? boutId : (bouts[0] ? bouts[0].id : 1));
+    }
+    if (bkSel) {
+      bkSel.innerHTML = BOOKS.filter(b => b.id !== "BEST").map(b => '<option value="' + b.id + '">' + b.label + '</option>').join("");
+      bkSel.value = blPrefs.preferredBook !== "BEST" ? blPrefs.preferredBook : "DraftKings";
+    }
+    const mkt = document.getElementById("bl-m-market");
+    if (mkt) mkt.value = "ML";
+    blOnModalBoutChange();
+    const modal = document.getElementById("bl-modal");
+    if (modal) modal.classList.remove("hidden");
+  };
+
+  window.blCloseModal = function() {
+    const modal = document.getElementById("bl-modal");
+    if (modal) modal.classList.add("hidden");
+  };
+
+  window.blOnModalBoutChange = function() {
+    const bid = Number((document.getElementById("bl-m-bout") || {}).value);
+    const b = getActiveBouts().find(x => x.id === bid);
+    if (!b) return;
+    const sideSel = document.getElementById("bl-m-side");
+    if (sideSel) {
+      sideSel.innerHTML = '<option value="' + escHtml(b.f1) + '">' + escHtml(b.f1) + (b.pick === b.f1 ? ' (Model Pick)' : '') + '</option>' +
+                          '<option value="' + escHtml(b.f2) + '">' + escHtml(b.f2) + (b.pick === b.f2 ? ' (Model Pick)' : '') + '</option>';
+      sideSel.value = b.pick;
+    }
+    const stakeEl = document.getElementById("bl-m-stake");
+    if (stakeEl) {
+      const units = Number(b.kelly) > 0 ? Number(b.kelly) : 1;
+      stakeEl.value = Math.max(1, Number((units * blPrefs.unitSize).toFixed(2)));
+    }
+    const locked = isBoutLocked(b);
+    const warn = document.getElementById("bl-modal-lock-warn");
+    const subBtn = document.getElementById("bl-m-submit");
+    if (warn) warn.classList.toggle("hidden", !locked);
+    if (subBtn) {
+      subBtn.disabled = locked;
+      subBtn.textContent = locked ? "Betting Window Closed (No Backdating)" : "Lock Pre-Fight Ticket";
+      subBtn.className = locked
+        ? "w-full py-2.5 rounded-xl bg-[#211735] border border-[#332941] text-[#AAA3B5] font-bold text-sm cursor-not-allowed"
+        : "w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#100D19] font-black text-sm transition";
+    }
+    blOnModalMarketChange();
+  };
+
+  window.blOnModalMarketChange = function() {
+    const bid = Number((document.getElementById("bl-m-bout") || {}).value);
+    const b = getActiveBouts().find(x => x.id === bid);
+    const side = (document.getElementById("bl-m-side") || {}).value || (b ? b.pick : "");
+    const mkt = (document.getElementById("bl-m-market") || {}).value || "ML";
+    const bk = (document.getElementById("bl-m-book") || {}).value || "DraftKings";
+    const detWrap = document.getElementById("bl-m-detail-wrap");
+    const oddsEl = document.getElementById("bl-m-odds");
+    const fairEl = document.getElementById("bl-m-fair-hint");
+
+    if (detWrap) detWrap.classList.toggle("hidden", !(mkt === "OU" || mkt === "RND"));
+    if (!b) return;
+
+    const sideProb = (side === b.pick) ? b.prob : b.opp_prob;
+    const sp = BL_SIM_SPLITS[String(b.id)];
+    const isF1 = (side === b.f1);
+    let fairProb = sideProb;
+    if (sp) {
+      const koP = (isF1 ? sp.w1_ko : sp.w2_ko) / 10.0;
+      const subP = (isF1 ? sp.w1_sub : sp.w2_sub) / 10.0;
+      const decP = (isF1 ? sp.w1_dec : sp.w2_dec) / 10.0;
+      if (mkt === "KO") fairProb = koP;
+      else if (mkt === "SUB") fairProb = subP;
+      else if (mkt === "DEC") fairProb = decP;
+      else if (mkt === "ITD") fairProb = koP + subP;
+    } else {
+      if (mkt === "KO") fairProb = (b.ko_pct || 35) * (sideProb / 100);
+      else if (mkt === "SUB") fairProb = (b.sub_pct || 15) * (sideProb / 100);
+      else if (mkt === "DEC") fairProb = (b.dec_pct || 50) * (sideProb / 100);
+      else if (mkt === "ITD") fairProb = (100 - (b.dec_pct || 50)) * (sideProb / 100);
+    }
+
+    const fairAmer = probToAmer(fairProb);
+    if (fairEl) {
+      fairEl.textContent = (mkt === "OU" || mkt === "RND" || !fairAmer) ? "" : ("Sim Fair: " + (fairAmer > 0 ? "+" + fairAmer : String(fairAmer)));
+    }
+
+    if (oddsEl) {
+      oddsEl.placeholder = "e.g. +145 or -130";
+      if (mkt === "ML") {
+        const q = findLiveQuote(side, bk);
+        if (q && !q.isFallback && Number.isFinite(q.odds)) {
+          oddsEl.value = q.odds;
+        } else if (q && q.isFallback) {
+          oddsEl.value = "";
+          oddsEl.placeholder = "No " + bookShort(bk) + " line yet (enter yours)";
+        } else if (side === b.pick && !blFeed) {
+          oddsEl.value = b.retail_amer;
+        } else {
+          oddsEl.value = "";
+        }
+      } else {
+        oddsEl.value = "";
+      }
+    }
+    const titleEl = document.getElementById("bl-modal-title");
+    if (titleEl) titleEl.textContent = side + " · " + (MARKET_LABELS[mkt] || mkt);
+    blUpdateModalCalc();
+  };
+
+  window.blUpdateModalCalc = function() {
+    const odds = Number((document.getElementById("bl-m-odds") || {}).value) || 0;
+    const stake = Number((document.getElementById("bl-m-stake") || {}).value) || 0;
+    const u = blPrefs.unitSize > 0 ? stake / blPrefs.unitSize : 0;
+    const prof = (Math.abs(odds) >= 100 && stake > 0) ? stake * (amerToDec(odds) - 1) : 0;
+    const uEl = document.getElementById("bl-m-units");
+    const pEl = document.getElementById("bl-m-profit");
+    if (uEl) uEl.textContent = u.toFixed(2) + "u";
+    if (pEl) pEl.textContent = "+" + fmtMoney(prof);
+  };
+
+  window.blSubmitTicket = async function(e) {
+    e.preventDefault();
+    const errEl = document.getElementById("bl-m-err");
+    if (errEl) errEl.classList.add("hidden");
+
+    const bid = Number((document.getElementById("bl-m-bout") || {}).value);
+    const b = getActiveBouts().find(x => x.id === bid);
+    if (!b) return;
+    if (isBoutLocked(b)) {
+      if (errEl) { errEl.textContent = "This bout has already started. No backdating allowed."; errEl.classList.remove("hidden"); }
+      return;
+    }
+
+    const side = (document.getElementById("bl-m-side") || {}).value;
+    const opp = side === b.f1 ? b.f2 : b.f1;
+    const mkt = (document.getElementById("bl-m-market") || {}).value;
+    const detail = ((document.getElementById("bl-m-detail") || {}).value || "").trim();
+    const book = (document.getElementById("bl-m-book") || {}).value;
+    const odds = Number((document.getElementById("bl-m-odds") || {}).value);
+    const stake = Number((document.getElementById("bl-m-stake") || {}).value);
+
+    if (isNaN(odds) || Math.abs(odds) < 100) {
+      if (errEl) { errEl.textContent = "Enter valid American odds (e.g. -130 or +145)."; errEl.classList.remove("hidden"); }
+      return;
+    }
+    if (isNaN(stake) || stake <= 0) {
+      if (errEl) { errEl.textContent = "Enter a stake greater than $0."; errEl.classList.remove("hidden"); }
+      return;
+    }
+
+    const mLabel = (mkt === "OU" || mkt === "RND") && detail ? (MARKET_LABELS[mkt] + ": " + detail) : (MARKET_LABELS[mkt] || "Moneyline");
+    const payload = {
+      event_slug: EVENT_SLUG,
+      bout_id: b.id,
+      fighter: side,
+      opponent: opp,
+      market: mkt,
+      market_label: mLabel,
+      book: book,
+      odds_amer: Math.round(odds),
+      stake: Number(stake.toFixed(2)),
+      status: "PENDING",
+      commence_time: getBoutCommenceIso(b)
+    };
+
+    const sb = typeof getSupabaseClient === "function" ? getSupabaseClient() : null;
+    if (sb && blUser && blCloudReady) {
+      const { data, error } = await sb.from("user_bets").insert(Object.assign({ user_id: blUser.id }, payload)).select().single();
+      if (error) {
+        if (errEl) { errEl.textContent = error.message; errEl.classList.remove("hidden"); }
+        return;
+      }
+      blTickets.unshift(data);
+    } else {
+      blTickets.unshift(Object.assign({ id: "local_" + Date.now(), created_at: new Date().toISOString() }, payload));
+    }
+
+    persistLocal();
+    blCloseModal();
+    blRenderAll();
+  };
+
+  window.blGradeTicket = async function(id, status) {
+    const t = blTickets.find(x => String(x.id) === String(id));
+    if (!t) return;
+    t.status = status;
+    t.graded_at = status === "PENDING" ? null : new Date().toISOString();
+    const sb = typeof getSupabaseClient === "function" ? getSupabaseClient() : null;
+    if (sb && blUser && blCloudReady && !String(id).startsWith("local_")) {
+      try { await sb.from("user_bets").update({ status: t.status, graded_at: t.graded_at }).eq("id", id); } catch (e) {}
+    }
+    persistLocal();
+    blRenderAll();
+  };
+
+  window.blDeleteTicket = async function(id) {
+    blTickets = blTickets.filter(x => String(x.id) !== String(id));
+    const sb = typeof getSupabaseClient === "function" ? getSupabaseClient() : null;
+    if (sb && blUser && blCloudReady && !String(id).startsWith("local_")) {
+      try { await sb.from("user_bets").delete().eq("id", id); } catch (e) {}
+    }
+    persistLocal();
+    blRenderAll();
+  };
+
+  async function syncCloudForUser(sb, user) {
+    if (!sb || !user) return;
+    blUser = user;
+    const pill = document.getElementById("locker-sync-pill");
+    try {
+      const { data: prof, error: pErr } = await sb.from("user_bet_profiles").select("*").eq("user_id", user.id).maybeSingle();
+      if (pErr) throw pErr;
+      blCloudReady = true;
+      if (prof) {
+        blPrefs.preferredBook = prof.preferred_book || "BEST";
+        blPrefs.unitSize = Number(prof.unit_size) > 0 ? Number(prof.unit_size) : 10;
+        blPrefs.startBankroll = Number(prof.start_bankroll) >= 0 ? Number(prof.start_bankroll) : 1000;
+      }
+      const { data: rows, error: bErr } = await sb.from("user_bets").select("*").eq("user_id", user.id).order("created_at", { ascending: false });
+      if (!bErr && Array.isArray(rows)) {
+        blTickets = rows;
+      }
+      persistLocal();
+      if (pill) {
+        pill.textContent = "Cloud Synced · RLS Private";
+        pill.className = "px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-[11px] font-mono font-bold text-emerald-300";
+      }
+      blRenderAll();
+    } catch (e) {
+      blCloudReady = false;
+      if (pill) {
+        pill.textContent = "Local Mode (Run r2 SQL for cloud sync)";
+        pill.className = "px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-[11px] font-mono font-bold text-amber-300";
+      }
+    }
+  }
+
+  // Boot Bet Locker
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") blCloseModal(); });
+  document.addEventListener("DOMContentLoaded", () => {
+    blRenderAll();
+
+    // Load live-odds.json if hosted
+    if (typeof fetch === "function") {
+      fetch("./live-odds.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+        .then(r => (r.ok ? r.json() : null))
+        .then(json => {
+          if (json && Array.isArray(json.bouts) && json.bouts.length) {
+            blFeed = json;
+            blRenderAll();
+            const mEl = document.getElementById("bl-modal");
+            if (mEl && !mEl.classList.contains("hidden")) blOnModalBoutChange();
+          }
+        })
+        .catch(() => {});
+    }
+
+    // Check URL ?track=<bout_id> deep link from Next Card
+    try {
+      const params = new URLSearchParams(window.location.search || "");
+      const trackId = Number(params.get("track"));
+      if (trackId) {
+        setTimeout(() => blOpenModal(trackId), 200);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+        }
+      }
+    } catch (e) {}
+
+    // Hook into Supabase Auth session for cloud sync
+    const sb = typeof getSupabaseClient === "function" ? getSupabaseClient() : null;
+    if (sb) {
+      sb.auth.getSession().then(({ data }) => {
+        if (data && data.session && data.session.user) {
+          syncCloudForUser(sb, data.session.user);
+        }
+      }).catch(() => {});
+      sb.auth.onAuthStateChange((_ev, session) => {
+        if (session && session.user) syncCloudForUser(sb, session.user);
+      });
+    }
+  });
+})();
+</script>
+
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5e27b45f897649ccba13acfea7752602"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
