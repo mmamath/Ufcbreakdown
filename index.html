@@ -707,6 +707,12 @@ function setFighterImg(el, name) {
   el.alt = name;
 }
 
+function homeFighterSlug(name) {
+  return String(name || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+function homeFighterLink(name, cls) {
+  return '<a href="fighters.html?fighter=' + encodeURIComponent(homeFighterSlug(name)) + '" class="' + (cls || 'hover:text-[#A78BFA] underline decoration-[#7041B8]/50 underline-offset-4 transition') + '">' + name + '</a>';
+}
 function selectSpotlightBout(bid) {
   const b = (window.RIYADH_DATA || []).find(x => x.id === bid);
   if (!b) return;
@@ -740,13 +746,13 @@ function selectSpotlightBout(bid) {
 
   document.getElementById("bc-tag-a").textContent = pickIsA ? (isBet ? "+EV PICK" : "MODEL PICK") : "RED CORNER";
   document.getElementById("bc-tag-a").className = "text-[10px] font-mono uppercase " + (pickIsA && isBet ? "text-emerald-400 font-bold" : "text-[#AAA3B5]");
-  document.getElementById("bc-name-a").textContent = b.f1;
+  document.getElementById("bc-name-a").innerHTML = homeFighterLink(b.f1);
   document.getElementById("bc-rec-a").textContent = ((SPOTLIGHT_PHOTOS[b.f1] && SPOTLIGHT_PHOTOS[b.f1].rec) || "") + " · LoC " + (b.f1_stats ? b.f1_stats.loc : "");
   document.getElementById("bc-prob-a").textContent = probA.toFixed(1) + "%";
 
   document.getElementById("bc-tag-b").textContent = !pickIsA ? (isBet ? "+EV PICK" : "MODEL PICK") : "BLUE CORNER";
   document.getElementById("bc-tag-b").className = "text-[10px] font-mono uppercase " + (!pickIsA && isBet ? "text-emerald-400 font-bold" : "text-[#AAA3B5]");
-  document.getElementById("bc-name-b").textContent = b.f2;
+  document.getElementById("bc-name-b").innerHTML = homeFighterLink(b.f2);
   document.getElementById("bc-rec-b").textContent = ((SPOTLIGHT_PHOTOS[b.f2] && SPOTLIGHT_PHOTOS[b.f2].rec) || "") + " · LoC " + (b.f2_stats ? b.f2_stats.loc : "");
   document.getElementById("bc-prob-b").textContent = probB.toFixed(1) + "%";
 
@@ -783,7 +789,7 @@ function renderHomeTop3() {
   if (hcEl) {
     const active = (window.RIYADH_DATA || []).filter(b => !b.scratched);
     const hc = active.filter(b => b.high_conv);
-    const names = hc.map(b => "<strong>" + b.pick + "</strong> (" + b.prob + "%)").join(", ");
+    const names = hc.map(b => "<strong>" + homeFighterLink(b.pick, "hover:text-[#A78BFA] underline decoration-[#7041B8]/40 underline-offset-2 transition") + "</strong> (" + b.prob + "%)").join(", ");
     hcEl.innerHTML = '<div><span class="px-2 py-0.5 rounded bg-[#7041B8]/25 text-[#A78BFA] border border-[#7041B8]/40 font-bold uppercase tracking-wider text-[10px]">Road to 100 · Confident Graded Picks (' + hc.length + ' of ' + active.length + ' Active)</span><div class="mt-1.5 leading-relaxed">' + (names || "Loading...") + '</div></div><a href="next-card.html" class="shrink-0 px-3 py-1.5 rounded-md bg-[#7041B8] text-[#F5F3F8] font-bold text-xs hover:bg-[#8B5CF6]">View Confident Picks →</a>';
   }
 }
@@ -1176,6 +1182,7 @@ if (document.readyState === "loading") {
     "BetRivers": "BR",
     "ESPN BET": "ESPN",
     "Bovada": "BOV",
+    "BetUS": "BUS",
     "BetOnline.ag": "BOL",
     "MyBookie.ag": "MB",
     "LowVig.ag": "LV",
@@ -1238,7 +1245,10 @@ if (document.readyState === "loading") {
       if (!lb || !lb.best) continue;
       for (const [fName, quote] of Object.entries(lb.best)) {
         const nf = normName(fName);
-        if (nf === target || (targetLast.length > 3 && nf.endsWith(" " + targetLast) && nf[0] === target[0])) {
+        const nfParts = nf.split(" ");
+        const allTargetInFeed = targetParts.length >= 2 && targetParts.every(p => nfParts.includes(p));
+        const allFeedInTarget = nfParts.length >= 2 && nfParts.every(p => targetParts.includes(p));
+        if (nf === target || allTargetInFeed || allFeedInTarget || (targetLast.length > 3 && nf.endsWith(" " + targetLast) && nf[0] === target[0])) {
           if (prefs.preferredBook && prefs.preferredBook !== "BEST") {
             const allBooks = quote.all_books || {};
             if (Number.isFinite(allBooks[prefs.preferredBook]) && Math.abs(allBooks[prefs.preferredBook]) >= 100) {
