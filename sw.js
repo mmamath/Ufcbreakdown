@@ -1,4 +1,4 @@
-const CACHE_NAME = "mma-math-2026-12-01-r6";
+const CACHE_NAME = "mma-math-2026-12-01-r7";
 const STATIC_ASSETS = [
   "./manifest.json",
   "./icon-192.png",

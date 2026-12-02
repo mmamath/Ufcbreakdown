@@ -1088,6 +1088,15 @@ const BOUT_VIDEOS = {
               const edgeCls = edge >= 2.0 ? "text-emerald-400" : (edge >= 0 ? "text-amber-300" : "text-rose-400");
               const fairDec = b.prob > 1 ? (100.0 / b.prob) : 2.0;
               const fairAmer = fairDec >= 2.0 ? Math.round((fairDec - 1) * 100) : Math.round(-100 / (fairDec - 1));
+              const fmtTileOdds = (a) => {
+                a = Number(a);
+                if (isNaN(a) || a === 0) return "-";
+                const us = a > 0 ? "+" + a : String(a);
+                const eu = (a > 0 ? (1 + a / 100) : (1 + 100 / Math.abs(a))).toFixed(2);
+                if (window.ODDS_FMT === "EU") return '<div class="text-xs sm:text-sm font-black leading-tight">' + eu + '</div>';
+                if (window.ODDS_FMT === "BOTH") return '<div class="text-xs sm:text-sm font-black leading-tight">' + us + '</div><div class="text-[10px] opacity-75 leading-tight">(' + eu + ')</div>';
+                return '<div class="text-xs sm:text-sm font-black leading-tight">' + us + '</div>';
+              };
               const ls = (typeof window.getLiveStateForBout === "function") ? window.getLiveStateForBout(b) : null;
               const liveCls = !ls
                 ? "bg-sky-500/10 border-sky-400/35"
@@ -1097,34 +1106,39 @@ const BOUT_VIDEOS = {
               const liveTxt = !ls
                 ? "text-sky-300"
                 : (ls.state === "PLAYABLE" ? "text-emerald-300" : (ls.state === "PAST_MAX" ? "text-amber-300" : "text-sky-300"));
+              const liveShortStatus = !ls ? "" : (ls.state === "PAST_MAX" ? "Past Max" : ls.label);
               const liveBox = ls
-                ? '<div class="min-w-0 border rounded-lg px-2 py-1.5 text-center ' + liveCls + '">' +
-                    '<div class="text-[9px] uppercase font-bold truncate ' + liveTxt + '">Live · ' + ls.bookShort + '</div>' +
-                    '<div class="text-xs sm:text-sm font-black mt-0.5 truncate ' + liveTxt + '">' + fmtAmer(ls.liveOdds) + '</div>' +
-                    '<div class="text-[9px] text-[#F5F3F8]/80 truncate">' + ls.label + '</div>' +
+                ? '<div class="min-w-0 border rounded-lg px-1.5 py-2 text-center flex flex-col justify-between gap-0.5 ' + liveCls + '">' +
+                    '<div class="text-[9px] uppercase font-bold leading-tight ' + liveTxt + '">Live · ' + ls.bookShort + '</div>' +
+                    '<div class="my-0.5 ' + liveTxt + '">' + fmtTileOdds(ls.liveOdds) + '</div>' +
+                    '<div class="text-[9px] font-semibold text-[#F5F3F8]/85 leading-tight">' + liveShortStatus + '</div>' +
                   '</div>'
-                : '<div class="min-w-0 border rounded-lg px-2 py-1.5 text-center ' + liveCls + '">' +
-                    '<div class="text-[9px] uppercase font-bold text-sky-300 truncate">Live Now</div>' +
-                    '<div class="text-[11px] font-bold text-[#AAA3B5] mt-1 truncate">Syncing</div>' +
-                    '<div class="text-[9px] text-[#AAA3B5]/80 truncate">Every 3h</div>' +
+                : '<div class="min-w-0 border rounded-lg px-1.5 py-2 text-center flex flex-col justify-between gap-0.5 ' + liveCls + '">' +
+                    '<div class="text-[9px] uppercase font-bold text-sky-300 leading-tight">Live Now</div>' +
+                    '<div class="text-[11px] font-bold text-[#AAA3B5] my-0.5 leading-tight">Syncing</div>' +
+                    '<div class="text-[9px] text-[#AAA3B5]/80 leading-tight">Every 3h</div>' +
                   '</div>';
               return '<div class="bg-[#100D19] border border-[#332941] rounded-xl p-2.5 space-y-2 text-xs">' +
-                '<div class="flex items-center justify-between gap-2 text-[11px] px-0.5">' +
-                  '<span class="text-[#AAA3B5] truncate">Pick: <strong class="text-[#F5F3F8]">' + b.pick + '</strong></span>' +
-                  '<span class="font-mono font-bold shrink-0 ' + edgeCls + '">' + edgeSign + edge.toFixed(1) + '% Edge</span>' +
+                '<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] px-0.5">' +
+                  '<span class="text-[#AAA3B5]">Pick: <strong class="text-[#F5F3F8]">' + b.pick + '</strong></span>' +
+                  '<span class="font-mono font-bold ' + edgeCls + '">' + edgeSign + edge.toFixed(1) + '% Edge</span>' +
                 '</div>' +
                 '<div class="grid grid-cols-3 gap-1.5 sm:gap-2 font-mono">' +
-                  '<div class="min-w-0 bg-slate-800/45 border border-slate-500/40 rounded-lg px-2 py-1.5 text-center">' +
-                    '<div class="text-[9px] uppercase font-bold text-slate-300 truncate">Posted</div>' +
-                    '<div class="text-xs sm:text-sm font-black text-white mt-0.5 truncate">' + fmtAmer(b.retail_amer) + '</div>' +
-                    '<div class="text-[9px] text-slate-300/80 truncate">' + (b.book || "Book") + '</div>' +
+                  '<div class="min-w-0 bg-slate-800/45 border border-slate-500/40 rounded-lg px-1.5 py-2 text-center flex flex-col justify-between gap-0.5">' +
+                    '<div class="text-[9px] uppercase font-bold text-slate-300 leading-tight">Posted</div>' +
+                    '<div class="my-0.5 text-white">' + fmtTileOdds(b.retail_amer) + '</div>' +
+                    '<div class="text-[9px] text-slate-300/85 leading-tight">' + (b.book || "Book") + '</div>' +
                   '</div>' +
                   liveBox +
-                  '<div class="min-w-0 bg-[#7041B8]/25 border border-[#8B5CF6]/70 rounded-lg px-2 py-1.5 text-center">' +
-                    '<div class="text-[9px] uppercase font-bold text-[#C4B5FD] truncate">Model v5.1</div>' +
-                    '<div class="text-xs sm:text-sm font-black text-[#F5F3F8] mt-0.5 truncate">' + fmtAmer(fairAmer) + '</div>' +
-                    '<div class="text-[9px] text-[#C4B5FD] truncate">' + b.prob.toFixed(1) + '% · Max ' + fmtAmer(b.max_amer) + '</div>' +
+                  '<div class="min-w-0 bg-[#7041B8]/25 border border-[#8B5CF6]/70 rounded-lg px-1.5 py-2 text-center flex flex-col justify-between gap-0.5">' +
+                    '<div class="text-[9px] uppercase font-bold text-[#C4B5FD] leading-tight">Model v5.1</div>' +
+                    '<div class="my-0.5 text-[#F5F3F8]">' + fmtTileOdds(fairAmer) + '</div>' +
+                    '<div class="text-[9px] font-semibold text-[#C4B5FD] leading-tight">' + b.prob.toFixed(1) + '% Win</div>' +
                   '</div>' +
+                '</div>' +
+                '<div class="flex items-center justify-between text-[10px] font-mono text-[#AAA3B5] px-0.5 pt-0.5 border-t border-[#332941]/60">' +
+                  '<span>Max Playable: <strong class="text-amber-300">' + fmtAmer(b.max_amer) + '</strong></span>' +
+                  '<span>' + impPct.toFixed(1) + '% Book Imp</span>' +
                 '</div>' +
               '</div>';
             })() +
