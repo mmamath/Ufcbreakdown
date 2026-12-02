@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T19:46:51.432909+00:00",
-  "credits_remaining": "493",
+  "updated_at": "2026-12-02T22:40:19.609229+00:00",
+  "credits_remaining": "492",
   "bout_count": 60,
   "bouts": [
     {
@@ -329,26 +329,26 @@
       "best": {
         "Ivan Gnizditskiy": {
           "odds": 127,
-          "book": "Bovada",
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetUS": 118,
+            "BetUS": 122,
             "FanDuel": 118,
-            "BetOnline.ag": 120,
+            "BetOnline.ag": 127,
             "Bovada": 127,
-            "DraftKings": 120,
+            "DraftKings": 124,
             "BetMGM": 120,
             "BetRivers": 116
           }
         },
         "Uran Satybaldiev": {
-          "odds": -140,
-          "book": "BetUS",
+          "odds": -143,
+          "book": "BetRivers",
           "all_books": {
-            "BetUS": -140,
+            "BetUS": -145,
             "FanDuel": -150,
-            "BetOnline.ag": -140,
+            "BetOnline.ag": -149,
             "Bovada": -147,
-            "DraftKings": -142,
+            "DraftKings": -148,
             "BetMGM": -145,
             "BetRivers": -143
           }
@@ -367,23 +367,23 @@
           "all_books": {
             "BetOnline.ag": 153,
             "BetMGM": 150,
-            "Bovada": 150,
+            "Bovada": 147,
             "FanDuel": 154,
             "BetUS": 150,
-            "DraftKings": 145,
+            "DraftKings": 142,
             "BetRivers": 143
           }
         },
         "Magomed Tuchalov": {
-          "odds": -175,
-          "book": "Bovada",
+          "odds": -170,
+          "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": -180,
             "BetMGM": -185,
-            "Bovada": -175,
+            "Bovada": -172,
             "FanDuel": -200,
             "BetUS": -180,
-            "DraftKings": -175,
+            "DraftKings": -170,
             "BetRivers": -180
           }
         }
@@ -513,7 +513,7 @@
           "all_books": {
             "BetOnline.ag": 105,
             "BetMGM": 110,
-            "Bovada": 108,
+            "Bovada": 110,
             "BetUS": 105,
             "DraftKings": 105,
             "FanDuel": 104,
@@ -526,7 +526,7 @@
           "all_books": {
             "BetOnline.ag": -122,
             "BetMGM": -135,
-            "Bovada": -128,
+            "Bovada": -130,
             "BetUS": -125,
             "DraftKings": -125,
             "FanDuel": -132,
@@ -564,29 +564,29 @@
       "away": "Yaroslav Amosov",
       "best": {
         "Ian Garry": {
-          "odds": -165,
-          "book": "BetMGM",
+          "odds": -162,
+          "book": "DraftKings",
           "all_books": {
-            "BetOnline.ag": -180,
+            "BetOnline.ag": -178,
             "BetUS": -180,
             "BetRivers": -182,
-            "DraftKings": -166,
+            "DraftKings": -162,
             "FanDuel": -178,
             "BetMGM": -165,
-            "Bovada": -165
+            "Bovada": -163
           }
         },
         "Yaroslav Amosov": {
-          "odds": 153,
+          "odds": 151,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 153,
+            "BetOnline.ag": 151,
             "BetUS": 150,
             "BetRivers": 145,
-            "DraftKings": 140,
+            "DraftKings": 136,
             "FanDuel": 138,
             "BetMGM": 135,
-            "Bovada": 140
+            "Bovada": 138
           }
         }
       }
@@ -620,19 +620,21 @@
       "away": "Roman Kopylov",
       "best": {
         "Israel Adesanya": {
-          "odds": -150,
+          "odds": -144,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -150,
-            "DraftKings": -155
+            "BetOnline.ag": -144,
+            "DraftKings": -162,
+            "BetRivers": -167
           }
         },
         "Roman Kopylov": {
-          "odds": 130,
+          "odds": 136,
           "book": "DraftKings",
           "all_books": {
-            "BetOnline.ag": 128,
-            "DraftKings": 130
+            "BetOnline.ag": 123,
+            "DraftKings": 136,
+            "BetRivers": 135
           }
         }
       }
@@ -644,20 +646,18 @@
       "away": "Israel Adesanya",
       "best": {
         "Shara Magomedov": {
-          "odds": 136,
-          "book": "FanDuel",
+          "odds": 135,
+          "book": "BetMGM",
           "all_books": {
-            "BetUS": 122,
-            "FanDuel": 136,
+            "FanDuel": 126,
             "BetMGM": 135
           }
         },
         "Israel Adesanya": {
-          "odds": -145,
-          "book": "BetUS",
+          "odds": -162,
+          "book": "FanDuel",
           "all_books": {
-            "BetUS": -145,
-            "FanDuel": -174,
+            "FanDuel": -162,
             "BetMGM": -165
           }
         }
@@ -784,17 +784,17 @@
       "away": "Michelle Montague",
       "best": {
         "Jacqueline Cavalcanti": {
-          "odds": 130,
+          "odds": 116,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 130
+            "BetOnline.ag": 116
           }
         },
         "Michelle Montague": {
-          "odds": -152,
+          "odds": -135,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -152
+            "BetOnline.ag": -135
           }
         }
       }
