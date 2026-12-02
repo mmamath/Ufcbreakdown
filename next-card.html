@@ -108,7 +108,7 @@
   <span class="text-[#F5F3F8]">UFC Fight Night: Adesanya vs. Magomedov (Dec 5, 2026 · Riyadh)</span> ·
   <span id="riyadh-countdown" class="font-mono font-semibold text-[#F5F3F8]">Loading countdown...</span> ·
   <a href="next-card.html" class="underline decoration-[#7041B8] underline-offset-4 text-[#F5F3F8] hover:text-[#A78BFA] font-medium ml-1">View 14-Bout Forecast →</a> ·
-  <span class="text-[#AAA3B5] font-mono text-[11px]">Updated: Dec 1, 2026</span>
+  <span class="text-[#AAA3B5] font-mono text-[11px]">Updated: Dec 2, 2026</span>
 </div>
 
 <header class="sticky top-0 z-50 bg-[#100D19] border-b border-[#332941]">
@@ -218,7 +218,7 @@
           </div>
           <div class="px-5 py-3 flex-1 sm:flex-initial">
             <div class="text-[11px] text-[#AAA3B5]">Active +EV Plays</div>
-            <div class="text-lg font-black font-mono text-emerald-400 mt-0.5">5 Bets (12.83u)</div>
+            <div class="text-base sm:text-lg font-black font-mono text-emerald-400 mt-0.5">5 ML · 2 Props (14.58u)</div>
           </div>
         </div>
       </div>
@@ -263,7 +263,25 @@
         Cancelled 5 days out per UFCStats/Sherdog. Pinto (-300) was already a <strong class="text-[#F5F3F8]">PASS (0.00u)</strong>, so all 5 active +EV singles (<strong class="text-emerald-300 font-mono">12.83u</strong>) are unaffected. <strong class="text-[#F5F3F8]">Luke Riley vs. Gabriel Santos</strong> has been promoted to the Main Card; late addition <strong class="text-[#F5F3F8]">Anvarbek Daniyalbekov vs. Robert Bryczek</strong> is now live as <strong class="text-[#A78BFA]">Bout #15</strong> (Daniyalbekov 65.6% Confident Pick, PASS at FanDuel -245).
       </p>
     </div>
-    <div id="lw-rows" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+    <div id="fight-week-phases" class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+      <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">MON: Early ML Forecast ✓</span>
+      <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 border border-cyan-400/50 text-cyan-200 font-bold">WED: Prop Drop LIVE</span>
+      <span class="px-2.5 py-1 rounded-md bg-[#100D19] border border-[#332941] text-[#AAA3B5]">FRI 1 PM PT: Weigh-In &amp; Rocket</span>
+    </div>
+    <div class="space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+        <span class="uppercase tracking-wider text-emerald-300 font-bold">Monday Early Forecast · Active ML Singles (5 Bets · 12.83u)</span>
+        <span class="text-[#AAA3B5]">+4% EV min · 1/4 Kelly · 3.00u cap</span>
+      </div>
+      <div id="lw-rows" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+    </div>
+    <div id="wed-props-section" class="pt-3 border-t border-[#332941]/80 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+        <span class="uppercase tracking-wider text-cyan-300 font-bold">Wednesday Prop Drop · Method &amp; Totals (2 Bets · 1.75u)</span>
+        <span class="text-[#AAA3B5]">+8% EV min · 1/8 Kelly · 1.00u prop / 3.00u fight cap</span>
+      </div>
+      <div id="wed-props-rows" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+    </div>
   </section>
 
 
@@ -286,6 +304,7 @@
       <button type="button" onclick="filterRiyadhRadar('Main')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-[#AAA3B5] font-semibold hover:text-[#F5F3F8]" data-filter="Main">Main (6)</button>
       <button type="button" onclick="filterRiyadhRadar('Prelim')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-[#AAA3B5] font-semibold hover:text-[#F5F3F8]" data-filter="Prelim">Prelims (9)</button>
       <button type="button" onclick="filterRiyadhRadar('POLY_EV')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-emerald-300 font-semibold hover:text-[#F5F3F8]" data-filter="POLY_EV">+EV (5)</button>
+      <button type="button" onclick="filterRiyadhRadar('PROPS')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-cyan-500/40 text-cyan-300 font-semibold hover:text-[#F5F3F8]" data-filter="PROPS">Props (2)</button>
       <button type="button" id="hammer-countdown-btn" onclick="toggleHammerTeaser()" class="px-3 py-1.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-semibold transition inline-flex items-center gap-1.5"><span>🚀 3-Stage Rocket</span><span class="text-amber-200/90 font-mono text-[11px]" id="hammer-timer-text">· Drops Wed · Weigh-In Fri</span></button>
       <button type="button" onclick="document.getElementById('high-variance-radar').scrollIntoView({behavior:'smooth'})" class="px-3 py-1.5 rounded-md bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 font-semibold transition">🔥 High-Variance Dogs (5) ↓</button>
       <button type="button" onclick="toggleStatKey()" class="px-3 py-1.5 rounded-md bg-[#171321] hover:bg-[#211735] border border-[#332941] text-[#AAA3B5] hover:text-[#F5F3F8] font-semibold transition">📖 Stat &amp; Betting Key</button>
@@ -348,6 +367,7 @@
         <button type="button" onclick="filterRiyadhRadar('Main')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-[#AAA3B5] font-semibold hover:text-[#F5F3F8]" data-filter="Main">Main Card (6)</button>
         <button type="button" onclick="filterRiyadhRadar('Prelim')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-[#AAA3B5] font-semibold hover:text-[#F5F3F8]" data-filter="Prelim">Prelims (9)</button>
         <button type="button" onclick="filterRiyadhRadar('POLY_EV')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-emerald-300 font-semibold hover:text-[#F5F3F8]" data-filter="POLY_EV">Active +EV (5)</button>
+        <button type="button" onclick="filterRiyadhRadar('PROPS')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-cyan-500/40 text-cyan-300 font-semibold hover:text-[#F5F3F8]" data-filter="PROPS">Wed Props (2)</button>
       </div>
     </div>
     <div class="overflow-x-auto">
@@ -380,7 +400,7 @@
           Picking a favorite to win (~58%–64%) and finding betting value are two different things. When sportsbooks hang heavy chalk, the underdog side can still carry positive expected value, shown below separately from our official Confident Picks. <span class="text-amber-300 font-semibold">High-variance KO/Sub/Round longshots unlock Friday, Dec 4 at 1:00 PM PT once method props open.</span>
         </p>
       </div>
-      <span class="px-3 py-1.5 rounded-md bg-rose-500/15 border border-rose-500/35 text-rose-300 font-mono text-[11px] font-bold">4 +EV Dogs · Method Props Pending Fri</span>
+      <span class="px-3 py-1.5 rounded-md bg-rose-500/15 border border-rose-500/35 text-rose-300 font-mono text-[11px] font-bold">4 +EV Dogs · Wed Prop Drop Live (2 Bets)</span>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -505,7 +525,7 @@
     <div>
       <div class="font-bold text-[#F5F3F8] text-sm">MMA Math Predictions</div>
       <p class="mt-2 leading-relaxed">Quantitative UFC forecasting powered by Engine v5.1 (Hybrid Logistic + GBDT + MLP) and 1,000-run Monte Carlo fight simulations.</p>
-      <div class="mt-3 font-mono text-[11px] text-emerald-400">Release: Riyadh v1 · Updated: Dec 1, 2026 · Challenge: 25 / 100 Fights Graded</div>
+      <div class="mt-3 font-mono text-[11px] text-emerald-400">Release: Riyadh v1 · Updated: Dec 2, 2026 · Challenge: 25 / 100 Fights Graded</div>
       <div class="mt-2 text-[11px] text-[#AAA3B5]">Notice a bug? Please send me an email and I’ll fix it promptly, feedback is appreciated!</div>
       <div class="mt-1.5 text-[11px] flex flex-wrap items-center gap-x-2 gap-y-1"><a href="mailto:MMAMATHPREDICTIONS@gmail.com" class="text-[#A78BFA] hover:underline font-mono">MMAMATHPREDICTIONS@gmail.com</a><span class="text-[#332941]">·</span><a href="https://linktr.ee/mmamathpredictions" target="_blank" rel="noopener" class="text-[#A78BFA] hover:underline font-mono">linktr.ee/mmamathpredictions ↗</a><span class="text-[#332941]">·</span><a href="https://buy.stripe.com/5kQ4gBeC6aVY6Wx9bEcZa00" target="_blank" rel="noopener" class="text-amber-300 hover:underline font-mono">Buy Me a Beer ↗</a></div>
     </div>
@@ -844,18 +864,95 @@ function calcParlay() {
 }
 
 window.DOHA_EXTRAS = {"1": {"loc1": "A+", "loc2": "B+", "def1": 56, "def2": 28, "fin1": "42% KO / 0% Sub", "fin2": "33% KO / 0% Sub", "devig1": 62.1, "devig2": 37.9, "sharp1": 59.6, "sharp2": 40.4, "book": "FanDuel", "last5_1": ["L vs. Joe Pyfer (KO/TKO, R2 · 2026-03-28)", "L vs. Nassourdine Imavov (KO/TKO, R2 · 2025-02-01)", "L vs. Dricus Du Plessis (Submission, R4 · 2024-08-17)", "L vs. Sean Strickland (Decision - Unanimous, R5 · 2023-09-09)", "W vs. Alex Pereira (KO/TKO, R2 · 2023-04-08)"], "last5_2": ["W vs. Michel Pereira (Decision - Unanimous, R3 · 2026-06-27)", "W vs. Marc-Andre Barriault (Decision - Unanimous, R3 · 2025-07-26)", "L vs. Michael Page (Decision - Unanimous, R3 · 2025-02-01)", "W vs. Armen Petrosyan (KO/TKO, R2 · 2024-10-26)", "W vs. Michal Oleksiejczuk (Decision - Unanimous, R3 · 2024-08-03)"], "pure1": 47.5, "pure2": 52.5, "post1": 49.9, "post2": 50.1, "w1": 428, "w2": 572, "w1_ko": 191, "w1_sub": 28, "w1_dec": 209, "w2_ko": 207, "w2_sub": 54, "w2_dec": 311, "u15": 20.1, "u25": 28.2, "dec_sim": 52.0, "itd_sim": 48.0, "rf": "R1:140 · R2:101 · R3:96 · R4:72 · R5:71", "tdd1": "76% TDD", "tdd2": "73% TDD"}, "2": {"loc1": "A+", "loc2": "A-", "def1": 53, "def2": 54, "fin1": "30% KO / 0% Sub", "fin2": "0% KO / 100% Sub", "devig1": 63.1, "devig2": 36.9, "sharp1": 61.1, "sharp2": 38.9, "book": "FanDuel", "last5_1": ["W vs. Belal Muhammad (Decision - Unanimous, R3 · 2025-11-22)", "W vs. Carlos Prates (Decision - Unanimous, R5 · 2025-04-26)", "L vs. Shavkat Rakhmonov (Decision - Unanimous, R5 · 2024-12-07)", "W vs. Michael Page (Decision - Unanimous, R3 · 2024-06-29)", "W vs. Geoff Neal (Decision - Split, R3 · 2024-02-17)"], "last5_2": ["W vs. Joel Alvarez (Submission - Arm-Triangle, R2 · UFC 328 · 2026-05-09)", "W vs. Neil Magny (Submission - Anaconda Choke, R1 · UFC Vegas · 2025-12-13)", "W vs. Curtis Millender (Submission - Anaconda Choke, R1 · CFFC 140 · 2025-03-14)", "L vs. Jason Jackson (KO - Punches, R3 · Bellator 301 · 2023-11-17)", "W vs. Logan Storley (Decision - Unanimous, R5 · Bellator 291 · 2023-02-25)"], "pure1": 57.2, "pure2": 42.8, "post1": 57.6, "post2": 42.4, "w1": 546, "w2": 454, "w1_ko": 162, "w1_sub": 49, "w1_dec": 335, "w2_ko": 104, "w2_sub": 131, "w2_dec": 219, "u15": 17.7, "u25": 27.3, "dec_sim": 55.4, "itd_sim": 44.6, "rf": "R1:134 · R2:108 · R3:65 · R4:75 · R5:64", "tdd1": "80% TDD", "tdd2": "N/A (0 att)"}, "3": {"loc1": "B+", "loc2": "A", "def1": 55, "def2": 49, "fin1": "67% KO / 0% Sub", "fin2": "33% KO / 33% Sub", "devig1": 76.1, "devig2": 23.9, "sharp1": 72.6, "sharp2": 27.4, "book": "FanDuel", "last5_1": ["W vs. Ryan Spann (TKO - Punches, R2 · UFC Paris · 2026-09-05)", "W vs. Felipe Franco (Decision - Unanimous, R3 · UFC London · 2026-03-21)", "W vs. Jhonata Diniz (TKO - Punches, R2 · UFC Rio · 2025-10-11)", "W vs. Austen Lane (KO - Punch, R2 · UFC Vegas 103 · 2025-03-01)", "W vs. Lucas Triverio Camacho (KO - Punches, R1 · DWCS · 2024-10-08)"], "last5_2": ["W vs. Ante Delija (Decision - Unanimous, R3 · 2026-02-21)", "L vs. Waldo Cortes Acosta (Decision - Unanimous, R3 · 2025-06-07)", "L vs. Jailton Almeida (KO/TKO, R1 · 2025-01-18)", "W vs. Marcin Tybura (Submission, R1 · 2024-08-10)", "L vs. Ciryl Gane (KO/TKO, R2 · 2023-09-02)"], "pure1": 63.2, "pure2": 36.8, "post1": 64.0, "post2": 36.0, "w1": 622, "w2": 378, "w1_ko": 303, "w1_sub": 85, "w1_dec": 234, "w2_ko": 138, "w2_sub": 108, "w2_dec": 132, "u15": 41.4, "u25": 56.2, "dec_sim": 36.6, "itd_sim": 63.4, "rf": "R1:314 · R2:189 · R3:131", "tdd1": "100% TDD", "tdd2": "63% TDD"}, "4": {"loc1": "B+", "loc2": "B+", "def1": 54, "def2": 52, "fin1": "100% KO / 0% Sub", "fin2": "100% KO / 0% Sub", "devig1": 66.7, "devig2": 33.3, "sharp1": 62.5, "sharp2": 37.5, "book": "FanDuel", "last5_1": ["W vs. Adam Fugitt (KO - Punches, R1 · UFC 318 · 2025-07-19)", "W vs. Vanilton Antunes (KO - Elbow, R1 · DWCS · 2024-10-08)", "W vs. Ioannis Palaiologos (TKO - Knee to Body, R1 · Oktagon 53 · 2024-02-10)", "W vs. Will Chope (Submission - Guillotine, R1 · Sparta CF 3 · 2023-10-07)", "W vs. Patrick Spirk (Submission - Arm-Triangle, R1 · Sparta CF 2 · 2023-03-11)"], "last5_2": ["W vs. Leon Shahbazyan (TKO - Leg Kicks & Punches, R1 · UFC Baku · 2026-06-20)", "W vs. Alexandre Goncalves (TKO - Punches, R2 · PFC 4 · 2025-05-24)", "L vs. Lorenz Larkin (KO - Punches, R1 · Bellator San Diego · 2024-09-07)", "W vs. Sabah Homasi (KO - Front Kick, R1 · Bellator 299 · 2023-09-23)", "W vs. Michael Lombardo (Decision - Unanimous, R3 · Bellator 294 · 2023-04-21)"], "pure1": 57.6, "pure2": 42.4, "post1": 60.8, "post2": 39.2, "w1": 606, "w2": 394, "w1_ko": 259, "w1_sub": 56, "w1_dec": 291, "w2_ko": 186, "w2_sub": 40, "w2_dec": 168, "u15": 34.1, "u25": 48.7, "dec_sim": 45.9, "itd_sim": 54.1, "rf": "R1:257 · R2:173 · R3:111", "tdd1": "100% TDD", "tdd2": "N/A (0 att)"}, "5": {"loc1": "B+", "loc2": "B+", "def1": 56, "def2": 53, "fin1": "0% KO / 0% Sub (Debut)", "fin2": "50% KO / 0% Sub", "devig1": 74.4, "devig2": 25.6, "sharp1": 72.6, "sharp2": 27.4, "book": "FanDuel", "last5_1": ["W vs. Ednilson Barros Santos (KO - Punch, R1 · DWCS · 2026-09-15)", "W vs. Ibragim Dauev (TKO - Punches, R3 · ONE on Prime Video 35 · 2025-09-05)", "W vs. Kai Tang (TKO - Punches, R5 · ONE on Prime Video 27 · 2025-01-10)", "W vs. Halil Amir (KO - Punches, R2 · ONE on Prime Video 22 · 2024-05-03)", "W vs. Aaron Canarte (TKO - Spinning Back Kick, R1 · ONE on Prime Video 12 · 2023-07-14)"], "last5_2": ["W vs. Muhammadjon Naimov (TKO - Punches, R3 · UFC 323 · 2025-12-06)", "W vs. Sodiq Yusuff (Decision - Unanimous, R3 · UFC Vegas · 2025-05-17)", "W vs. Francis Marshall (Decision - Split, R3 · UFC 313 · 2025-03-08)", "W vs. Kaan Ofli (KO - Punch, R2 · UFC on ESPN 62 · 2024-08-24)", "W vs. Rafael Barbosa (Decision - Unanimous, R3 · LFA 155 · 2023-03-24)"], "pure1": 57.7, "pure2": 42.3, "post1": 63.8, "post2": 36.2, "w1": 628, "w2": 372, "w1_ko": 230, "w1_sub": 76, "w1_dec": 322, "w2_ko": 160, "w2_sub": 23, "w2_dec": 189, "u15": 30.9, "u25": 43.7, "dec_sim": 51.1, "itd_sim": 48.9, "rf": "R1:237 · R2:141 · R3:111", "tdd1": "N/A (0 att)", "tdd2": "69% TDD"}, "6": {"loc1": "B", "loc2": "A", "def1": 53, "def2": 47, "fin1": "0% KO / 0% Sub", "fin2": "44% KO / 22% Sub", "devig1": 62.7, "devig2": 37.3, "sharp1": 61.5, "sharp2": 38.5, "book": "FanDuel", "last5_1": ["W vs. Brendson Ribeiro (Decision - Unanimous, R3 · UFC Abu Dhabi · 2026-07-25)", "W vs. Caio Machado (KO - Punch, R1 · UAE Warriors 69 · 2026-03-28)", "W vs. Siyaku Dumisa Nomvemve (TKO - Elbows, R2 · UAE Warriors 67 · 2026-01-31)", "W vs. Khabib Gaziev (KO - Flying Knee, R2 · UAE Warriors 63 · 2025-09-10)", "W vs. Tursunbek Sodikov (Submission - RNC, R1 · UAE Warriors 60 · 2025-06-13)"], "last5_2": ["L vs. Navajo Stirling (KO/TKO, R2 · 2026-06-20)", "W vs. Oumar Sy (Submission, R1 · 2026-03-14)", "L vs. Modestas Bukauskas (Decision - Split, R3 · 2025-05-10)", "W vs. Ibo Aslan (Submission, R1 · 2025-02-22)", "W vs. Ivan Erslan (Decision - Split, R3 · 2024-09-28)"], "pure1": 58.2, "pure2": 41.8, "post1": 60.3, "post2": 39.7, "w1": 557, "w2": 443, "w1_ko": 232, "w1_sub": 96, "w1_dec": 229, "w2_ko": 163, "w2_sub": 140, "w2_dec": 140, "u15": 40.5, "u25": 55.8, "dec_sim": 36.9, "itd_sim": 63.1, "rf": "R1:303 · R2:192 · R3:136", "tdd1": "100% TDD", "tdd2": "76% TDD"}, "7": {"loc1": "B+", "loc2": "B+", "def1": 61, "def2": 45, "fin1": "67% KO / 0% Sub", "fin2": "0% KO / 50% Sub", "devig1": 57.5, "devig2": 42.5, "sharp1": 62.5, "sharp2": 37.5, "book": "Caesars", "last5_1": ["W vs. Kai Kamaka III (TKO - Knees & Punches, R1 · UFC 329 · 2026-07-11)", "W vs. Michael Aswell (Decision - Unanimous, R3 · UFC London · 2026-03-21)", "W vs. Bogdan Grad (KO - Punches, R2 · UFC Qatar · 2025-11-22)", "W vs. Tariel Abbasov (TKO - Knee & Punches, R2 · CW 185 · 2025-03-15)", "W vs. Alexandre dos Santos Jr. (KO - Punches, R1 · CW 178 · 2024-09-21)"], "last5_2": ["W vs. Jack Jenkins (Submission - RNC, R3 · UFC 312 · 2025-02-08)", "W vs. Zha Yi (Decision - Unanimous, R3 · UFC Vegas 97 · 2024-09-07)", "L vs. David Onama (KO - Punch, R2 · UFC Jacksonville · 2023-06-24)", "L vs. Lerone Murphy (Decision - Split, R3 · UFC 286 · 2023-03-18)", "W vs. Jose Mauro Delano (KO - Body Punch, R3 · LFA 151 · 2023-01-28)"], "pure1": 59.9, "pure2": 40.1, "post1": 62.4, "post2": 37.6, "w1": 625, "w2": 375, "w1_ko": 248, "w1_sub": 53, "w1_dec": 324, "w2_ko": 82, "w2_sub": 104, "w2_dec": 189, "u15": 30.3, "u25": 42.3, "dec_sim": 51.3, "itd_sim": 48.7, "rf": "R1:224 · R2:151 · R3:112", "tdd1": "37% TDD", "tdd2": "87% TDD"}, "8": {"loc1": "B+", "loc2": "B+", "def1": 50, "def2": 51, "fin1": "0% KO / 100% Sub", "fin2": "78% KO / 22% Sub", "devig1": 58.0, "devig2": 42.0, "sharp1": 53.1, "sharp2": 46.9, "book": "Caesars", "last5_1": ["L vs. Cody Durden (Decision - Unanimous, R3 · 2026-04-25)", "W vs. Clayton Carpenter (Submission, R1 · 2025-10-11)", "L vs. Allan Nascimento (Decision - Unanimous, R3 · 2025-05-31)", "W vs. Ode Osbourne (Submission, R1 · 2024-03-16)", "W vs. Daniel Barez (Submission, R1 · 2023-07-22)"], "last5_2": ["L vs. Edgar Chairez (Submission, R1 · 2026-06-06)", "L vs. Charles Johnson (Decision - Split, R3 · 2026-03-14)", "W vs. HyunSung Park (Submission, R3 · 2025-10-18)", "L vs. Joshua Van (KO/TKO, R3 · 2025-06-07)", "L vs. Marc-Andre Barriault (KO/TKO, R1 · 2025-05-10)"], "pure1": 67.3, "pure2": 32.7, "post1": 61.5, "post2": 38.5, "w1": 643, "w2": 357, "w1_ko": 126, "w1_sub": 179, "w1_dec": 338, "w2_ko": 119, "w2_sub": 65, "w2_dec": 173, "u15": 30.5, "u25": 43.6, "dec_sim": 51.1, "itd_sim": 48.9, "rf": "R1:234 · R2:142 · R3:113", "tdd1": "50% TDD", "tdd2": "74% TDD"}, "9": {"loc1": "B", "loc2": "B", "def1": 52, "def2": 50, "fin1": "0% KO / 0% Sub (Debut)", "fin2": "0% KO / 100% Sub", "devig1": 50.0, "devig2": 50.0, "sharp1": 48.5, "sharp2": 51.5, "book": "FanDuel", "last5_1": ["W vs. Tursunbek Sodikov (TKO - Punches, R1 · Chingi-Tura · 2026-03-28)", "W vs. Khurshidbek Bozarboev (TKO - Punches, R1 · ONE Friday Fights 110 · 2025-05-30)", "W vs. Kevin Church (TKO - Punches, R1 · ONE Friday Fights 99 · 2025-03-07)", "W vs. Ce Liu (TKO - Punches, R2 · Happy Elephant · 2024-10-12)", "W vs. Andrey Stolnik (Submission - Face Crank, R1 · RCC 18 · 2024-02-24)"], "last5_2": ["W vs. Diyar Nurgozhay (Submission - Ezekiel Choke, R1 · UFC Shanghai · 2025-08-23)", "L vs. Martin Buday (Decision - Unanimous, R3 · UFC Vegas 105 · 2025-04-05)", "W vs. Leon Soares (Submission - Kimura, R3 · LFA 203 · 2025-03-06)", "W vs. Bruno Assis (TKO - Punches, R4 · LFA 178 · 2024-03-08)", "W vs. Gabriel Thimoteo (Decision - Unanimous, R3 · LFA 165 · 2023-08-18)"], "pure1": 61.3, "pure2": 38.7, "post1": 51.0, "post2": 49.0, "w1": 453, "w2": 547, "w1_ko": 216, "w1_sub": 79, "w1_dec": 158, "w2_ko": 197, "w2_sub": 170, "w2_dec": 180, "u15": 46.2, "u25": 60.6, "dec_sim": 33.8, "itd_sim": 66.2, "rf": "R1:360 · R2:190 · R3:112", "tdd1": "N/A (0 att)", "tdd2": "50% TDD"}, "10": {"loc1": "B+", "loc2": "A-", "def1": 56, "def2": 51, "fin1": "100% KO / 0% Sub", "fin2": "0% KO / 33% Sub", "devig1": 62.7, "devig2": 37.3, "sharp1": 59.6, "sharp2": 40.4, "book": "FanDuel", "last5_1": ["L vs. Roman Kopylov (Decision - Unanimous, R3 · UFC 328 · 2026-05-09)", "L vs. Christian Leroy Duncan (KO - Spinning Backfist, R2 · UFC Vegas 111 · 2025-11-08)", "W vs. Tresean Gore (TKO - Punch, R2 · UFC 314 · 2025-04-12)", "W vs. Ihor Potieria (TKO - Punches, R1 · UFC Vegas 101 · 2025-01-11)", "W vs. Matthieu Letho Duclos (TKO - Spinning Back Kick, R2 · DWCS · 2024-08-27)"], "last5_2": ["L vs. Ikram Aliskerov (Decision - Unanimous, R3 · 2025-10-25)", "W vs. Ismail Naurdiev (Decision - Unanimous, R3 · 2025-06-21)", "W vs. Brad Tavares (Decision - Split, R3 · 2024-10-12)", "L vs. Andre Muniz (Decision - Split, R3 · 2023-12-09)", "W vs. Albert Duraev (Submission, R2 · 2023-07-15)"], "pure1": 55.5, "pure2": 44.5, "post1": 54.5, "post2": 45.5, "w1": 580, "w2": 420, "w1_ko": 255, "w1_sub": 48, "w1_dec": 277, "w2_ko": 88, "w2_sub": 127, "w2_dec": 205, "u15": 32.2, "u25": 45.8, "dec_sim": 48.2, "itd_sim": 51.8, "rf": "R1:240 · R2:149 · R3:129", "tdd1": "0% TDD", "tdd2": "54% TDD"}, "11": {"loc1": "B", "loc2": "B", "def1": 54, "def2": 53, "fin1": "0% KO / 0% Sub (Debut)", "fin2": "0% KO / 0% Sub (Debut)", "devig1": 56.5, "devig2": 43.5, "sharp1": 56.5, "sharp2": 43.5, "book": "FanDuel", "last5_1": ["W vs. Nathaniel Wood (Decision - Unanimous, R3 · UFC Paris · 2026-09-05)", "W vs. Pengchu Gexi (KO - Punch, R1 · UAE Warriors 72 · 2026-07-23)", "W vs. Zhawupasi Daermisi (KO - Punch, R1 · UAE Warriors 65 · 2025-11-15)", "W vs. Thyago Silva Nascimento (Submission - RNC, R1 · VFN 45 · 2025-05-10)", "W vs. Eriquis Camilo Soares (TKO - Punches, R2 · VFN 43 · 2025-02-22)"], "last5_2": ["L vs. Ilimbek Akylbek Uulu (DQ - Illegal Knee, R1 · UFC Vegas 121 · 2026-09-26)", "W vs. Bakhtovar Yunusov (Submission - Guillotine, R2 · UAE Warriors 65 · 2025-11-15)", "W vs. Ali Yousefi (Decision - Unanimous, R3 · NGF 5 · 2025-09-13)", "W vs. Faeez Jacobs (Decision - Unanimous, R3 · UAE Warriors 62 · 2025-07-24)", "W vs. Shamil Boraev (Submission - Anaconda Choke, R2 · UAE Warriors 54 · 2024-09-28)"], "pure1": 56.8, "pure2": 43.2, "post1": 56.6, "post2": 43.4, "w1": 542, "w2": 458, "w1_ko": 180, "w1_sub": 60, "w1_dec": 302, "w2_ko": 162, "w2_sub": 50, "w2_dec": 246, "u15": 28.1, "u25": 39.8, "dec_sim": 54.8, "itd_sim": 45.2, "rf": "R1:220 · R2:125 · R3:107", "tdd1": "N/A (0 att)", "tdd2": "N/A (0 att)"}, "12": {"loc1": "B", "loc2": "B", "def1": 53, "def2": 52, "fin1": "0% KO / 0% Sub (Debut)", "fin2": "0% KO / 0% Sub (Debut)", "devig1": 58.2, "devig2": 41.8, "sharp1": 52.9, "sharp2": 47.1, "book": "FanDuel", "last5_1": ["W vs. Luis Felipe Dias (KO - Punches, R1 · UFC Paris · 2026-09-05)", "W vs. Ilian Bouafia (TKO - Leg Injury, R1 · Hexagone MMA 43 · 2026-04-11)", "W vs. Moacir Rocha (KO - Knee & Punch, R2 · Hexagone MMA 36 · 2025-11-07)", "W vs. Thiago Hayne (KO - Knee & Punch, R2 · Hexagone MMA 27 · 2025-04-25)", "W vs. Daichi Henry Mikami (Decision - Unanimous, R5 · Hexagone MMA 23 · 2025-01-10)"], "last5_2": ["W vs. Brandon Holmes (TKO - Punches, R1 · DWCS · 2026-09-01)", "W vs. Virgilio Ailton (TKO - Punches, R2 · BCC 1 · 2025-06-28)", "W vs. Uilton Correa (TKO, R1 · MCF 2 · 2025-04-05)", "W vs. Alvaro Luiz (TKO - Punches, R1 · Jungle Fight 130 · 2024-09-28)", "W vs. Nathan Oliveira (KO - Punches, R2 · Jungle Fight 128 · 2024-07-20)"], "pure1": 36.8, "pure2": 63.2, "post1": 46.8, "post2": 53.2, "w1": 491, "w2": 509, "w1_ko": 213, "w1_sub": 62, "w1_dec": 216, "w2_ko": 193, "w2_sub": 67, "w2_dec": 249, "u15": 32.7, "u25": 47.2, "dec_sim": 46.5, "itd_sim": 53.5, "rf": "R1:248 · R2:168 · R3:119", "tdd1": "N/A (0 att)", "tdd2": "N/A (0 att)"}, "13": {"loc1": "B", "loc2": "B", "def1": 55, "def2": 54, "fin1": "0% KO / 100% Sub", "fin2": "0% KO / 0% Sub", "devig1": 58.2, "devig2": 41.8, "sharp1": 52.5, "sharp2": 47.5, "book": "FanDuel", "last5_1": ["W vs. Cody Gibson (Submission - Arm-Triangle, R3 · UFC Abu Dhabi · 2026-07-25)", "W vs. Tyson Nam (KO - Punch, R1 · Ice Cage 6 · 2025-12-26)", "W vs. Gift Walker (Submission - RNC, R1 · UAE Warriors 64 · 2025-10-22)", "W vs. Sami Yahia (TKO - Knees & Punches, R1 · UAE Warriors 59 · 2025-06-12)", "W vs. Eduardo Mora (Submission - Bulldog Choke, R2 · UAE Warriors 58 · 2025-02-22)"], "last5_2": ["W vs. Luan Lacerda (Decision - Unanimous, R3 · UFC Vegas 114 · 2026-03-14)", "W vs. Macksom Lee (Decision - Unanimous, R3 · DWCS · 2025-09-16)", "W vs. Yaman Mjahed (TKO - Punches, R1 · WOW 20 · 2025-06-07)", "W vs. Thiago Henrique (TKO - Retirement, R3 · WOW 17 · 2025-03-29)", "W vs. Roger Blanque (KO - Elbow, R1 · WAR MMA 4 · 2024-11-30)"], "pure1": 44.5, "pure2": 55.5, "post1": 47.1, "post2": 52.9, "w1": 527, "w2": 473, "w1_ko": 136, "w1_sub": 136, "w1_dec": 255, "w2_ko": 124, "w2_sub": 44, "w2_dec": 305, "u15": 26.2, "u25": 38.8, "dec_sim": 56.0, "itd_sim": 44.0, "rf": "R1:187 · R2:141 · R3:112", "tdd1": "66% TDD", "tdd2": "69% TDD"}, "14": {"loc1": "A-", "loc2": "B+", "def1": 54, "def2": 50, "fin1": "40% KO / 20% Sub", "fin2": "67% KO / 0% Sub", "devig1": 58.2, "devig2": 41.8, "sharp1": 52.1, "sharp2": 47.9, "book": "FanDuel", "last5_1": ["W vs. Kyle Prepolec (KO/TKO, R1 · 2026-08-01)", "L vs. Grant Dawson (Submission, R3 · 2026-05-09)", "L vs. Ludovit Klein (Decision - Majority, R3 · 2025-10-25)", "L vs. Chris Duncan (Decision - Unanimous, R3 · 2025-08-02)", "W vs. Myktybek Orolbai (Decision - Split, R3 · 2024-10-26)"], "last5_2": ["L vs. Esteban Ribovics (Decision - Unanimous, R3 · 2025-08-02)", "L vs. Joel Alvarez (KO/TKO, R3 · 2024-08-03)", "L vs. Myktybek Orolbai (Decision - Unanimous, R3 · 2024-05-04)", "W vs. Kaynan Kruschewsky (KO/TKO, R1 · 2023-11-04)", "W vs. Guram Kutateladze (KO/TKO, R3 · 2023-07-01)"], "pure1": 58.9, "pure2": 41.1, "post1": 54.3, "post2": 45.7, "w1": 523, "w2": 477, "w1_ko": 188, "w1_sub": 75, "w1_dec": 260, "w2_ko": 208, "w2_sub": 54, "w2_dec": 215, "u15": 30.0, "u25": 46.1, "dec_sim": 47.5, "itd_sim": 52.5, "rf": "R1:242 · R2:146 · R3:137", "tdd1": "53% TDD", "tdd2": "76% TDD"}, "15": {"loc1": "B", "loc2": "B+", "def1": 54, "def2": 54, "fin1": "0% KO / 0% Sub (Debut)", "fin2": "100% KO / 0% Sub", "devig1": 67.1, "devig2": 32.9, "sharp1": 67.1, "sharp2": 32.9, "book": "FanDuel", "last5_1": ["W vs. Imam-Shapi Mukhtarov (Decision, R3)", "W vs. Jonas Boeno (Finish, 3:42)", "W vs. Shamil Tsakuev (Finish, 4:13)", "W vs. Evgeny Belov (Finish, 2:17)"], "last5_2": ["L vs. Rodolfo Vieira (Decision - Unanimous, R3 · 2026-09-26)", "L vs. Cam Rowston (Decision - Unanimous, R3 · 2026-05-02)", "W vs. Brad Tavares (TKO - Punches, R3 · 2025-09-06)", "L vs. Ihor Potieria (Decision - Unanimous, R3 · 2024-02-10)", "W vs. Samuel Kristofic (TKO - Punches, R1 · Oktagon 45 · 2023-07-28)"], "pure1": 61.0, "pure2": 39.0, "post1": 65.6, "post2": 34.4, "w1": 670, "w2": 330, "w1_ko": 286, "w1_sub": 56, "w1_dec": 328, "w2_ko": 181, "w2_sub": 16, "w2_dec": 133, "u15": 32.1, "u25": 46.6, "dec_sim": 46.1, "itd_sim": 53.9, "rf": "R1:230 · R2:185 · R3:124", "tdd1": "N/A (0 att)", "tdd2": "79% TDD"}};
+window.WED_PROPS = [
+  {
+    id: 1,
+    matchup: "Israel Adesanya vs. Shara Magomedov",
+    prop: "Shara Magomedov by Decision",
+    type: "Method",
+    amer: 340,
+    dec: 4.40,
+    book: "Live Retail",
+    cal_prob: 27.2,
+    sim_prob: 31.1,
+    fair_amer: 267,
+    cal_ev: 19.9,
+    sim_ev: 36.8,
+    units: 0.75,
+    combined_units: 2.75,
+    note: "Calibrated 27.2% (31.1% raw sim) vs. +340. Pairs with 2.00u ML under our 3.00u fight cap."
+  },
+  {
+    id: 7,
+    matchup: "Luke Riley vs. Gabriel Santos",
+    prop: "Over 2.5 Rounds",
+    type: "Total",
+    amer: 103,
+    dec: 2.03,
+    book: "Live Retail",
+    cal_prob: 57.7,
+    sim_prob: 57.7,
+    fair_amer: -136,
+    cal_ev: 17.1,
+    sim_ev: 17.1,
+    units: 1.00,
+    combined_units: 2.97,
+    note: "Side-agnostic total: 57.7% sim probability vs. +103 (2.03). Stays under our 3.00u fight cap."
+  }
+];
+
+function escProp(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function renderWedProps() {
+  const wrap = document.getElementById("wed-props-rows");
+  if (!wrap) return;
+  const list = window.WED_PROPS || [];
+  let out = "";
+  list.forEach(p => {
+    const oddsStr = typeof fmtAmer === "function" ? fmtAmer(p.amer) : ("+" + p.amer);
+    const fairStr = typeof fmtAmer === "function" ? fmtAmer(p.fair_amer) : String(p.fair_amer);
+    out +=
+      '<div class="rounded-xl bg-[#100D19] border border-cyan-500/35 p-3.5 space-y-2">' +
+        '<div class="flex items-start justify-between gap-2">' +
+          '<div class="min-w-0">' +
+            '<div class="flex flex-wrap items-center gap-1.5">' +
+              '<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 text-[10px] font-mono font-bold uppercase">Wed ' + escProp(p.type) + '</span>' +
+              '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 text-[10px] font-mono font-bold">+' + p.cal_ev.toFixed(1) + '% EV</span>' +
+            '</div>' +
+            '<div class="text-sm font-black text-[#F5F3F8] mt-1">' + escProp(p.prop) + '</div>' +
+            '<div class="text-[11px] text-[#AAA3B5]">Bout #' + p.id + ' · ' + escProp(p.matchup) + '</div>' +
+          '</div>' +
+          '<div class="text-right font-mono shrink-0">' +
+            '<div class="text-sm font-black text-cyan-300">' + oddsStr + '</div>' +
+            '<div class="text-[10px] text-[#AAA3B5]">Fair ' + fairStr + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#332941]/70 text-[11px] font-mono">' +
+          '<span class="text-emerald-300 font-bold">Stake ' + p.units.toFixed(2) + 'u · ' + p.cal_prob.toFixed(1) + '% Model</span>' +
+          '<button type="button" onclick="scrollToBout(\'bout-' + p.id + '\')" class="text-[#A78BFA] hover:text-[#F5F3F8] font-semibold">Bout #' + p.id + ' ↓</button>' +
+        '</div>' +
+        '<p class="text-[11px] text-[#AAA3B5] leading-relaxed">' + escProp(p.note) + '</p>' +
+      '</div>';
+  });
+  wrap.innerHTML = out;
+}
+
 function renderRiyadhRadar(filter) {
   const tbody = document.getElementById("riyadh-radar-body");
   if (!tbody) return;
   const data = window.RIYADH_DATA || [];
   tbody.innerHTML = "";
   window.CURRENT_RADAR_FILTER = filter || "ALL";
+  if (typeof renderWedProps === "function") renderWedProps();
   const qRadar = (window.RIYADH_SEARCH || "").trim().toLowerCase();
   const list = data.filter(b => {
     if (qRadar && !(b.matchup + " " + b.weight + " " + b.card + " " + b.script).toLowerCase().includes(qRadar)) return false;
     if (filter === "ALL") return true;
     if (filter === "HIGH_CONV") return b.high_conv;
     if (filter === "POLY_EV") return b.status === "POLY_EV";
+    if (filter === "PROPS") return (window.WED_PROPS || []).some(p => p.id === b.id);
     return b.card === filter;
   });
   list.forEach(b => {
@@ -1116,7 +1213,7 @@ const BOUT_VIDEOS = {
                 : '<div class="min-w-0 border rounded-lg px-1.5 py-2 text-center flex flex-col justify-between gap-0.5 ' + liveCls + '">' +
                     '<div class="text-[9px] uppercase font-bold text-sky-300 leading-tight">Live Now</div>' +
                     '<div class="text-[11px] font-bold text-[#AAA3B5] my-0.5 leading-tight">Syncing</div>' +
-                    '<div class="text-[9px] text-[#AAA3B5]/80 leading-tight">Every 3h</div>' +
+                    '<div class="text-[9px] text-[#AAA3B5]/80 leading-tight">Hourly</div>' +
                   '</div>';
               return '<div class="bg-[#100D19] border border-[#332941] rounded-xl p-2.5 space-y-2 text-xs">' +
                 '<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] px-0.5">' +
@@ -1136,11 +1233,26 @@ const BOUT_VIDEOS = {
                     '<div class="text-[9px] font-semibold text-[#C4B5FD] leading-tight">' + b.prob.toFixed(1) + '% Win</div>' +
                   '</div>' +
                 '</div>' +
-                '<div class="flex items-center justify-between text-[10px] font-mono text-[#AAA3B5] px-0.5 pt-0.5 border-t border-[#332941]/60">' +
+                '<div class="flex flex-wrap items-center justify-between gap-x-2 text-[10px] font-mono text-[#AAA3B5] px-0.5 pt-0.5 border-t border-[#332941]/60">' +
                   '<span>Max Playable: <strong class="text-amber-300">' + fmtAmer(b.max_amer) + '</strong></span>' +
                   '<span>' + impPct.toFixed(1) + '% Book Imp</span>' +
                 '</div>' +
-              '</div>';
+              '</div>' +
+              (() => {
+                const wp = (window.WED_PROPS || []).find(x => x.id === b.id);
+                if (!wp) return "";
+                return '<div class="bg-cyan-500/10 border border-cyan-400/45 rounded-xl p-2.5 space-y-1.5 text-xs">' +
+                  '<div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono">' +
+                    '<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 font-bold uppercase">Wed Prop Lock · ' + wp.type + '</span>' +
+                    '<span class="text-emerald-300 font-bold">+' + wp.cal_ev.toFixed(1) + '% EV · ' + wp.units.toFixed(2) + 'u</span>' +
+                  '</div>' +
+                  '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                    '<span class="font-bold text-[#F5F3F8]">' + wp.prop + '</span>' +
+                    '<span class="font-mono font-black text-cyan-300">' + fmtAmer(wp.amer) + ' <span class="text-[10px] font-normal text-[#AAA3B5]">(Fair ' + fmtAmer(wp.fair_amer) + ')</span></span>' +
+                  '</div>' +
+                  '<div class="text-[10px] text-[#AAA3B5]">' + wp.note + '</div>' +
+                '</div>';
+              })();
             })() +
             '<div class="bg-[#100D19] border border-[#332941] rounded-lg p-3.5 space-y-2">' +
               '<div class="text-[11px] font-bold uppercase tracking-wider text-[#A78BFA]">Tactical Matchup &amp; Key Drivers</div>' +
@@ -1469,8 +1581,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 function scrollToBout(id) {
-      const el = document.getElementById(id);
+      let el = document.getElementById(id);
+      if (!el && typeof filterRiyadhRadar === "function") {
+        filterRiyadhRadar("ALL");
+        el = document.getElementById(id);
+      }
       if (el) {
+        const m = String(id).match(/(\d+)$/);
+        if (m) {
+          const body = document.getElementById("doha-body-" + m[1]);
+          const chev = document.getElementById("doha-chev-" + m[1]);
+          if (body && body.classList.contains("hidden")) {
+            body.classList.remove("hidden");
+            if (chev) chev.style.transform = "rotate(0deg)";
+          }
+        }
         el.style.display = "block";
         el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
