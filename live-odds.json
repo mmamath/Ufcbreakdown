@@ -1,0 +1,599 @@
+{
+  "updated_at": "2026-12-02T01:03:26.941402+00:00",
+  "credits_remaining": "499",
+  "bout_count": 21,
+  "bouts": [
+    {
+      "id": "b2d17a539f3a97af2d4802d186ebb1ce",
+      "commence_time": "2026-12-05T15:00:00Z",
+      "home": "Enrique Hecher Sosa",
+      "away": "Abdul Hussein",
+      "best": {
+        "Enrique Hecher Sosa": {
+          "odds": 154,
+          "book": "DraftKings",
+          "all_books": {
+            "Bovada": 153,
+            "FanDuel": 146,
+            "BetUS": 146,
+            "DraftKings": 154,
+            "BetRivers": 143
+          }
+        },
+        "Abdul Hussein": {
+          "odds": -175,
+          "book": "BetUS",
+          "all_books": {
+            "Bovada": -177,
+            "FanDuel": -188,
+            "BetUS": -175,
+            "DraftKings": -185,
+            "BetRivers": -180
+          }
+        }
+      }
+    },
+    {
+      "id": "53024378937033d8acee14c343adc20d",
+      "commence_time": "2026-12-05T15:00:00Z",
+      "home": "Akbar Abdullaev",
+      "away": "Mairon Santos",
+      "best": {
+        "Akbar Abdullaev": {
+          "odds": -325,
+          "book": "BetUS",
+          "all_books": {
+            "Bovada": -330,
+            "FanDuel": -340,
+            "BetUS": -325,
+            "DraftKings": -345,
+            "BetRivers": -335
+          }
+        },
+        "Mairon Santos": {
+          "odds": 275,
+          "book": "DraftKings",
+          "all_books": {
+            "Bovada": 270,
+            "FanDuel": 250,
+            "BetUS": 264,
+            "DraftKings": 275,
+            "BetRivers": 255
+          }
+        }
+      }
+    },
+    {
+      "id": "faadf3eb804b674d7cc9da923736241a",
+      "commence_time": "2026-12-05T15:00:00Z",
+      "home": "Jafel Filho",
+      "away": "Bruno Silva",
+      "best": {
+        "Jafel Filho": {
+          "odds": -130,
+          "book": "Bovada",
+          "all_books": {
+            "Bovada": -130,
+            "FanDuel": -150,
+            "BetUS": -130,
+            "DraftKings": -130,
+            "BetRivers": -134
+          }
+        },
+        "Bruno Silva": {
+          "odds": 118,
+          "book": "FanDuel",
+          "all_books": {
+            "Bovada": 110,
+            "FanDuel": 118,
+            "BetUS": 110,
+            "DraftKings": 110,
+            "BetRivers": 108
+          }
+        }
+      }
+    },
+    {
+      "id": "72baff83bde1ebdb4d9d97e7ac788164",
+      "commence_time": "2026-12-05T15:00:00Z",
+      "home": "Elves Brenner",
+      "away": "Mateusz Rebecki",
+      "best": {
+        "Elves Brenner": {
+          "odds": 116,
+          "book": "FanDuel",
+          "all_books": {
+            "Bovada": 112,
+            "BetUS": 105,
+            "DraftKings": 110,
+            "FanDuel": 116,
+            "BetRivers": 108
+          }
+        },
+        "Mateusz Rebecki": {
+          "odds": -125,
+          "book": "BetUS",
+          "all_books": {
+            "Bovada": -133,
+            "BetUS": -125,
+            "DraftKings": -130,
+            "FanDuel": -148,
+            "BetRivers": -134
+          }
+        }
+      }
+    },
+    {
+      "id": "e3a813853d3bc601c54daeac901744ae",
+      "commence_time": "2026-12-05T15:00:00Z",
+      "home": "Gabriel Santos",
+      "away": "Luke Riley",
+      "best": {
+        "Gabriel Santos": {
+          "odds": 112,
+          "book": "Bovada",
+          "all_books": {
+            "Bovada": 112,
+            "BetUS": 110,
+            "DraftKings": 105,
+            "FanDuel": 110,
+            "BetRivers": 107
+          }
+        },
+        "Luke Riley": {
+          "odds": -125,
+          "book": "DraftKings",
+          "all_books": {
+            "Bovada": -133,
+            "BetUS": -130,
+            "DraftKings": -125,
+            "FanDuel": -140,
+            "BetRivers": -132
+          }
+        }
+      }
+    },
+    {
+      "id": "0dcfd414fb7809d77d819533c745f917",
+      "commence_time": "2026-12-05T15:00:00Z",
+      "home": "Ion Cutelaba",
+      "away": "Magomed Tuchalov",
+      "best": {
+        "Ion Cutelaba": {
+          "odds": 150,
+          "book": "Bovada",
+          "all_books": {
+            "Bovada": 150,
+            "FanDuel": 146,
+            "BetUS": 150,
+            "DraftKings": 145,
+            "BetRivers": 143
+          }
+        },
+        "Magomed Tuchalov": {
+          "odds": -175,
+          "book": "Bovada",
+          "all_books": {
+            "Bovada": -175,
+            "FanDuel": -188,
+            "BetUS": -180,
+            "DraftKings": -175,
+            "BetRivers": -180
+          }
+        }
+      }
+    },
+    {
+      "id": "a9bfd20752c6309195c13f973b8871fe",
+      "commence_time": "2026-12-05T15:00:00Z",
+      "home": "Islam Dulatov",
+      "away": "Levan Chokheli",
+      "best": {
+        "Islam Dulatov": {
+          "odds": -160,
+          "book": "Bovada",
+          "all_books": {
+            "Bovada": -160,
+            "FanDuel": -174,
+            "BetUS": -160,
+            "DraftKings": -166,
+            "BetRivers": -167
+          }
+        },
+        "Levan Chokheli": {
+          "odds": 140,
+          "book": "DraftKings",
+          "all_books": {
+            "Bovada": 135,
+            "FanDuel": 136,
+            "BetUS": 134,
+            "DraftKings": 140,
+            "BetRivers": 135
+          }
+        }
+      }
+    },
+    {
+      "id": "acfb3f7e5e9592a593583e3af3a892a4",
+      "commence_time": "2026-12-05T15:00:00Z",
+      "home": "Ivan Gnizditskiy",
+      "away": "Uran Satybaldiev",
+      "best": {
+        "Ivan Gnizditskiy": {
+          "odds": 125,
+          "book": "Bovada",
+          "all_books": {
+            "BetUS": 114,
+            "FanDuel": 114,
+            "Bovada": 125,
+            "DraftKings": 120,
+            "BetRivers": 120
+          }
+        },
+        "Uran Satybaldiev": {
+          "odds": -135,
+          "book": "BetUS",
+          "all_books": {
+            "BetUS": -135,
+            "FanDuel": -146,
+            "Bovada": -145,
+            "DraftKings": -142,
+            "BetRivers": -150
+          }
+        }
+      }
+    },
+    {
+      "id": "1501f5362c3adda915ca14e0f89d1c13",
+      "commence_time": "2026-12-05T15:00:00Z",
+      "home": "Jun Yong Park",
+      "away": "Marco Tulio Silva",
+      "best": {
+        "Jun Yong Park": {
+          "odds": 153,
+          "book": "Bovada",
+          "all_books": {
+            "Bovada": 153,
+            "FanDuel": 142,
+            "BetUS": 146,
+            "DraftKings": 150,
+            "BetRivers": 140
+          }
+        },
+        "Marco Tulio Silva": {
+          "odds": -175,
+          "book": "BetUS",
+          "all_books": {
+            "Bovada": -177,
+            "FanDuel": -184,
+            "BetUS": -175,
+            "DraftKings": -180,
+            "BetRivers": -175
+          }
+        }
+      }
+    },
+    {
+      "id": "158c893daf73ec4d5242e91852ab660f",
+      "commence_time": "2026-12-05T15:00:00Z",
+      "home": "Matthieu Duclos",
+      "away": "Modestino Rodrigues",
+      "best": {
+        "Matthieu Duclos": {
+          "odds": -125,
+          "book": "BetUS",
+          "all_books": {
+            "Bovada": -130,
+            "FanDuel": -150,
+            "BetUS": -125
+          }
+        },
+        "Modestino Rodrigues": {
+          "odds": 118,
+          "book": "FanDuel",
+          "all_books": {
+            "Bovada": 110,
+            "FanDuel": 118,
+            "BetUS": 105
+          }
+        }
+      }
+    },
+    {
+      "id": "5af4b390dfa63048a155aebc8c0ceecc",
+      "commence_time": "2026-12-05T15:00:00Z",
+      "home": "Mehemmedeli Osmanli",
+      "away": "Pavel Andrusca",
+      "best": {
+        "Mehemmedeli Osmanli": {
+          "odds": 115,
+          "book": "Bovada",
+          "all_books": {
+            "Bovada": 115,
+            "FanDuel": 110,
+            "DraftKings": 114,
+            "BetRivers": 114,
+            "BetUS": 114
+          }
+        },
+        "Pavel Andrusca": {
+          "odds": -135,
+          "book": "Bovada",
+          "all_books": {
+            "Bovada": -135,
+            "FanDuel": -140,
+            "DraftKings": -135,
+            "BetRivers": -141,
+            "BetUS": -135
+          }
+        }
+      }
+    },
+    {
+      "id": "5deff01a5210d783263a2f02b6ca6f3e",
+      "commence_time": "2026-12-05T17:00:00Z",
+      "home": "Modestino Rodrigues",
+      "away": "Matthieu Letho",
+      "best": {
+        "Modestino Rodrigues": {
+          "odds": 116,
+          "book": "BetRivers",
+          "all_books": {
+            "DraftKings": 110,
+            "BetRivers": 116
+          }
+        },
+        "Matthieu Letho": {
+          "odds": -130,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": -130,
+            "BetRivers": -143
+          }
+        }
+      }
+    },
+    {
+      "id": "456bfad38cecf187ca1851aa801a2d9f",
+      "commence_time": "2026-12-05T20:15:00Z",
+      "home": "Ian Garry",
+      "away": "Yaroslav Amosov",
+      "best": {
+        "Ian Garry": {
+          "odds": -165,
+          "book": "Bovada",
+          "all_books": {
+            "BetUS": -175,
+            "BetRivers": -182,
+            "DraftKings": -166,
+            "FanDuel": -178,
+            "Bovada": -165
+          }
+        },
+        "Yaroslav Amosov": {
+          "odds": 146,
+          "book": "BetUS",
+          "all_books": {
+            "BetUS": 146,
+            "BetRivers": 145,
+            "DraftKings": 140,
+            "FanDuel": 138,
+            "Bovada": 140
+          }
+        }
+      }
+    },
+    {
+      "id": "e21c50b4bf66587fcd47063550868725",
+      "commence_time": "2026-12-05T20:45:00Z",
+      "home": "Israel Adesanya",
+      "away": "Shara Magomedov",
+      "best": {
+        "Israel Adesanya": {
+          "odds": -160,
+          "book": "BetUS",
+          "all_books": {
+            "BetUS": -160,
+            "BetRivers": -165,
+            "DraftKings": -166,
+            "FanDuel": -178,
+            "Bovada": -168
+          }
+        },
+        "Shara Magomedov": {
+          "odds": 142,
+          "book": "Bovada",
+          "all_books": {
+            "BetUS": 134,
+            "BetRivers": 132,
+            "DraftKings": 140,
+            "FanDuel": 138,
+            "Bovada": 142
+          }
+        }
+      }
+    },
+    {
+      "id": "579d237070d5d36330194867176cb694",
+      "commence_time": "2026-12-13T03:30:00Z",
+      "home": "Sergey Pavlovich",
+      "away": "Alex Pereira",
+      "best": {
+        "Sergey Pavlovich": {
+          "odds": -198,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": -198,
+            "FanDuel": -205,
+            "BetRivers": -200
+          }
+        },
+        "Alex Pereira": {
+          "odds": 164,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": 164,
+            "FanDuel": 158,
+            "BetRivers": 160
+          }
+        }
+      }
+    },
+    {
+      "id": "a76e5fe6c1ea7ed1398b624857d980fc",
+      "commence_time": "2026-12-13T04:00:00Z",
+      "home": "Charles Oliveira",
+      "away": "Diego Lopes",
+      "best": {
+        "Charles Oliveira": {
+          "odds": -142,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": -142,
+            "BetRivers": -155,
+            "FanDuel": -162
+          }
+        },
+        "Diego Lopes": {
+          "odds": 126,
+          "book": "FanDuel",
+          "all_books": {
+            "DraftKings": 120,
+            "BetRivers": 123,
+            "FanDuel": 126
+          }
+        }
+      }
+    },
+    {
+      "id": "b08c09e345517992e3b0c5aa60469267",
+      "commence_time": "2027-01-24T01:00:00Z",
+      "home": "Gabriel Bonfim",
+      "away": "Sean Brady",
+      "best": {
+        "Gabriel Bonfim": {
+          "odds": -155,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": -155
+          }
+        },
+        "Sean Brady": {
+          "odds": 130,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": 130
+          }
+        }
+      }
+    },
+    {
+      "id": "17bcd84de1b1485471a9d682cfe279ed",
+      "commence_time": "2027-01-31T04:30:00Z",
+      "home": "Carlos Prates",
+      "away": "Michael Morales",
+      "best": {
+        "Carlos Prates": {
+          "odds": -167,
+          "book": "BetRivers",
+          "all_books": {
+            "DraftKings": -180,
+            "BetRivers": -167,
+            "FanDuel": -184
+          }
+        },
+        "Michael Morales": {
+          "odds": 150,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": 150,
+            "BetRivers": 135,
+            "FanDuel": 142
+          }
+        }
+      }
+    },
+    {
+      "id": "ae2d8dbd5af0e0cb50bad15082c50b71",
+      "commence_time": "2027-01-31T05:00:00Z",
+      "home": "Joshua Van",
+      "away": "Manel Kape",
+      "best": {
+        "Joshua Van": {
+          "odds": -120,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": -120,
+            "BetRivers": -121,
+            "FanDuel": -138
+          }
+        },
+        "Manel Kape": {
+          "odds": 108,
+          "book": "FanDuel",
+          "all_books": {
+            "DraftKings": 100,
+            "BetRivers": -103,
+            "FanDuel": 108
+          }
+        }
+      }
+    },
+    {
+      "id": "f9372526439f374b4044fe1882c24df9",
+      "commence_time": "2027-02-06T20:00:00Z",
+      "home": "Bogdan Guskov",
+      "away": "Robert Whittaker",
+      "best": {
+        "Bogdan Guskov": {
+          "odds": 120,
+          "book": "DraftKings",
+          "all_books": {
+            "BetUS": 118,
+            "DraftKings": 120,
+            "FanDuel": 118,
+            "BetRivers": 120
+          }
+        },
+        "Robert Whittaker": {
+          "odds": -140,
+          "book": "BetUS",
+          "all_books": {
+            "BetUS": -140,
+            "DraftKings": -142,
+            "FanDuel": -150,
+            "BetRivers": -150
+          }
+        }
+      }
+    },
+    {
+      "id": "041f81fb9129cc14bf131d1a4474681c",
+      "commence_time": "2027-02-06T22:00:00Z",
+      "home": "Quillan Salkilld",
+      "away": "Benoit Saint-Denis",
+      "best": {
+        "Quillan Salkilld": {
+          "odds": -280,
+          "book": "FanDuel",
+          "all_books": {
+            "BetUS": -350,
+            "DraftKings": -345,
+            "FanDuel": -280,
+            "BetRivers": -345
+          }
+        },
+        "Benoit Saint-Denis": {
+          "odds": 279,
+          "book": "BetUS",
+          "all_books": {
+            "BetUS": 279,
+            "DraftKings": 275,
+            "FanDuel": 210,
+            "BetRivers": 255
+          }
+        }
+      }
+    }
+  ]
+}
