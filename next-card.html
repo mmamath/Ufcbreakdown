@@ -286,7 +286,7 @@
       <button type="button" onclick="filterRiyadhRadar('Main')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-[#AAA3B5] font-semibold hover:text-[#F5F3F8]" data-filter="Main">Main (6)</button>
       <button type="button" onclick="filterRiyadhRadar('Prelim')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-[#AAA3B5] font-semibold hover:text-[#F5F3F8]" data-filter="Prelim">Prelims (9)</button>
       <button type="button" onclick="filterRiyadhRadar('POLY_EV')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-emerald-300 font-semibold hover:text-[#F5F3F8]" data-filter="POLY_EV">+EV (5)</button>
-      <button type="button" id="hammer-countdown-btn" onclick="toggleHammerTeaser()" class="px-3 py-1.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-semibold transition inline-flex items-center gap-1.5"><span>🚀 3-Stage Rocket</span><span class="text-amber-200/90 font-mono text-[11px]" id="hammer-timer-text">· Unlocks Fri 1:00 PM PT</span></button>
+      <button type="button" id="hammer-countdown-btn" onclick="toggleHammerTeaser()" class="px-3 py-1.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-semibold transition inline-flex items-center gap-1.5"><span>🚀 3-Stage Rocket</span><span class="text-amber-200/90 font-mono text-[11px]" id="hammer-timer-text">· Drops Wed · Weigh-In Fri</span></button>
       <button type="button" onclick="document.getElementById('high-variance-radar').scrollIntoView({behavior:'smooth'})" class="px-3 py-1.5 rounded-md bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 font-semibold transition">🔥 High-Variance Dogs (5) ↓</button>
       <button type="button" onclick="toggleStatKey()" class="px-3 py-1.5 rounded-md bg-[#171321] hover:bg-[#211735] border border-[#332941] text-[#AAA3B5] hover:text-[#F5F3F8] font-semibold transition">📖 Stat &amp; Betting Key</button>
     </div>
@@ -1086,9 +1086,46 @@ const BOUT_VIDEOS = {
               const edge = b.prob - impPct;
               const edgeSign = edge >= 0 ? "+" : "";
               const edgeCls = edge >= 2.0 ? "text-emerald-400" : (edge >= 0 ? "text-amber-300" : "text-rose-400");
-              return '<div class="bg-[#100D19] border border-[#332941] rounded-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">' +
-                '<div class="flex flex-wrap items-center gap-2 text-[#AAA3B5]"><span>Posted (<strong class="text-[#F5F3F8]">' + b.pick + '</strong> · ' + (b.book || "Book") + ' <span class="font-mono text-[#F5F3F8]">' + fmtAmer(b.retail_amer) + '</span>)</span>' + (typeof window.renderLivePillHtml === "function" ? window.renderLivePillHtml(b, "inline") : "") + '</div>' +
-                '<div class="font-mono font-bold text-[#F5F3F8]">' + b.prob.toFixed(1) + '% Model vs. ' + impPct.toFixed(1) + '% Book <span class="' + edgeCls + '">(' + edgeSign + edge.toFixed(1) + '% Edge)</span></div>' +
+              const fairDec = b.prob > 1 ? (100.0 / b.prob) : 2.0;
+              const fairAmer = fairDec >= 2.0 ? Math.round((fairDec - 1) * 100) : Math.round(-100 / (fairDec - 1));
+              const ls = (typeof window.getLiveStateForBout === "function") ? window.getLiveStateForBout(b) : null;
+              const liveCls = !ls
+                ? "bg-sky-500/10 border-sky-400/35"
+                : (ls.state === "PLAYABLE"
+                    ? "bg-emerald-500/12 border-emerald-400/50"
+                    : (ls.state === "PAST_MAX" ? "bg-amber-500/12 border-amber-400/50" : "bg-sky-500/10 border-sky-400/40"));
+              const liveTxt = !ls
+                ? "text-sky-300"
+                : (ls.state === "PLAYABLE" ? "text-emerald-300" : (ls.state === "PAST_MAX" ? "text-amber-300" : "text-sky-300"));
+              const liveBox = ls
+                ? '<div class="min-w-0 border rounded-lg px-2 py-1.5 text-center ' + liveCls + '">' +
+                    '<div class="text-[9px] uppercase font-bold truncate ' + liveTxt + '">Live · ' + ls.bookShort + '</div>' +
+                    '<div class="text-xs sm:text-sm font-black mt-0.5 truncate ' + liveTxt + '">' + fmtAmer(ls.liveOdds) + '</div>' +
+                    '<div class="text-[9px] text-[#F5F3F8]/80 truncate">' + ls.label + '</div>' +
+                  '</div>'
+                : '<div class="min-w-0 border rounded-lg px-2 py-1.5 text-center ' + liveCls + '">' +
+                    '<div class="text-[9px] uppercase font-bold text-sky-300 truncate">Live Now</div>' +
+                    '<div class="text-[11px] font-bold text-[#AAA3B5] mt-1 truncate">Syncing</div>' +
+                    '<div class="text-[9px] text-[#AAA3B5]/80 truncate">Every 3h</div>' +
+                  '</div>';
+              return '<div class="bg-[#100D19] border border-[#332941] rounded-xl p-2.5 space-y-2 text-xs">' +
+                '<div class="flex items-center justify-between gap-2 text-[11px] px-0.5">' +
+                  '<span class="text-[#AAA3B5] truncate">Pick: <strong class="text-[#F5F3F8]">' + b.pick + '</strong></span>' +
+                  '<span class="font-mono font-bold shrink-0 ' + edgeCls + '">' + edgeSign + edge.toFixed(1) + '% Edge</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-3 gap-1.5 sm:gap-2 font-mono">' +
+                  '<div class="min-w-0 bg-slate-800/45 border border-slate-500/40 rounded-lg px-2 py-1.5 text-center">' +
+                    '<div class="text-[9px] uppercase font-bold text-slate-300 truncate">Posted</div>' +
+                    '<div class="text-xs sm:text-sm font-black text-white mt-0.5 truncate">' + fmtAmer(b.retail_amer) + '</div>' +
+                    '<div class="text-[9px] text-slate-300/80 truncate">' + (b.book || "Book") + '</div>' +
+                  '</div>' +
+                  liveBox +
+                  '<div class="min-w-0 bg-[#7041B8]/25 border border-[#8B5CF6]/70 rounded-lg px-2 py-1.5 text-center">' +
+                    '<div class="text-[9px] uppercase font-bold text-[#C4B5FD] truncate">Model v5.1</div>' +
+                    '<div class="text-xs sm:text-sm font-black text-[#F5F3F8] mt-0.5 truncate">' + fmtAmer(fairAmer) + '</div>' +
+                    '<div class="text-[9px] text-[#C4B5FD] truncate">' + b.prob.toFixed(1) + '% · Max ' + fmtAmer(b.max_amer) + '</div>' +
+                  '</div>' +
+                '</div>' +
               '</div>';
             })() +
             '<div class="bg-[#100D19] border border-[#332941] rounded-lg p-3.5 space-y-2">' +
@@ -1670,6 +1707,7 @@ if (document.readyState === "loading") {
 
   window.LIVE_ODDS_FEED = null;
 
+  window.getLiveStateForBout = function(bout) { return evaluateLiveState(bout, findLiveQuoteForPick(bout)); };
   window.renderLivePillHtml = function(bout, mode) {
     const ls = evaluateLiveState(bout, findLiveQuoteForPick(bout));
     if (!ls) return "";
