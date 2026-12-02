@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T08:05:53.666895+00:00",
-  "credits_remaining": "497",
+  "updated_at": "2026-12-02T11:08:01.416778+00:00",
+  "credits_remaining": "496",
   "bout_count": 58,
   "bouts": [
     {
@@ -148,19 +148,19 @@
             "DraftKings": -230,
             "FanDuel": -245,
             "BetUS": -230,
-            "Bovada": -230,
+            "Bovada": -235,
             "BetOnline.ag": -230,
             "BetMGM": -235
           }
         },
         "Robert Bryczek": {
-          "odds": 193,
-          "book": "BetOnline.ag",
+          "odds": 195,
+          "book": "Bovada",
           "all_books": {
             "DraftKings": 190,
             "FanDuel": 186,
             "BetUS": 190,
-            "Bovada": 190,
+            "Bovada": 195,
             "BetOnline.ag": 193,
             "BetMGM": 190
           }
