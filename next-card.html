@@ -218,7 +218,7 @@
           </div>
           <div class="px-5 py-3 flex-1 sm:flex-initial">
             <div class="text-[11px] text-[#AAA3B5]">Active +EV Plays</div>
-            <div class="text-base sm:text-lg font-black font-mono text-emerald-400 mt-0.5">5 ML · 2 Props (14.58u)</div>
+            <div class="text-base sm:text-lg font-black font-mono text-emerald-400 mt-0.5">5 ML · 3 Props (14.58u)</div>
           </div>
         </div>
       </div>
@@ -265,8 +265,8 @@
     </div>
     <div id="fight-week-phases" class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
       <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">MON: Early ML Forecast ✓</span>
-      <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 border border-cyan-400/50 text-cyan-200 font-bold">WED: Prop Drop LIVE</span>
-      <span class="px-2.5 py-1 rounded-md bg-[#100D19] border border-[#332941] text-[#AAA3B5]">FRI 1 PM PT: Weigh-In &amp; Rocket</span>
+      <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 border border-cyan-400/50 text-cyan-200 font-bold">WED: Props &amp; Rocket LIVE</span>
+      <span class="px-2.5 py-1 rounded-md bg-[#100D19] border border-[#332941] text-[#AAA3B5]">FRI 1 PM PT: Post-Weigh-In Audit</span>
     </div>
     <div class="space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
@@ -277,10 +277,10 @@
     </div>
     <div id="wed-props-section" class="pt-3 border-t border-[#332941]/80 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-        <span class="uppercase tracking-wider text-cyan-300 font-bold">Wednesday Prop Drop · Method &amp; Totals (2 Bets · 1.75u)</span>
+        <span class="uppercase tracking-wider text-cyan-300 font-bold">Wednesday Prop Drop · Method &amp; Totals (3 Bets · 1.75u)</span>
         <span class="text-[#AAA3B5]">+8% EV min · 1/8 Kelly · 1.00u prop / 3.00u fight cap</span>
       </div>
-      <div id="wed-props-rows" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+      <div id="wed-props-rows" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
     </div>
   </section>
 
@@ -304,17 +304,50 @@
       <button type="button" onclick="filterRiyadhRadar('Main')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-[#AAA3B5] font-semibold hover:text-[#F5F3F8]" data-filter="Main">Main (6)</button>
       <button type="button" onclick="filterRiyadhRadar('Prelim')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-[#AAA3B5] font-semibold hover:text-[#F5F3F8]" data-filter="Prelim">Prelims (9)</button>
       <button type="button" onclick="filterRiyadhRadar('POLY_EV')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-emerald-300 font-semibold hover:text-[#F5F3F8]" data-filter="POLY_EV">+EV (5)</button>
-      <button type="button" onclick="filterRiyadhRadar('PROPS')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-cyan-500/40 text-cyan-300 font-semibold hover:text-[#F5F3F8]" data-filter="PROPS">Props (2)</button>
-      <button type="button" id="hammer-countdown-btn" onclick="toggleHammerTeaser()" class="px-3 py-1.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-semibold transition inline-flex items-center gap-1.5"><span>🚀 3-Stage Rocket</span><span class="text-amber-200/90 font-mono text-[11px]" id="hammer-timer-text">· Drops Wed · Weigh-In Fri</span></button>
+      <button type="button" onclick="filterRiyadhRadar('PROPS')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-cyan-500/40 text-cyan-300 font-semibold hover:text-[#F5F3F8]" data-filter="PROPS">Props (3)</button>
+      <button type="button" id="hammer-countdown-btn" onclick="toggleHammerTeaser()" class="px-3 py-1.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 font-semibold transition inline-flex items-center gap-1.5"><span>🚀 3-Stage Rocket</span><span class="text-amber-200/90 font-mono text-[11px]" id="hammer-timer-text">· LIVE: Luke Riley</span></button>
       <button type="button" onclick="document.getElementById('high-variance-radar').scrollIntoView({behavior:'smooth'})" class="px-3 py-1.5 rounded-md bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 font-semibold transition">🔥 High-Variance Dogs (5) ↓</button>
       <button type="button" onclick="toggleStatKey()" class="px-3 py-1.5 rounded-md bg-[#171321] hover:bg-[#211735] border border-[#332941] text-[#AAA3B5] hover:text-[#F5F3F8] font-semibold transition">📖 Stat &amp; Betting Key</button>
     </div>
-    <div id="hammer-teaser" class="hidden rounded-lg bg-[#171321] border border-amber-500/35 border-l-4 border-l-amber-400 px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-2">
-      <div>
-        <div class="font-bold text-amber-300">3-Stage Rocket · Releases Friday, Dec 4 at 1:00 PM PT (Post-Weigh-In)</div>
-        <p class="text-[#AAA3B5] mt-0.5 leading-relaxed">Our correlated 3-bet fighter ladder (Stage 1: Booster (ML Anchor) · Stage 2: Ascent (Method/Duration) · Stage 3: Orbit (Exact Round Sniper) locks once official weigh-ins clear and sharp lines settle.</p>
+    <div id="hammer-teaser" class="rounded-xl bg-[#171321] border border-amber-500/45 border-l-4 border-l-amber-400 p-4 text-xs space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-[10px] uppercase">🚀 3-Stage Rocket · LIVE (Wed Drop)</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono font-bold text-[10px]">+14.3% Blended EV · 1.00u Ladder</span>
+          </div>
+          <div class="text-sm font-black text-[#F5F3F8] mt-1">Bout #7 · Luke Riley Decision Ladder (vs. Gabriel Santos)</div>
+          <p class="text-[11px] text-[#AAA3B5] mt-0.5">3 separate correlated straight singles that all cash together on a Luke Riley decision (32.4% sim). Brief post-weigh-in check Friday 1:00 PM PT.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="scrollToBout('bout-7')" class="px-2.5 py-1 rounded bg-[#7041B8]/30 border border-[#7041B8]/50 text-[#E9D5FF] font-semibold hover:bg-[#7041B8]/50">Bout #7 ↓</button>
+          <button type="button" onclick="toggleHammerTeaser()" class="px-2.5 py-1 rounded bg-[#211735] border border-[#332941] text-[#AAA3B5] hover:text-[#F5F3F8] font-semibold">Hide</button>
+        </div>
       </div>
-      <button type="button" onclick="toggleHammerTeaser()" class="px-2.5 py-1 rounded bg-[#211735] border border-[#332941] text-[#AAA3B5] hover:text-[#F5F3F8] font-semibold">Close</button>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono">
+        <div class="rounded-lg bg-[#100D19] border border-emerald-500/35 p-2.5 space-y-1">
+          <div class="flex items-center justify-between text-[10px]"><span class="text-emerald-300 font-bold uppercase">Stage 1 · Booster</span><span class="text-[#AAA3B5]">0.50u</span></div>
+          <div class="text-xs font-black text-[#F5F3F8]">Luke Riley ML</div>
+          <div class="text-[11px] text-emerald-300 font-bold">-145 (1.69) CZR · +5.4% EV</div>
+          <div class="text-[10px] text-[#AAA3B5]">62.4% Model (Fair -166)</div>
+        </div>
+        <div class="rounded-lg bg-[#100D19] border border-cyan-500/35 p-2.5 space-y-1">
+          <div class="flex items-center justify-between text-[10px]"><span class="text-cyan-300 font-bold uppercase">Stage 2 · Ascent</span><span class="text-[#AAA3B5]">0.25u</span></div>
+          <div class="text-xs font-black text-[#F5F3F8]">Over 2.5 Rounds</div>
+          <div class="text-[11px] text-cyan-300 font-bold">+103 (2.03) Live · +17.1% EV</div>
+          <div class="text-[10px] text-[#AAA3B5]">57.7% Sim (Fair -136 · DK -115)</div>
+        </div>
+        <div class="rounded-lg bg-[#100D19] border border-amber-500/45 p-2.5 space-y-1">
+          <div class="flex items-center justify-between text-[10px]"><span class="text-amber-300 font-bold uppercase">Stage 3 · Orbit</span><span class="text-[#AAA3B5]">0.25u</span></div>
+          <div class="text-xs font-black text-[#F5F3F8]">Luke Riley by Decision</div>
+          <div class="text-[11px] text-amber-300 font-bold">+300 (4.00) DK · +29.4% EV</div>
+          <div class="text-[10px] text-[#AAA3B5]">32.4% Sim (Fair +209)</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#AAA3B5] pt-1 border-t border-[#332941]/70">
+        <span>All-3 Sweep (Riley Dec): <strong class="text-emerald-300">+1.35u net (+135% ROI)</strong> · Santos Dec cushion: Stage 2 cashes</span>
+        <span>Standalone 1.00u ticket (already mirrored in Bout #7 cap)</span>
+      </div>
     </div>
     <div id="stat-glossary-drawer" class="hidden rounded-lg bg-[#171321] border border-[#332941] border-l-4 border-l-[#7041B8] p-4 text-xs space-y-3">
       <div class="flex items-center justify-between gap-2">
@@ -367,7 +400,7 @@
         <button type="button" onclick="filterRiyadhRadar('Main')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-[#AAA3B5] font-semibold hover:text-[#F5F3F8]" data-filter="Main">Main Card (6)</button>
         <button type="button" onclick="filterRiyadhRadar('Prelim')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-[#AAA3B5] font-semibold hover:text-[#F5F3F8]" data-filter="Prelim">Prelims (9)</button>
         <button type="button" onclick="filterRiyadhRadar('POLY_EV')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-emerald-300 font-semibold hover:text-[#F5F3F8]" data-filter="POLY_EV">Active +EV (5)</button>
-        <button type="button" onclick="filterRiyadhRadar('PROPS')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-cyan-500/40 text-cyan-300 font-semibold hover:text-[#F5F3F8]" data-filter="PROPS">Wed Props (2)</button>
+        <button type="button" onclick="filterRiyadhRadar('PROPS')" class="radar-filter px-3 py-1.5 rounded-md bg-[#171321] border border-cyan-500/40 text-cyan-300 font-semibold hover:text-[#F5F3F8]" data-filter="PROPS">Wed Props (3)</button>
       </div>
     </div>
     <div class="overflow-x-auto">
@@ -400,7 +433,7 @@
           Picking a favorite to win (~58%–64%) and finding betting value are two different things. When sportsbooks hang heavy chalk, the underdog side can still carry positive expected value, shown below separately from our official Confident Picks. <span class="text-amber-300 font-semibold">High-variance KO/Sub/Round longshots unlock Friday, Dec 4 at 1:00 PM PT once method props open.</span>
         </p>
       </div>
-      <span class="px-3 py-1.5 rounded-md bg-rose-500/15 border border-rose-500/35 text-rose-300 font-mono text-[11px] font-bold">4 +EV Dogs · Wed Prop Drop Live (2 Bets)</span>
+      <span class="px-3 py-1.5 rounded-md bg-rose-500/15 border border-rose-500/35 text-rose-300 font-mono text-[11px] font-bold">4 +EV Dogs · Wed Prop Drop Live (3 Bets)</span>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -880,7 +913,7 @@ window.WED_PROPS = [
     sim_ev: 36.8,
     units: 0.75,
     combined_units: 2.75,
-    note: "Calibrated 27.2% (31.1% raw sim) vs. +340. Pairs with 2.00u ML under our 3.00u fight cap."
+    note: "Calibrated 27.2% (31.1% raw sim) vs. +340 (FD +350). Pairs with 2.00u ML under our 3.00u fight cap."
   },
   {
     id: 7,
@@ -895,9 +928,26 @@ window.WED_PROPS = [
     fair_amer: -136,
     cal_ev: 17.1,
     sim_ev: 17.1,
-    units: 1.00,
+    units: 0.75,
     combined_units: 2.97,
-    note: "Side-agnostic total: 57.7% sim probability vs. +103 (2.03). Stays under our 3.00u fight cap."
+    note: "Side-agnostic total: 57.7% sim vs. +103 (DK -115). Sized at 0.75u to leave room for Riley Dec inside our 3.00u fight cap."
+  },
+  {
+    id: 7,
+    matchup: "Luke Riley vs. Gabriel Santos",
+    prop: "Luke Riley by Decision",
+    type: "Method · Rocket Orbit",
+    amer: 300,
+    dec: 4.00,
+    book: "DraftKings",
+    cal_prob: 32.3,
+    sim_prob: 32.4,
+    fair_amer: 209,
+    cal_ev: 29.4,
+    sim_ev: 29.6,
+    units: 0.25,
+    combined_units: 2.97,
+    note: "Stage 3 Orbit leg of the Luke Riley 3-Stage Rocket. 32.3% calibrated vs. +300 DK. Combined Bout #7 stake: 2.97u / 3.00u cap."
   }
 ];
 
@@ -1239,19 +1289,19 @@ const BOUT_VIDEOS = {
                 '</div>' +
               '</div>' +
               (() => {
-                const wp = (window.WED_PROPS || []).find(x => x.id === b.id);
-                if (!wp) return "";
-                return '<div class="bg-cyan-500/10 border border-cyan-400/45 rounded-xl p-2.5 space-y-1.5 text-xs">' +
+                const wps = (window.WED_PROPS || []).filter(x => x.id === b.id);
+                if (!wps.length) return "";
+                return wps.map(wp => '<div class="bg-cyan-500/10 border border-cyan-400/45 rounded-xl p-2.5 space-y-1.5 text-xs">' +
                   '<div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono">' +
-                    '<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 font-bold uppercase">Wed Prop Lock · ' + wp.type + '</span>' +
+                    '<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 font-bold uppercase">Wed Prop Lock · ' + escProp(wp.type) + '</span>' +
                     '<span class="text-emerald-300 font-bold">+' + wp.cal_ev.toFixed(1) + '% EV · ' + wp.units.toFixed(2) + 'u</span>' +
                   '</div>' +
                   '<div class="flex flex-wrap items-center justify-between gap-2">' +
-                    '<span class="font-bold text-[#F5F3F8]">' + wp.prop + '</span>' +
+                    '<span class="font-bold text-[#F5F3F8]">' + escProp(wp.prop) + '</span>' +
                     '<span class="font-mono font-black text-cyan-300">' + fmtAmer(wp.amer) + ' <span class="text-[10px] font-normal text-[#AAA3B5]">(Fair ' + fmtAmer(wp.fair_amer) + ')</span></span>' +
                   '</div>' +
-                  '<div class="text-[10px] text-[#AAA3B5]">' + wp.note + '</div>' +
-                '</div>';
+                  '<div class="text-[10px] text-[#AAA3B5]">' + escProp(wp.note) + '</div>' +
+                '</div>').join("");
               })();
             })() +
             '<div class="bg-[#100D19] border border-[#332941] rounded-lg p-3.5 space-y-2">' +
