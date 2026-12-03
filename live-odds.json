@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-03T01:57:32.179183+00:00",
-  "credits_remaining": "491",
+  "updated_at": "2026-12-03T05:01:09.682050+00:00",
+  "credits_remaining": "490",
   "bout_count": 60,
   "bouts": [
     {
@@ -110,26 +110,26 @@
       "away": "Marco Tulio Silva",
       "best": {
         "Jun Yong Park": {
-          "odds": 153,
+          "odds": 155,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": 146,
-            "Bovada": 153,
+            "BetOnline.ag": 149,
+            "Bovada": 155,
             "FanDuel": 142,
-            "BetUS": 142,
-            "DraftKings": 150,
+            "BetUS": 146,
+            "DraftKings": 154,
             "BetRivers": 140
           }
         },
         "Marco Tulio Silva": {
-          "odds": -170,
-          "book": "BetUS",
+          "odds": -175,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -172,
-            "Bovada": -177,
+            "BetOnline.ag": -175,
+            "Bovada": -180,
             "FanDuel": -184,
-            "BetUS": -170,
-            "DraftKings": -180,
+            "BetUS": -175,
+            "DraftKings": -185,
             "BetRivers": -175
           }
         }
@@ -620,10 +620,10 @@
       "away": "Roman Kopylov",
       "best": {
         "Israel Adesanya": {
-          "odds": -142,
+          "odds": -155,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -142,
+            "BetOnline.ag": -155,
             "DraftKings": -162,
             "BetRivers": -167
           }
@@ -632,7 +632,7 @@
           "odds": 136,
           "book": "DraftKings",
           "all_books": {
-            "BetOnline.ag": 121,
+            "BetOnline.ag": 132,
             "DraftKings": 136,
             "BetRivers": 135
           }
