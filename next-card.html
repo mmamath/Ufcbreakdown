@@ -160,40 +160,40 @@
 </header>
 <!-- Ultra-Slim Fight-Week Wire -->
 <div id="fight-week-wire" class="bg-[#18101C] border-b border-rose-500/30">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5">
-    <div class="flex items-center justify-between gap-2 text-[11px] leading-tight">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="inline-flex items-center gap-1 text-rose-300 font-mono font-bold uppercase text-[10px] shrink-0">
-          <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
-          Wire &middot; Nov 30:
-        </span>
-        <span class="text-[#F5F3F8] truncate">
-          <strong class="text-rose-200">Pinto vs. Spivac off</strong> &middot; <span class="text-[#AAA3B5]">Main Event: Shara OUT -> Kopylov IN (4 ML + 5.00u Riley Rocket intact)</span>
-        </span>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5">
+      <div class="flex items-center justify-between gap-2 text-[11px] leading-tight">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-rose-300 font-bold shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
+            Wire &middot; Dec 2:
+          </span>
+          <span class="text-[#F5F3F8] truncate">
+            <strong class="text-rose-200">Shara OUT &rarr; Kopylov IN vs. Adesanya</strong> &middot; <span class="text-[#AAA3B5]">Shara 2.75u void &middot; 4 ML + 5.00u Riley Rocket intact</span>
+          </span>
+        </div>
+        <button type="button" onclick="(function(){var d=document.getElementById('wire-details');var b=document.getElementById('wire-toggle-btn');if(!d||!b)return;var open=d.classList.contains('hidden');d.classList.toggle('hidden',!open);b.textContent=open?'Hide ▴':'Details ▾';})()" id="wire-toggle-btn" class="text-[10px] font-mono font-bold text-rose-300 hover:text-rose-200 underline underline-offset-2 shrink-0">
+          Details &#9662;
+        </button>
       </div>
-      <button type="button" onclick="(function(){var d=document.getElementById('wire-details');var b=document.getElementById('wire-toggle-btn');if(!d||!b)return;var open=d.classList.contains('hidden');d.classList.toggle('hidden',!open);b.textContent=open?'Hide ▴':'Details ▾';})()" id="wire-toggle-btn" class="text-[10px] font-mono font-bold text-rose-300 hover:text-rose-200 underline underline-offset-2 shrink-0">
-        Details &#9662;
-      </button>
-    </div>
-    <div id="wire-details" class="hidden mt-2 pt-2 pb-1 border-t border-[#332941]/70 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
-      <div class="bg-[#100D19] border border-[#332941] rounded-md px-2.5 py-2">
-        <span class="font-mono text-[10px] font-bold text-rose-300">SCRATCHED:</span>
-        <span class="text-[#F5F3F8] font-semibold"> Pinto vs. Spivac</span>
-        <span class="text-[#AAA3B5]">: Was PASS (0u), so zero bankroll impact.</span>
-      </div>
-      <div class="bg-[#100D19] border border-[#332941] rounded-md px-2.5 py-2">
-        <span class="font-mono text-[10px] font-bold text-emerald-300">MAIN CARD:</span>
-        <span class="text-[#F5F3F8] font-semibold"> Riley vs. Santos</span>
-        <span class="text-[#AAA3B5]">: Promoted on UFC.com. +5.4% EV (1.97u) still live.</span>
-      </div>
-      <div class="bg-[#100D19] border border-[#332941] rounded-md px-2.5 py-2">
-        <span class="font-mono text-[10px] font-bold text-amber-300">WATCH:</span>
-        <span class="text-[#F5F3F8] font-semibold"> Daniyalbekov vs. Bryczek</span>
-        <span class="text-[#AAA3B5]">: Queued for Wednesday once full odds post.</span>
+      <div id="wire-details" class="hidden mt-2 pt-2 pb-1 border-t border-[#332941]/70 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+        <div class="bg-[#100D19] border border-rose-500/35 rounded-lg p-2">
+          <span class="font-mono text-[10px] font-bold text-rose-300">MAIN EVENT SWAP (DEC 2):</span>
+          <span class="text-[#F5F3F8] font-semibold"> Shara OUT &rarr; Roman Kopylov IN</span>
+          <span class="text-[#AAA3B5]">: 3 days' notice (PASS -120). Shara ML (2.00u) &amp; Dec (0.75u) void cleanly.</span>
+        </div>
+        <div class="bg-[#100D19] border border-[#332941] rounded-lg p-2">
+          <span class="font-mono text-[10px] font-bold text-amber-300">SCRATCHED (NOV 30):</span>
+          <span class="text-[#F5F3F8] font-semibold"> Pinto vs. Spivac off</span>
+          <span class="text-[#AAA3B5]">: Was PASS (0u). Riley vs. Santos promoted to Main Card; Bout #15 Daniyalbekov added (PASS -245).</span>
+        </div>
+        <div class="bg-[#100D19] border border-emerald-500/35 rounded-lg p-2">
+          <span class="font-mono text-[10px] font-bold text-emerald-300">ACTIVE CARD (13.86u):</span>
+          <span class="text-[#F5F3F8] font-semibold"> 4 ML (10.83u) + 5.00u Riley Rocket</span>
+          <span class="text-[#AAA3B5]">: Riley, Filho, Rodrigues, Sosa MLs + Riley O2.5 (2.03u) &amp; Dec (1.00u) all live.</span>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
 
 <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-10 w-full">
