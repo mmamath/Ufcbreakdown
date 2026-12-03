@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T22:40:19.609229+00:00",
-  "credits_remaining": "492",
+  "updated_at": "2026-12-03T01:57:32.179183+00:00",
+  "credits_remaining": "491",
   "bout_count": 60,
   "bouts": [
     {
@@ -176,10 +176,10 @@
       "away": "Bruno Silva",
       "best": {
         "Jafel Filho": {
-          "odds": -130,
+          "odds": -128,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -130,
+            "BetOnline.ag": -128,
             "BetMGM": -135,
             "Bovada": -130,
             "FanDuel": -150,
@@ -192,7 +192,7 @@
           "odds": 118,
           "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": 111,
+            "BetOnline.ag": 110,
             "BetMGM": 110,
             "Bovada": 110,
             "FanDuel": 118,
@@ -243,7 +243,7 @@
           "odds": 110,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": 105,
+            "BetOnline.ag": 103,
             "Bovada": 110,
             "BetUS": 100,
             "DraftKings": 110,
@@ -253,9 +253,9 @@
         },
         "Mateusz Rebecki": {
           "odds": -120,
-          "book": "BetUS",
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -122,
+            "BetOnline.ag": -120,
             "Bovada": -130,
             "BetUS": -120,
             "DraftKings": -130,
@@ -452,12 +452,12 @@
       "away": "Levan Chokheli",
       "best": {
         "Islam Dulatov": {
-          "odds": -160,
+          "odds": -155,
           "book": "Bovada",
           "all_books": {
             "BetOnline.ag": -161,
             "BetMGM": -165,
-            "Bovada": -160,
+            "Bovada": -155,
             "FanDuel": -178,
             "BetUS": -160,
             "DraftKings": -162,
@@ -470,7 +470,7 @@
           "all_books": {
             "BetOnline.ag": 137,
             "BetMGM": 135,
-            "Bovada": 135,
+            "Bovada": 133,
             "FanDuel": 138,
             "BetUS": 134,
             "DraftKings": 136,
@@ -620,10 +620,10 @@
       "away": "Roman Kopylov",
       "best": {
         "Israel Adesanya": {
-          "odds": -144,
+          "odds": -142,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -144,
+            "BetOnline.ag": -142,
             "DraftKings": -162,
             "BetRivers": -167
           }
@@ -632,7 +632,7 @@
           "odds": 136,
           "book": "DraftKings",
           "all_books": {
-            "BetOnline.ag": 123,
+            "BetOnline.ag": 121,
             "DraftKings": 136,
             "BetRivers": 135
           }
@@ -649,15 +649,13 @@
           "odds": 135,
           "book": "BetMGM",
           "all_books": {
-            "FanDuel": 126,
             "BetMGM": 135
           }
         },
         "Israel Adesanya": {
-          "odds": -162,
-          "book": "FanDuel",
+          "odds": -165,
+          "book": "BetMGM",
           "all_books": {
-            "FanDuel": -162,
             "BetMGM": -165
           }
         }
@@ -784,17 +782,17 @@
       "away": "Michelle Montague",
       "best": {
         "Jacqueline Cavalcanti": {
-          "odds": 116,
+          "odds": 120,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 116
+            "BetOnline.ag": 120
           }
         },
         "Michelle Montague": {
-          "odds": -135,
+          "odds": -140,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -135
+            "BetOnline.ag": -140
           }
         }
       }
@@ -1114,11 +1112,11 @@
       "away": "Manel Kape",
       "best": {
         "Joshua Van": {
-          "odds": -115,
-          "book": "BetOnline.ag",
+          "odds": -121,
+          "book": "BetRivers",
           "all_books": {
-            "DraftKings": -120,
-            "BetOnline.ag": -115,
+            "DraftKings": -125,
+            "BetOnline.ag": -125,
             "BetRivers": -121,
             "FanDuel": -138
           }
@@ -1127,8 +1125,8 @@
           "odds": 108,
           "book": "FanDuel",
           "all_books": {
-            "DraftKings": 100,
-            "BetOnline.ag": -101,
+            "DraftKings": 105,
+            "BetOnline.ag": 107,
             "BetRivers": -103,
             "FanDuel": 108
           }
