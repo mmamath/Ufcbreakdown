@@ -1158,7 +1158,7 @@ const BOUT_VIDEOS = {
         return '<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#100D19] shrink-0 ' + border + ' flex items-center justify-center text-xs font-black text-[#A78BFA]">' + initials(name) + '</div>';
       };
       card.innerHTML =
-        '<button type="button" onclick="toggleRiyadhCard(' + b.id + ')" class="w-full px-3.5 sm:px-5 py-3.5 bg-[#211735]/80 hover:bg-[#291D42] text-left transition space-y-2.5">' +
+        '<div role="button" tabindex="0" onclick="toggleRiyadhCard(' + b.id + ')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRiyadhCard(' + b.id + ');}" class="w-full px-3.5 sm:px-5 py-3.5 bg-[#211735]/80 hover:bg-[#291D42] text-left cursor-pointer transition space-y-2.5">' +
           '<div class="flex items-center justify-between gap-2 text-[10px] font-mono">' +
             '<div class="flex items-center gap-1.5 min-w-0">' +
               '<span class="px-1.5 py-0.5 rounded bg-[#171321] border border-[#332941] font-bold text-[#A78BFA] uppercase shrink-0">#' + b.id + ' · ' + b.card + '</span>' +
@@ -1173,20 +1173,20 @@ const BOUT_VIDEOS = {
             '<div class="flex items-center gap-2.5 min-w-0">' +
               faceAv(b.f1, f1Pick) +
               '<div class="min-w-0">' +
-                '<div class="text-xs sm:text-sm font-black text-[#F5F3F8] leading-tight">' + b.f1 + '</div>' +
+                '<div class="text-xs sm:text-sm font-black text-[#F5F3F8] leading-tight"><a href="fighters.html?fighter=' + encodeURIComponent(fighterSlug(b.f1)) + '" onclick="event.stopPropagation()" class="hover:text-[#A78BFA] underline decoration-[#7041B8]/40 underline-offset-2 transition">' + b.f1 + '</a></div>' +
                 '<div class="text-[11px] font-mono mt-0.5 ' + (f1Pick ? 'text-[#A78BFA] font-bold' : 'text-[#AAA3B5]') + '">' + p1 + '%</div>' +
               '</div>' +
             '</div>' +
             '<div class="text-[10px] font-mono font-black text-[#AAA3B5] px-1">VS</div>' +
             '<div class="flex items-center justify-end gap-2.5 min-w-0 text-right">' +
               '<div class="min-w-0">' +
-                '<div class="text-xs sm:text-sm font-black text-[#F5F3F8] leading-tight">' + b.f2 + '</div>' +
+                '<div class="text-xs sm:text-sm font-black text-[#F5F3F8] leading-tight"><a href="fighters.html?fighter=' + encodeURIComponent(fighterSlug(b.f2)) + '" onclick="event.stopPropagation()" class="hover:text-[#A78BFA] underline decoration-[#7041B8]/40 underline-offset-2 transition">' + b.f2 + '</a></div>' +
                 '<div class="text-[11px] font-mono mt-0.5 ' + (!f1Pick ? 'text-[#A78BFA] font-bold' : 'text-[#AAA3B5]') + '">' + p2 + '%</div>' +
               '</div>' +
               faceAv(b.f2, !f1Pick) +
             '</div>' +
           '</div>' +
-        '</button>' +
+        '</div>' +
         '<div id="doha-body-' + b.id + '" class="' + (startOpen ? '' : 'hidden ') + 'border-t border-[#332941] p-4 sm:p-5 space-y-4">' +
           '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
             '<div class="flex items-center gap-3.5 bg-[#100D19] p-3.5 rounded-xl border ' + (f1Pick ? 'border-emerald-500/50' : 'border-[#332941]') + '">' +
