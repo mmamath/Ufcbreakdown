@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-03T05:01:09.682050+00:00",
-  "credits_remaining": "490",
+  "updated_at": "2026-12-03T08:10:48.116856+00:00",
+  "credits_remaining": "489",
   "bout_count": 60,
   "bouts": [
     {
@@ -649,6 +649,7 @@
           "odds": 135,
           "book": "BetMGM",
           "all_books": {
+            "FanDuel": 130,
             "BetMGM": 135
           }
         },
@@ -656,6 +657,7 @@
           "odds": -165,
           "book": "BetMGM",
           "all_books": {
+            "FanDuel": -166,
             "BetMGM": -165
           }
         }
