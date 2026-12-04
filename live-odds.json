@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04T01:57:25.669862+00:00",
-  "credits_remaining": "483",
+  "updated_at": "2026-12-04T04:09:01.459896+00:00",
+  "credits_remaining": "482",
   "bout_count": 62,
   "bouts": [
     {
@@ -165,17 +165,17 @@
           "all_books": {
             "BetOnline.ag": -123,
             "Bovada": -128,
-            "FanDuel": -144,
+            "FanDuel": -130,
             "BetUS": -125
           }
         },
         "Modestino Rodrigues": {
-          "odds": 118,
-          "book": "FanDuel",
+          "odds": 108,
+          "book": "Bovada",
           "all_books": {
             "BetOnline.ag": 105,
             "Bovada": 108,
-            "FanDuel": 118,
+            "FanDuel": 106,
             "BetUS": 105
           }
         }
@@ -399,19 +399,19 @@
           "all_books": {
             "BetOnline.ag": -161,
             "Bovada": -155,
-            "FanDuel": -170,
+            "FanDuel": -176,
             "BetUS": -160,
             "DraftKings": -162,
             "BetRivers": -167
           }
         },
         "Levan Chokheli": {
-          "odds": 138,
+          "odds": 142,
           "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": 137,
             "Bovada": 133,
-            "FanDuel": 138,
+            "FanDuel": 142,
             "BetUS": 134,
             "DraftKings": 136,
             "BetRivers": 135
@@ -661,19 +661,19 @@
       "away": "Charles Johnson",
       "best": {
         "Brandon Moreno": {
-          "odds": -200,
+          "odds": -220,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -200,
-            "DraftKings": -205
+            "BetOnline.ag": -220,
+            "DraftKings": -225
           }
         },
         "Charles Johnson": {
-          "odds": 170,
-          "book": "DraftKings",
+          "odds": 185,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 169,
-            "DraftKings": 170
+            "BetOnline.ag": 185,
+            "DraftKings": 185
           }
         }
       }
