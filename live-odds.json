@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04T04:09:01.459896+00:00",
-  "credits_remaining": "482",
+  "updated_at": "2026-12-04T06:59:47.275108+00:00",
+  "credits_remaining": "481",
   "bout_count": 62,
   "bouts": [
     {
@@ -617,17 +617,17 @@
       "away": "Alexander O'Sullivan",
       "best": {
         "Milad Ahady": {
-          "odds": 116,
+          "odds": 107,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 116
+            "BetOnline.ag": 107
           }
         },
         "Alexander O'Sullivan": {
-          "odds": -136,
+          "odds": -127,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -136
+            "BetOnline.ag": -127
           }
         }
       }
