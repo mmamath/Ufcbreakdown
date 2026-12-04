@@ -1344,6 +1344,11 @@ const BOUT_VIDEOS = {
                 return '<div class="text-xs sm:text-sm font-black leading-tight">' + us + '</div>';
               };
               const ls = (typeof window.getLiveStateForBout === "function") ? window.getLiveStateForBout(b) : null;
+              const liveDec = (ls && ls.liveOdds) ? amerToDecJS(ls.liveOdds) : 0;
+              const liveImpPct = liveDec > 1 ? (100.0 / liveDec) : null;
+              const liveEdge = liveImpPct !== null ? (b.prob - liveImpPct) : null;
+              const liveEdgeSign = (liveEdge !== null && liveEdge >= 0) ? "+" : "";
+              const liveEdgeCls = liveEdge === null ? "text-[#AAA3B5]" : (liveEdge >= 2.0 ? "text-emerald-400" : (liveEdge >= 0 ? "text-amber-300" : "text-rose-400"));
               const liveCls = !ls
                 ? "bg-sky-500/10 border-sky-400/35"
                 : (ls.state === "PLAYABLE"
@@ -1365,9 +1370,14 @@ const BOUT_VIDEOS = {
                     '<div class="text-[9px] text-[#AAA3B5]/80 leading-tight">Hourly</div>' +
                   '</div>';
               return '<div class="bg-[#100D19] border border-[#332941] rounded-xl p-2.5 space-y-2 text-xs">' +
-                '<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px] px-0.5">' +
+                '<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] px-0.5">' +
                   '<span class="text-[#AAA3B5]">Pick: <strong class="text-[#F5F3F8]">' + b.pick + '</strong></span>' +
-                  '<span class="font-mono font-bold ' + edgeCls + '">' + edgeSign + edge.toFixed(1) + '% Edge</span>' +
+                  '<div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] sm:text-[11px]">' +
+                    '<span class="text-[#AAA3B5]">Posted Edge: <strong class="' + edgeCls + '">' + edgeSign + edge.toFixed(1) + '%</strong></span>' +
+                    (liveEdge !== null
+                      ? '<span class="text-[#564673]">·</span><span class="text-[#AAA3B5]">Live Edge: <strong class="' + liveEdgeCls + '">' + liveEdgeSign + liveEdge.toFixed(1) + '%</strong></span>'
+                      : '') +
+                  '</div>' +
                 '</div>' +
                 '<div class="grid grid-cols-3 gap-1.5 sm:gap-2 font-mono">' +
                   '<div class="min-w-0 bg-[#171321] border border-[#332941] rounded-lg px-1.5 py-2 text-center flex flex-col justify-between gap-0.5">' +
@@ -1384,7 +1394,7 @@ const BOUT_VIDEOS = {
                 '</div>' +
                 '<div class="flex flex-wrap items-center justify-between gap-x-2 text-[10px] font-mono text-[#AAA3B5] px-0.5 pt-0.5 border-t border-[#332941]/60">' +
                   '<span>Max Playable: <strong class="text-amber-300">' + fmtAmer(b.max_amer) + '</strong></span>' +
-                  '<span>' + impPct.toFixed(1) + '% Book Imp</span>' +
+                  '<span>' + (liveImpPct !== null ? ('Live ' + liveImpPct.toFixed(1) + '% · Posted ' + impPct.toFixed(1) + '% Imp') : (impPct.toFixed(1) + '% Book Imp')) + '</span>' +
                 '</div>' +
               '</div>' +
               (() => {
