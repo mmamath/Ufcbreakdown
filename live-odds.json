@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04T06:59:47.275108+00:00",
-  "credits_remaining": "481",
+  "updated_at": "2026-12-04T09:59:06.454237+00:00",
+  "credits_remaining": "480",
   "bout_count": 62,
   "bouts": [
     {
@@ -10,17 +10,17 @@
       "away": "Harun Uzun",
       "best": {
         "Aleksandar Stefanovic": {
-          "odds": 165,
+          "odds": 130,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 165
+            "BetOnline.ag": 130
           }
         },
         "Harun Uzun": {
-          "odds": -240,
+          "odds": -180,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -240
+            "BetOnline.ag": -180
           }
         }
       }
@@ -731,17 +731,17 @@
       "away": "Chase Hooper",
       "best": {
         "Chris Padilla": {
-          "odds": -205,
+          "odds": -220,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -205
+            "BetOnline.ag": -220
           }
         },
         "Chase Hooper": {
-          "odds": 173,
+          "odds": 185,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 173
+            "BetOnline.ag": 185
           }
         }
       }
