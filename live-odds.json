@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-05T06:56:01.245385+00:00",
-  "credits_remaining": "473",
-  "bout_count": 63,
+  "updated_at": "2026-12-05T09:45:25.073946+00:00",
+  "credits_remaining": "472",
+  "bout_count": 65,
   "bouts": [
     {
       "id": "7e99edf8ae628b96977f940b59027827",
@@ -325,7 +325,7 @@
             "BetMGM": 150,
             "Bovada": 155,
             "FanDuel": 150,
-            "BetUS": 154,
+            "BetUS": 158,
             "DraftKings": 160,
             "BetRivers": 138
           }
@@ -338,7 +338,7 @@
             "BetMGM": -185,
             "Bovada": -180,
             "FanDuel": -178,
-            "BetUS": -185,
+            "BetUS": -190,
             "DraftKings": -192,
             "BetRivers": -175
           }
@@ -407,6 +407,50 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -250
+          }
+        }
+      }
+    },
+    {
+      "id": "13df8f3e7c4f568fbcab2c4a92bb8336",
+      "commence_time": "2026-12-05T18:30:00Z",
+      "home": "Zanyar Kamaran",
+      "away": "Kai Holmes",
+      "best": {
+        "Zanyar Kamaran": {
+          "odds": -190,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -190
+          }
+        },
+        "Kai Holmes": {
+          "odds": 165,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 165
+          }
+        }
+      }
+    },
+    {
+      "id": "719f45cf007f74fe7311f4596306a1c5",
+      "commence_time": "2026-12-05T18:30:00Z",
+      "home": "Leon Armes",
+      "away": "Manny Akpan",
+      "best": {
+        "Leon Armes": {
+          "odds": -170,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -170
+          }
+        },
+        "Manny Akpan": {
+          "odds": 149,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 149
           }
         }
       }
