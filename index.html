@@ -168,9 +168,9 @@
 <!-- Event Status Bar -->
 <div class="bg-[#171321] border-b border-[#332941] text-xs text-[#AAA3B5] px-4 py-2 text-center">
   <span class="font-semibold text-[#A78BFA]">Next Event:</span>
-  <span class="text-[#F5F3F8]">UFC Fight Night: Adesanya vs. Kopylov (Dec 5, 2026 · Riyadh)</span> ·
+  <span class="text-[#F5F3F8]">UFC 335: Oliveira vs. Lopes (Dec 12, 2026 · Las Vegas)</span> ·
   <span id="riyadh-countdown" class="font-mono font-semibold text-[#F5F3F8]">Loading countdown...</span> ·
-  <a href="next-card.html" class="underline decoration-[#7041B8] underline-offset-4 text-[#F5F3F8] hover:text-[#A78BFA] font-medium ml-1">View 13-Bout Active Forecast →</a> ·
+  <a href="next-card.html" class="underline decoration-[#7041B8] underline-offset-4 text-[#F5F3F8] hover:text-[#A78BFA] font-medium ml-1">View 11-Bout Active Forecast →</a> ·
   <span class="text-[#AAA3B5] font-mono text-[11px]">Updated: Dec 5, 2026</span>
 </div>
 
@@ -229,7 +229,7 @@
         <div class="flex items-center gap-2 min-w-0">
           <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-rose-300 font-bold shrink-0">
             <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>
-            Wire &middot; Dec 4:
+            Wire &middot; Dec 5:
           </span>
           <span class="text-[#F5F3F8] truncate">
             <strong class="text-emerald-300">UFC 335 Early ML Drop (11 Bouts)</strong> &middot; <span class="text-[#AAA3B5]">Diego Lopes +126 (3.00u · +35.4% EV) locked · Wed drops Props &amp; 3-Stage Rocket</span>
@@ -240,22 +240,21 @@
         </button>
       </div>
       <div id="wire-details" class="hidden mt-2 pt-2 pb-1 border-t border-[#332941]/70 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
-        <div class="bg-[#100D19] border border-rose-500/35 rounded-lg p-2">
-          <span class="font-mono text-[10px] font-bold text-rose-300">MAIN EVENT SWAP (DEC 2):</span>
-          <span class="text-[#F5F3F8] font-semibold"> Shara OUT &rarr; Roman Kopylov IN</span>
-          <span class="text-[#AAA3B5]">: 3 days' notice (PASS -120). Shara ML (2.00u) &amp; Dec (0.75u) void cleanly.</span>
+        <div class="bg-[#100D19] border border-emerald-500/35 rounded-lg p-2">
+          <span class="font-mono text-[10px] font-bold text-emerald-300">OPENING ML LOCK (DEC 5):</span>
+          <span class="text-[#F5F3F8] font-semibold"> Diego Lopes +126 (3.00u)</span>
+          <span class="text-[#AAA3B5]">: Engine v5.1 59.9% Confident Pick vs. FanDuel +126 (+35.4% EV, 3.00u Confident cap).</span>
+        </div>
+        <div class="bg-[#100D19] border border-amber-500/35 rounded-lg p-2">
+          <span class="font-mono text-[10px] font-bold text-amber-300">SHORT-NOTICE FLAG:</span>
+          <span class="text-[#F5F3F8] font-semibold"> Christopher Ewert vs. Damian Pinas</span>
+          <span class="text-[#AAA3B5]">: &lt;10-day notice Rounds 2+ cardio tax applied inside 1,000-fight sim (Pinas 69.4%, AVOID JUICE -1000).</span>
         </div>
         <div class="bg-[#100D19] border border-[#332941] rounded-lg p-2">
-          <span class="font-mono text-[10px] font-bold text-amber-300">SCRATCHED (NOV 30):</span>
-          <span class="text-[#F5F3F8] font-semibold"> Pinto vs. Spivac off</span>
-          <span class="text-[#AAA3B5]">: Was PASS (0u). Riley vs. Santos promoted to Main Card; Bout #15 Daniyalbekov added (PASS -245).</span>
-        </div>
-        <div class="bg-[#100D19] border border-emerald-500/35 rounded-lg p-2">
-          <span class="font-mono text-[10px] font-bold text-emerald-300">ACTIVE CARD (13.86u):</span>
-          <span class="text-[#F5F3F8] font-semibold"> 4 ML + 2 Riley Props = 13.86u Total</span>
-          <span class="text-[#AAA3B5]">: Riley, Filho, Rodrigues, Sosa MLs + Riley O2.5 (2.03u) &amp; Dec (1.00u) all live.</span>
-        </div>
-      </div>
+          <span class="font-mono text-[10px] font-bold text-cyan-300">NEXT DROP (WED 9 AM):</span>
+          <span class="text-[#F5F3F8] font-semibold"> Props &amp; 3-Stage Rocket</span>
+          <span class="text-[#AAA3B5]">: Method/round props + 5.00u Feature Rocket lock Wednesday morning once full prop markets open.</span>
+        </div></div>
     </div>
   </div>
 
@@ -445,25 +444,25 @@
     <!-- Interactive Data-Driven Broadcast Matchup Deck (Hydrated from window.RIYADH_DATA) -->
     <div id="broadcast-spotlight" class="space-y-4">
       <div class="flex flex-wrap gap-2" id="bc-tabs">
-        <button type="button" onclick="selectSpotlightBout(1)" data-bid="1" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#7041B8] text-[#F5F3F8] border border-[#A78BFA]/60 transition">Main · Kopylov (PASS)</button>
-        <button type="button" onclick="selectSpotlightBout(2)" data-bid="2" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#171321] text-[#AAA3B5] border border-[#332941] hover:text-[#F5F3F8] transition">Co-Main · Garry (PASS)</button>
-        <button type="button" onclick="selectSpotlightBout(7)" data-bid="7" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#171321] text-[#AAA3B5] border border-[#332941] hover:text-[#F5F3F8] transition">Main · Riley (+5.4% EV)</button>
-        <button type="button" onclick="selectSpotlightBout(13)" data-bid="13" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#171321] text-[#AAA3B5] border border-[#332941] hover:text-[#F5F3F8] transition">Prelim · Sosa (+32.2% EV)</button>
+        <button type="button" onclick="selectSpotlightBout(1)" data-bid="1" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#7041B8] text-[#F5F3F8] border border-[#A78BFA]/60 transition">Main · Lopes (+35.4% EV)</button>
+        <button type="button" onclick="selectSpotlightBout(2)" data-bid="2" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#171321] text-[#AAA3B5] border border-[#332941] hover:text-[#F5F3F8] transition">Co-Main · Pavlovich (62.4%)</button>
+        <button type="button" onclick="selectSpotlightBout(3)" data-bid="3" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#171321] text-[#AAA3B5] border border-[#332941] hover:text-[#F5F3F8] transition">Main · Moreno (60.0%)</button>
+        <button type="button" onclick="selectSpotlightBout(4)" data-bid="4" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#171321] text-[#AAA3B5] border border-[#332941] hover:text-[#F5F3F8] transition">Main · Pinas (69.4%)</button>
       </div>
       <div class="neon-trim-frame">
       <div class="neon-trim-inner p-5 sm:p-7 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b border-[#332941]/80">
-          <span id="bc-card-pill" class="px-2.5 py-1 rounded-md bg-[#7041B8]/25 border border-[#8B5CF6]/50 text-[10px] sm:text-[11px] font-mono font-bold text-[#C4B5FD]">MAIN EVENT · MIDDLEWEIGHT · 5 RDS</span>
-          <span id="bc-verdict-badge" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-mono text-[11px] sm:text-xs font-extrabold">+EV DOG 2.00u (+22.7% EV)</span>
+          <span id="bc-card-pill" class="px-2.5 py-1 rounded-md bg-[#7041B8]/25 border border-[#8B5CF6]/50 text-[10px] sm:text-[11px] font-mono font-bold text-[#C4B5FD]">MAIN EVENT · LIGHTWEIGHT BMF · 5 RDS</span>
+          <span id="bc-verdict-badge" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-mono text-[11px] sm:text-xs font-extrabold">BET 3.00u (+35.4% EV)</span>
         </div>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-4 flex items-center gap-4">
-            <img id="bc-img-a" src="https://www.sherdog.com/image_crop/200/300/_images/fighter/20220325103200_Israel_Adesanya_ff.JPG" referrerpolicy="no-referrer" alt="Israel Adesanya" class="w-20 h-24 rounded-2xl object-cover object-top fighter-ring-std bg-[#100D19] shrink-0"/>
+            <img id="bc-img-a" src="https://www.sherdog.com/image_crop/200/300/_images/fighter/20220325092225_Charles_Oliveira_ff.JPG" referrerpolicy="no-referrer" alt="Charles Oliveira" class="w-20 h-24 rounded-2xl object-cover object-top fighter-ring-std bg-[#100D19] shrink-0"/>
             <div class="min-w-0">
               <div id="bc-tag-a" class="text-[10px] font-mono uppercase text-[#AAA3B5]">RED CORNER</div>
-              <div id="bc-name-a" class="text-lg sm:text-xl font-black text-[#F5F3F8] leading-tight mt-0.5">Israel Adesanya</div>
+              <div id="bc-name-a" class="text-lg sm:text-xl font-black text-[#F5F3F8] leading-tight mt-0.5">Charles Oliveira</div>
               <div id="bc-rec-a" class="text-xs font-mono text-[#AAA3B5] mt-1">LoC A+</div>
-              <div class="text-xs mt-1">Model: <span id="bc-prob-a" class="font-mono font-extrabold text-[#F5F3F8]">49.9%</span></div>
+              <div class="text-xs mt-1">Model: <span id="bc-prob-a" class="font-mono font-extrabold text-[#F5F3F8]">40.1%</span></div>
             </div>
           </div>
           <div class="lg:col-span-4 space-y-4">
@@ -474,14 +473,14 @@
                   <circle id="bc-ring" class="ring-progress" cx="50" cy="50" r="40" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="125"/>
                 </svg>
                 <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                  <span id="bc-ring-val" class="text-lg font-black font-mono text-emerald-400">50.1%</span>
+                  <span id="bc-ring-val" class="text-lg font-black font-mono text-emerald-400">59.9%</span>
                   <span class="text-[9px] font-mono uppercase text-[#AAA3B5]">Pick Prob</span>
                 </div>
               </div>
               <div class="space-y-1 text-xs">
-                <div id="bc-book-label" class="text-[10px] font-mono uppercase text-[#AAA3B5]">Caesars Line</div>
-                <div id="bc-odds-val" class="text-lg font-black font-mono text-[#F5F3F8]">+145</div>
-                <div id="bc-ev-text" class="text-xs font-mono font-bold text-emerald-400">+22.7% EV</div>
+                <div id="bc-book-label" class="text-[10px] font-mono uppercase text-[#AAA3B5]">FanDuel Line</div>
+                <div id="bc-odds-val" class="text-lg font-black font-mono text-[#F5F3F8]">+126</div>
+                <div id="bc-ev-text" class="text-xs font-mono font-bold text-emerald-400">+35.4% EV</div>
                 <div id="bc-live-pill" class="pt-0.5"></div>
               </div>
             </div>
@@ -492,18 +491,18 @@
               </div>
               <div class="flex justify-between text-[10px] font-mono text-[#AAA3B5]">
                 <span id="bc-bar-la">Adesanya 45.6%</span>
-                <span id="bc-bar-lb" class="text-emerald-300 font-bold">Kopylov 54.4%</span>
+                <span id="bc-bar-lb" class="text-emerald-300 font-bold">Lopes 59.9%</span>
               </div>
             </div>
           </div>
           <div class="lg:col-span-4 flex items-center justify-between lg:justify-end gap-4">
             <div class="lg:text-right min-w-0">
               <div id="bc-tag-b" class="text-[10px] font-mono uppercase text-emerald-400 font-bold">+EV PICK</div>
-              <div id="bc-name-b" class="text-lg sm:text-xl font-black text-[#F5F3F8] leading-tight mt-0.5">Roman Kopylov</div>
+              <div id="bc-name-b" class="text-lg sm:text-xl font-black text-[#F5F3F8] leading-tight mt-0.5">Diego Lopes</div>
               <div id="bc-rec-b" class="text-xs font-mono text-[#AAA3B5] mt-1">LoC B+</div>
-              <div class="text-xs mt-1">Model: <span id="bc-prob-b" class="font-mono font-extrabold text-emerald-300">50.1%</span></div>
+              <div class="text-xs mt-1">Model: <span id="bc-prob-b" class="font-mono font-extrabold text-emerald-300">59.9%</span></div>
             </div>
-            <img id="bc-img-b" src="https://ufc.com/images/styles/background_image_sm/s3/2025-07/071425-Roman-Kopylov-HERO.jpg?h=d1cb525d&itok=XGtMAa2A" referrerpolicy="no-referrer" alt="Roman Kopylov" class="w-20 h-24 rounded-2xl object-cover object-top fighter-ring-ev bg-[#100D19] shrink-0"/>
+            <img id="bc-img-b" src="https://www.sherdog.com/image_crop/200/300/_images/fighter/20240726091002_Diego_Lopes_ff.JPG" referrerpolicy="no-referrer" alt="Diego Lopes" class="w-20 h-24 rounded-2xl object-cover object-top fighter-ring-ev bg-[#100D19] shrink-0"/>
           </div>
         </div>
         <div class="pt-4 border-t border-[#332941]/80 space-y-2.5">
@@ -678,7 +677,7 @@ function toggleMobileNav() {
 function updateCountdown() {
   const el = document.getElementById("riyadh-countdown");
   if (!el) return;
-  const target = new Date("2026-12-05T18:00:00Z").getTime();
+  const target = new Date("2026-12-12T22:00:00Z").getTime();
   const diff = target - Date.now();
   if (diff <= 0) {
     el.textContent = "LIVE / COMPLETED";
@@ -719,14 +718,94 @@ function fmtAmer(a) {
 
 
 const SPOTLIGHT_PHOTOS = {
-  "Israel Adesanya": { img: "https://www.sherdog.com/image_crop/200/300/_images/fighter/20220325103200_Israel_Adesanya_ff.JPG", rec: "24-6-0" },
-  "Roman Kopylov": { img: "https://ufc.com/images/styles/background_image_sm/s3/2025-07/071425-Roman-Kopylov-HERO.jpg?h=d1cb525d&itok=XGtMAa2A", rec: "16-5-0" }, "Shara Magomedov": { img: "https://ufc.com/images/styles/background_image_sm/s3/2025-07/071425-Roman-Kopylov-HERO.jpg?h=d1cb525d&itok=XGtMAa2A", rec: "17-1-0" },
-  "Ian Machado Garry": { img: "https://www.sherdog.com/image_crop/200/300/_images/fighter/20240215072057_Ian_Garry_ff.JPG", rec: "17-2-0" },
-  "Yaroslav Amosov": { img: "https://www.sherdog.com/image_crop/200/300/_images/fighter/1551453944Yaroslav-Amosov.jpg", rec: "30-1-0" },
-  "Luke Riley": { img: "https://www.sherdog.com/image_crop/200/300/_images/fighter/1742071245lukeriley.jpg", rec: "14-0-0" },
-  "Gabriel Santos": { img: "https://www.sherdog.com/image_crop/200/300/_images/fighter/1547684889Gabriel_Santos.jpg", rec: "12-2-0" },
-  "Abdul Hussein": { img: "https://www.sherdog.com/image_crop/200/300/_images/fighter/1706476784d7d9aa78f5a74c382da334d499898279.png", rec: "16-2-0" },
-  "Hecher Sosa": { img: "https://www.sherdog.com/image_crop/200/300/_images/fighter/1718827259IMG-5254.jpg", rec: "14-1-0" }
+  "Charles Oliveira": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20220325092225_Charles_Oliveira_ff.JPG",
+    "rec": "37-11-0 (1 NC)"
+  },
+  "Diego Lopes": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20240726091002_Diego_Lopes_ff.JPG",
+    "rec": "27-8-0"
+  },
+  "Alex Pereira": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20220401062909_Alex_Pereira_ff.JPG",
+    "rec": "13-3-0"
+  },
+  "Sergei Pavlovich": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20230421032846_Sergei_Pavlovich_ff.JPG",
+    "rec": "20-3-0"
+  },
+  "Brandon Moreno": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20220325090153_Brandon_Moreno_ff.JPG",
+    "rec": "23-9-2"
+  },
+  "Charles Johnson": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20220929063030_Charles_Johnson_ff.JPG",
+    "rec": "18-8-0"
+  },
+  "Damian Pinas": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/1783808172PINAS_DAMIAN_R_09-30.png",
+    "rec": "9-1-0"
+  },
+  "Christopher Ewert": {
+    "img": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-11/EWERT_CHRIS_L_08-12.png?itok=W80Cr65-",
+    "rec": "7-1-0"
+  },
+  "Kyler Phillips": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20220929063051_Kyler_Phillips_ff.JPG",
+    "rec": "12-4-0"
+  },
+  "Ethyn Ewing": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20251121112928_Ethyn_Ewing_ff.JPG",
+    "rec": "9-2-0"
+  },
+  "Chase Hooper": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20250413081645_Chase_Hooper_ff.JPG",
+    "rec": "16-4-1"
+  },
+  "Chris Padilla": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20231022050650_5Q1A7997.JPG",
+    "rec": "17-6-0"
+  },
+  "Chris Gutierrez": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20230120024309_Chris_Gutierrez_ff.JPG",
+    "rec": "22-7-2"
+  },
+  "Cody Haddon": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20240712105018_Cody_Haddon.JPG",
+    "rec": "9-1-0"
+  },
+  "Angela Hill": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20220325084545_Angela_Hill_ff.JPG",
+    "rec": "18-16-0"
+  },
+  "Shanelle Dyer": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20240128031724_GBaEUhCWYAAyKsb.JPEG",
+    "rec": "7-1-0"
+  },
+  "Quentin Pasley": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/1750109672quentinpasley.jpg",
+    "rec": "5-1-0"
+  },
+  "Junior Tafa": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20240817042722_Junior_Tafa_ff.JPG",
+    "rec": "6-4-0"
+  },
+  "Jacqueline Cavalcanti": {
+    "img": "https://ufc.com/images/styles/event_results_athlete_headshot/s3/2026-05/CAVALCANTI_JACQUELINE_05-16.png?itok=kZLxevJl",
+    "rec": "10-1-0"
+  },
+  "Michelle Montague": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/20230202011144_Michelle_Montague.JPEG",
+    "rec": "7-0-0"
+  },
+  "Roque Conceicao": {
+    "img": "https://www.sherdog.com/image_crop/200/300/_images/fighter/1755138057roquejunior.png",
+    "rec": "11-2-0"
+  },
+  "Nilson Rojas": {
+    "img": "",
+    "rec": "8-2-0"
+  }
 };
 window._SPOTLIGHT_BID = 1;
 
@@ -741,7 +820,7 @@ function setFighterImg(el, name) {
   const meta = SPOTLIGHT_PHOTOS[name];
   const fb = makeFallbackSvg(name);
   el.onerror = function() { this.onerror = null; this.src = fb; };
-  el.src = meta ? meta.img : fb;
+  el.src = (meta && meta.img) ? meta.img : fb;
   el.alt = name;
 }
 
