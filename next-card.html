@@ -266,7 +266,7 @@
     <!-- 3-Phase Fight-Week Strip -->
     <div id="fight-week-phases" class="flex flex-wrap items-center gap-1.5 text-[10px] sm:text-[11px] font-mono">
       <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">MON: ML ✓</span>
-      <span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/50 text-cyan-200 font-bold">WED: Props &amp; Rocket LIVE</span>
+      <span class="px-2 py-0.5 rounded bg-[#100D19] border border-[#332941] text-[#AAA3B5] font-bold">WED 9 AM: Props &amp; Rocket</span>
       <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/50 text-emerald-200 font-bold">FRI 1 PM PT: Weigh-In Check</span>
     </div>
 
@@ -710,7 +710,7 @@ function updateCountdown() {
   const el = document.getElementById("riyadh-countdown");
   const heroEl = document.getElementById("riyadh-hero-countdown");
   if (!el && !heroEl) return;
-  const target = new Date("2026-12-05T18:00:00Z").getTime();
+  const target = new Date("2026-12-12T22:00:00Z").getTime();
   const diff = target - Date.now();
   const txt = diff <= 0
     ? "LIVE NOW"
@@ -1979,7 +1979,9 @@ if (document.readyState === "loading") {
     fetch("./live-odds.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
       .then(r => (r.ok ? r.json() : null))
       .then(json => {
-        if (json && Array.isArray(json.bouts) && json.bouts.length) {
+        const feedMs = (json && json.updated_at) ? Date.parse(json.updated_at) : 0;
+        const lockMs = (window.MMA_META && window.MMA_META.lockedAt) ? Date.parse(window.MMA_META.lockedAt) : 0;
+        if (json && Array.isArray(json.bouts) && json.bouts.length && (!lockMs || feedMs >= lockMs)) {
           window.LIVE_ODDS_FEED = json;
           drawLineWatch();
           if (typeof renderRiyadhRadar === "function" && document.getElementById("riyadh-radar-body")) {
