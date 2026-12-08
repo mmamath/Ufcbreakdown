@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08T18:46:58.887923+00:00",
-  "credits_remaining": "466",
+  "updated_at": "2026-12-08T20:42:56.334590+00:00",
+  "credits_remaining": "465",
   "bout_count": 41,
   "bouts": [
     {
@@ -47,19 +47,19 @@
           "all_books": {
             "BetOnline.ag": 205,
             "BetMGM": 200,
-            "Bovada": 195,
+            "Bovada": 205,
             "BetRivers": 205,
             "FanDuel": 200,
             "DraftKings": 200
           }
         },
         "Shanelle Dyer": {
-          "odds": -235,
-          "book": "Bovada",
+          "odds": -245,
+          "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -245,
             "BetMGM": -250,
-            "Bovada": -235,
+            "Bovada": -245,
             "BetRivers": -265,
             "FanDuel": -265,
             "DraftKings": -245
@@ -360,14 +360,14 @@
       "away": "Alex Pereira",
       "best": {
         "Sergey Pavlovich": {
-          "odds": -177,
-          "book": "BetOnline.ag",
+          "odds": -175,
+          "book": "Bovada",
           "all_books": {
             "DraftKings": -192,
             "BetOnline.ag": -177,
             "FanDuel": -194,
             "BetRivers": -186,
-            "Bovada": -177
+            "Bovada": -175
           }
         },
         "Alex Pereira": {
@@ -378,7 +378,7 @@
             "BetOnline.ag": 150,
             "FanDuel": 150,
             "BetRivers": 148,
-            "Bovada": 153
+            "Bovada": 150
           }
         }
       }
@@ -658,17 +658,17 @@
           "book": "BetRivers",
           "all_books": {
             "DraftKings": -135,
-            "BetOnline.ag": -135,
+            "BetOnline.ag": -134,
             "BetRivers": -121,
             "FanDuel": -138
           }
         },
         "Manel Kape": {
-          "odds": 116,
+          "odds": 115,
           "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": 114,
-            "BetOnline.ag": 116,
+            "BetOnline.ag": 115,
             "BetRivers": -103,
             "FanDuel": 108
           }
@@ -940,17 +940,17 @@
       "away": "Valentina Shevchenko",
       "best": {
         "Kayla Harrison": {
-          "odds": -230,
+          "odds": -200,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -230
+            "BetOnline.ag": -200
           }
         },
         "Valentina Shevchenko": {
-          "odds": 195,
+          "odds": 170,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 195
+            "BetOnline.ag": 170
           }
         }
       }
