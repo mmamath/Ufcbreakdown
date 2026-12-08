@@ -276,7 +276,7 @@
     }
   &lt;/style&gt;
 &lt;/head&gt;
-&lt;body class=&quot;bg-[#100D19] text-[#F5F3F8] min-h-screen flex flex-col&quot;&gt;
+&lt;body class=&quot;bg-[#100D19] text-[#F5F3F8]&quot;&gt;
 &lt;!-- Ultra-Slim Fight-Week Wire --&gt;
 &lt;div id=&quot;fight-week-wire&quot; class=&quot;bg-[#18101C] border-b border-rose-500/30&quot;&gt;
     &lt;div class=&quot;max-w-6xl mx-auto px-4 sm:px-6 py-1.5&quot;&gt;
@@ -2229,7 +2229,7 @@ if (document.readyState === &quot;loading&quot;) {
   drawLineWatch();
 
   if (typeof fetch === &quot;function&quot;) {
-    Promise.resolve(null)
+    Promise.resolve({ ok: false })
       .then(r =&gt; (r.ok ? r.json() : null))
       .then(json =&gt; {
         if (json &amp;&amp; Array.isArray(json.bouts) &amp;&amp; json.bouts.length) {
@@ -2251,23 +2251,23 @@ if (document.readyState === &quot;loading&quot;) {
 (function(){
   function sendH(){
     try {
-      var h = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
-      window.parent.postMessage({ type: &quot;riyadh-archive-height&quot;, height: h + 24 }, &quot;*&quot;);
+      var h = Math.max(document.body ? document.body.offsetHeight : 0, document.body ? document.body.scrollHeight : 0);
+      window.parent.postMessage({ type: &quot;riyadh-archive-height&quot;, height: h + 32 }, &quot;*&quot;);
     } catch(e){}
   }
   window.addEventListener(&quot;load&quot;, sendH);
   window.addEventListener(&quot;resize&quot;, sendH);
-  document.addEventListener(&quot;click&quot;, function(){ setTimeout(sendH, 60); setTimeout(sendH, 250); });
+  document.addEventListener(&quot;click&quot;, function(){ setTimeout(sendH, 50); setTimeout(sendH, 250); setTimeout(sendH, 600); });
   if (typeof ResizeObserver === &quot;function&quot;) {
-    new ResizeObserver(sendH).observe(document.documentElement);
+    new ResizeObserver(sendH).observe(document.body || document.documentElement);
   }
-  setInterval(sendH, 800);
+  setInterval(sendH, 700);
   sendH();
 })();
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
-" class="w-full border-0 block bg-[#100D19]" style="height: 2400px; overflow: hidden;" scrolling="no"></iframe>
+" class="w-full border-0 block bg-[#100D19]" style="height: 3600px; overflow: hidden;" scrolling="no"></iframe>
 </div>
 <div id="archive-doha" class="hidden"><div class="page-view" id="page-doha">
 <header class="bg-slate-900 border-b border-slate-800 py-6 px-4">
@@ -8976,6 +8976,13 @@ function filterRiyadhRadar(filter) {
   renderRiyadhRadar(filter);
 }
 
+
+window.addEventListener("message", function(ev) {
+  if (ev && ev.data && ev.data.type === "riyadh-archive-height" && ev.data.height) {
+    var fr = document.getElementById("riyadh-exact-frame");
+    if (fr) fr.style.height = Math.max(800, Number(ev.data.height)) + "px";
+  }
+});
 function switchArchiveEvent(ev) {
   const map = {
     riyadh: { el: document.getElementById("archive-riyadh"), btn: document.getElementById("arch-btn-riyadh") },
