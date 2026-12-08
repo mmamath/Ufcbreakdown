@@ -3,8 +3,11 @@ name: Update Live UFC Odds
 on:
   workflow_dispatch:
   schedule:
-    # Every 3 hours Wed-Sat UTC (~32 credits/week, well under 500/mo free limit)
-    - cron: '0 */3 * * 3,4,5,6'
+    
+            # Every 2 hours daily UTC (~372 credits/mo, safely under 500/mo free limit)
+      - cron: '0 */2 * * *'
+
+
 
 permissions:
   contents: write
