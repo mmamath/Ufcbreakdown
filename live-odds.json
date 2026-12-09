@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08T22:46:40.558327+00:00",
-  "credits_remaining": "464",
+  "updated_at": "2026-12-09T00:56:12.052157+00:00",
+  "credits_remaining": "463",
   "bout_count": 41,
   "bouts": [
     {
@@ -10,26 +10,26 @@
       "away": "Nilson Rojas",
       "best": {
         "Roque Conceicao": {
-          "odds": -210,
+          "odds": -205,
           "book": "Bovada",
           "all_books": {
             "BetOnline.ag": -215,
             "DraftKings": -218,
-            "BetMGM": -250,
+            "BetMGM": -210,
             "FanDuel": -235,
-            "Bovada": -210,
+            "Bovada": -205,
             "BetRivers": -220
           }
         },
         "Nilson Rojas": {
-          "odds": 200,
-          "book": "BetMGM",
+          "odds": 181,
+          "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 181,
             "DraftKings": 180,
-            "BetMGM": 200,
+            "BetMGM": 175,
             "FanDuel": 180,
-            "Bovada": 176,
+            "Bovada": 173,
             "BetRivers": 170
           }
         }
@@ -80,21 +80,21 @@
             "BetOnline.ag": -148,
             "BetRivers": -157,
             "FanDuel": -178,
-            "Bovada": -160,
+            "Bovada": -155,
             "DraftKings": -155,
-            "BetMGM": -180
+            "BetMGM": -150
           }
         },
         "John Yannis": {
-          "odds": 145,
-          "book": "BetMGM",
+          "odds": 138,
+          "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": 126,
             "BetRivers": 125,
             "FanDuel": 138,
-            "Bovada": 135,
+            "Bovada": 133,
             "DraftKings": 130,
-            "BetMGM": 145
+            "BetMGM": 125
           }
         }
       }
