@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T02:57:12.859951+00:00",
-  "credits_remaining": "462",
+  "updated_at": "2026-12-09T05:18:06.596507+00:00",
+  "credits_remaining": "461",
   "bout_count": 43,
   "bouts": [
     {
@@ -404,25 +404,25 @@
       "away": "Alex Pereira",
       "best": {
         "Sergey Pavlovich": {
-          "odds": -175,
-          "book": "Bovada",
+          "odds": -177,
+          "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": -192,
+            "DraftKings": -198,
             "BetOnline.ag": -177,
             "FanDuel": -194,
             "BetRivers": -186,
-            "Bovada": -175
+            "Bovada": -180
           }
         },
         "Alex Pereira": {
-          "odds": 160,
+          "odds": 164,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": 160,
+            "DraftKings": 164,
             "BetOnline.ag": 150,
             "FanDuel": 150,
             "BetRivers": 148,
-            "Bovada": 150
+            "Bovada": 155
           }
         }
       }
@@ -434,27 +434,27 @@
       "away": "Diego Lopes",
       "best": {
         "Charles Oliveira": {
-          "odds": -147,
-          "book": "Bovada",
+          "odds": -142,
+          "book": "DraftKings",
           "all_books": {
-            "DraftKings": -148,
+            "DraftKings": -142,
             "BetOnline.ag": -150,
             "BetRivers": -155,
             "FanDuel": -154,
             "BetMGM": -150,
-            "Bovada": -147
+            "Bovada": -145
           }
         },
         "Diego Lopes": {
           "odds": 128,
           "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": 124,
+            "DraftKings": 120,
             "BetOnline.ag": 128,
             "BetRivers": 123,
             "FanDuel": 120,
             "BetMGM": 125,
-            "Bovada": 127
+            "Bovada": 125
           }
         }
       }
