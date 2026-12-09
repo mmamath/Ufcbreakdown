@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T09:45:35.136481+00:00",
-  "credits_remaining": "459",
+  "updated_at": "2026-12-09T11:32:46.932613+00:00",
+  "credits_remaining": "458",
   "bout_count": 43,
   "bouts": [
     {
@@ -32,17 +32,17 @@
       "away": "Raphael Uchegbu",
       "best": {
         "Dwight Joseph": {
-          "odds": -105,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -105
-          }
-        },
-        "Raphael Uchegbu": {
           "odds": -115,
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -115
+          }
+        },
+        "Raphael Uchegbu": {
+          "odds": -105,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -105
           }
         }
       }
@@ -156,7 +156,7 @@
             "BetOnline.ag": 140,
             "DraftKings": 136,
             "BetMGM": 140,
-            "FanDuel": 124,
+            "FanDuel": 132,
             "Bovada": 135,
             "BetRivers": 125
           }
@@ -168,7 +168,7 @@
             "BetOnline.ag": -160,
             "DraftKings": -162,
             "BetMGM": -170,
-            "FanDuel": -158,
+            "FanDuel": -170,
             "Bovada": -160,
             "BetRivers": -157
           }
@@ -182,10 +182,10 @@
       "away": "Chase Hooper",
       "best": {
         "Chris Padilla": {
-          "odds": -176,
+          "odds": -179,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -176,
+            "BetOnline.ag": -179,
             "BetRivers": -186,
             "DraftKings": -185,
             "BetMGM": -185,
@@ -197,7 +197,7 @@
           "odds": 155,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": 149,
+            "BetOnline.ag": 152,
             "BetRivers": 150,
             "DraftKings": 154,
             "BetMGM": 150,
@@ -252,7 +252,7 @@
             "BetOnline.ag": -320,
             "DraftKings": -345,
             "BetMGM": -375,
-            "FanDuel": -390,
+            "FanDuel": -370,
             "Bovada": -350,
             "BetRivers": -345
           }
@@ -264,7 +264,7 @@
             "BetOnline.ag": 262,
             "DraftKings": 275,
             "BetMGM": 300,
-            "FanDuel": 280,
+            "FanDuel": 265,
             "Bovada": 280,
             "BetRivers": 260
           }
@@ -310,25 +310,25 @@
       "away": "Christopher Ewert",
       "best": {
         "Damian Pinas": {
-          "odds": -800,
+          "odds": -950,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -800,
+            "BetOnline.ag": -950,
             "BetRivers": -1000,
             "FanDuel": -1000,
-            "Bovada": -900,
-            "DraftKings": -1100
+            "Bovada": -1000,
+            "DraftKings": -1200
           }
         },
         "Christopher Ewert": {
-          "odds": 700,
+          "odds": 750,
           "book": "DraftKings",
           "all_books": {
-            "BetOnline.ag": 568,
+            "BetOnline.ag": 648,
             "BetRivers": 600,
             "FanDuel": 560,
-            "Bovada": 600,
-            "DraftKings": 700
+            "Bovada": 650,
+            "DraftKings": 750
           }
         }
       }
@@ -372,10 +372,10 @@
       "away": "Charles Johnson",
       "best": {
         "Brandon Moreno": {
-          "odds": -233,
+          "odds": -235,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -233,
+            "BetOnline.ag": -235,
             "DraftKings": -238,
             "BetRivers": -235,
             "FanDuel": -250,
@@ -387,7 +387,7 @@
           "odds": 200,
           "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": 195,
+            "BetOnline.ag": 197,
             "DraftKings": 195,
             "BetRivers": 185,
             "FanDuel": 190,
@@ -434,27 +434,27 @@
       "away": "Diego Lopes",
       "best": {
         "Charles Oliveira": {
-          "odds": -145,
+          "odds": -147,
           "book": "Bovada",
           "all_books": {
             "DraftKings": -148,
-            "BetOnline.ag": -150,
+            "BetOnline.ag": -155,
             "BetRivers": -155,
             "FanDuel": -154,
             "BetMGM": -150,
-            "Bovada": -145
+            "Bovada": -147
           }
         },
         "Diego Lopes": {
-          "odds": 128,
+          "odds": 132,
           "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": 124,
-            "BetOnline.ag": 128,
+            "BetOnline.ag": 132,
             "BetRivers": 123,
             "FanDuel": 120,
             "BetMGM": 125,
-            "Bovada": 125
+            "Bovada": 127
           }
         }
       }
