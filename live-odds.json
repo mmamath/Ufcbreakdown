@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T07:29:22.144918+00:00",
-  "credits_remaining": "460",
+  "updated_at": "2026-12-09T09:45:35.136481+00:00",
+  "credits_remaining": "459",
   "bout_count": 43,
   "bouts": [
     {
@@ -94,7 +94,7 @@
             "Bovada": 205,
             "BetRivers": 205,
             "FanDuel": 200,
-            "DraftKings": 200
+            "DraftKings": 205
           }
         },
         "Shanelle Dyer": {
@@ -106,7 +106,7 @@
             "Bovada": -245,
             "BetRivers": -265,
             "FanDuel": -265,
-            "DraftKings": -245
+            "DraftKings": -250
           }
         }
       }
@@ -316,19 +316,19 @@
             "BetOnline.ag": -800,
             "BetRivers": -1000,
             "FanDuel": -1000,
-            "Bovada": -850,
-            "DraftKings": -850
+            "Bovada": -900,
+            "DraftKings": -1100
           }
         },
         "Christopher Ewert": {
-          "odds": 600,
-          "book": "BetRivers",
+          "odds": 700,
+          "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": 568,
             "BetRivers": 600,
             "FanDuel": 560,
-            "Bovada": 575,
-            "DraftKings": 575
+            "Bovada": 600,
+            "DraftKings": 700
           }
         }
       }
