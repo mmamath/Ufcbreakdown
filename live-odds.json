@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T17:19:56.309544+00:00",
-  "credits_remaining": "455",
+  "updated_at": "2026-12-09T18:50:27.775222+00:00",
+  "credits_remaining": "454",
   "bout_count": 43,
   "bouts": [
     {
@@ -86,15 +86,15 @@
       "away": "Shanelle Dyer",
       "best": {
         "Angela Hill": {
-          "odds": 210,
-          "book": "FanDuel",
+          "odds": 220,
+          "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": 201,
             "BetMGM": 200,
-            "Bovada": 205,
+            "Bovada": 215,
             "BetRivers": 205,
             "FanDuel": 210,
-            "DraftKings": 205
+            "DraftKings": 220
           }
         },
         "Shanelle Dyer": {
@@ -103,10 +103,10 @@
           "all_books": {
             "BetOnline.ag": -240,
             "BetMGM": -250,
-            "Bovada": -245,
+            "Bovada": -260,
             "BetRivers": -265,
             "FanDuel": -280,
-            "DraftKings": -250
+            "DraftKings": -270
           }
         }
       }
@@ -316,19 +316,19 @@
             "BetOnline.ag": -955,
             "BetRivers": -1000,
             "FanDuel": -1000,
-            "Bovada": -1000,
-            "DraftKings": -1200
+            "Bovada": -1100,
+            "DraftKings": -1350
           }
         },
         "Christopher Ewert": {
-          "odds": 750,
+          "odds": 800,
           "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": 650,
             "BetRivers": 600,
             "FanDuel": 560,
-            "Bovada": 650,
-            "DraftKings": 750
+            "Bovada": 700,
+            "DraftKings": 800
           }
         }
       }
