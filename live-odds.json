@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T15:29:13.001838+00:00",
-  "credits_remaining": "456",
+  "updated_at": "2026-12-09T17:19:56.309544+00:00",
+  "credits_remaining": "455",
   "bout_count": 43,
   "bouts": [
     {
@@ -10,17 +10,17 @@
       "away": "Benita van Rooij",
       "best": {
         "Juliet Ukah": {
-          "odds": -150,
+          "odds": -140,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -150
+            "BetOnline.ag": -140
           }
         },
         "Benita van Rooij": {
-          "odds": 130,
+          "odds": 120,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 130
+            "BetOnline.ag": 120
           }
         }
       }
@@ -157,7 +157,7 @@
             "DraftKings": 142,
             "BetMGM": 145,
             "FanDuel": 132,
-            "Bovada": 140,
+            "Bovada": 142,
             "BetRivers": 125
           }
         },
@@ -169,7 +169,7 @@
             "DraftKings": -170,
             "BetMGM": -180,
             "FanDuel": -170,
-            "Bovada": -165,
+            "Bovada": -168,
             "BetRivers": -157
           }
         }
@@ -253,7 +253,7 @@
             "DraftKings": -345,
             "BetMGM": -375,
             "FanDuel": -370,
-            "Bovada": -330,
+            "Bovada": -350,
             "BetRivers": -345
           }
         },
@@ -265,7 +265,7 @@
             "DraftKings": 275,
             "BetMGM": 300,
             "FanDuel": 265,
-            "Bovada": 270,
+            "Bovada": 280,
             "BetRivers": 260
           }
         }
@@ -278,14 +278,14 @@
       "away": "Ethyn Ewing",
       "best": {
         "Kyler Phillips": {
-          "odds": 240,
-          "book": "BetMGM",
+          "odds": 235,
+          "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 235,
             "DraftKings": 225,
             "BetRivers": 215,
             "FanDuel": 215,
-            "BetMGM": 240,
+            "BetMGM": 230,
             "Bovada": 230
           }
         },
@@ -297,7 +297,7 @@
             "DraftKings": -278,
             "BetRivers": -278,
             "FanDuel": -290,
-            "BetMGM": -300,
+            "BetMGM": -295,
             "Bovada": -280
           }
         }
