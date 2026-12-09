@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T05:18:06.596507+00:00",
-  "credits_remaining": "461",
+  "updated_at": "2026-12-09T07:29:22.144918+00:00",
+  "credits_remaining": "460",
   "bout_count": 43,
   "bouts": [
     {
@@ -434,10 +434,10 @@
       "away": "Diego Lopes",
       "best": {
         "Charles Oliveira": {
-          "odds": -142,
-          "book": "DraftKings",
+          "odds": -145,
+          "book": "Bovada",
           "all_books": {
-            "DraftKings": -142,
+            "DraftKings": -148,
             "BetOnline.ag": -150,
             "BetRivers": -155,
             "FanDuel": -154,
@@ -449,7 +449,7 @@
           "odds": 128,
           "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": 120,
+            "DraftKings": 124,
             "BetOnline.ag": 128,
             "BetRivers": 123,
             "FanDuel": 120,
