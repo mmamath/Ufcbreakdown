@@ -1,8 +1,52 @@
 {
-  "updated_at": "2026-12-09T00:56:12.052157+00:00",
-  "credits_remaining": "463",
-  "bout_count": 41,
+  "updated_at": "2026-12-09T02:57:12.859951+00:00",
+  "credits_remaining": "462",
+  "bout_count": 43,
   "bouts": [
+    {
+      "id": "a749b8e396e6b32c84358e66a34266d9",
+      "commence_time": "2026-12-12T05:00:00Z",
+      "home": "Juliet Ukah",
+      "away": "Benita van Rooij",
+      "best": {
+        "Juliet Ukah": {
+          "odds": -150,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -150
+          }
+        },
+        "Benita van Rooij": {
+          "odds": 130,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 130
+          }
+        }
+      }
+    },
+    {
+      "id": "2689887a46c7f3112bbd1a5abc34b973",
+      "commence_time": "2026-12-12T05:00:00Z",
+      "home": "Dwight Joseph",
+      "away": "Raphael Uchegbu",
+      "best": {
+        "Dwight Joseph": {
+          "odds": -105,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -105
+          }
+        },
+        "Raphael Uchegbu": {
+          "odds": -115,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -115
+          }
+        }
+      }
+    },
     {
       "id": "2ec97c76610330b584459c0ae2a87b1f",
       "commence_time": "2026-12-12T22:15:00Z",
@@ -272,18 +316,18 @@
             "BetOnline.ag": -800,
             "BetRivers": -1000,
             "FanDuel": -1000,
-            "Bovada": -950,
+            "Bovada": -850,
             "DraftKings": -850
           }
         },
         "Christopher Ewert": {
-          "odds": 625,
-          "book": "Bovada",
+          "odds": 600,
+          "book": "BetRivers",
           "all_books": {
             "BetOnline.ag": 568,
             "BetRivers": 600,
             "FanDuel": 560,
-            "Bovada": 625,
+            "Bovada": 575,
             "DraftKings": 575
           }
         }
