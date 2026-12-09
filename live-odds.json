@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T18:50:27.775222+00:00",
-  "credits_remaining": "454",
+  "updated_at": "2026-12-09T20:58:18.513759+00:00",
+  "credits_remaining": "453",
   "bout_count": 43,
   "bouts": [
     {
@@ -154,10 +154,10 @@
           "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 137,
-            "DraftKings": 142,
+            "DraftKings": 136,
             "BetMGM": 145,
             "FanDuel": 132,
-            "Bovada": 142,
+            "Bovada": 138,
             "BetRivers": 125
           }
         },
@@ -166,10 +166,10 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -157,
-            "DraftKings": -170,
+            "DraftKings": -162,
             "BetMGM": -180,
             "FanDuel": -170,
-            "Bovada": -168,
+            "Bovada": -163,
             "BetRivers": -157
           }
         }
