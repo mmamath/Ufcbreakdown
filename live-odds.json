@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09T22:57:47.567551+00:00",
-  "credits_remaining": "452",
+  "updated_at": "2026-12-10T01:11:49.817036+00:00",
+  "credits_remaining": "451",
   "bout_count": 43,
   "bouts": [
     {
@@ -58,7 +58,7 @@
           "book": "Bovada",
           "all_books": {
             "BetOnline.ag": -210,
-            "DraftKings": -218,
+            "DraftKings": -225,
             "BetMGM": -210,
             "FanDuel": -230,
             "Bovada": -205,
@@ -66,11 +66,11 @@
           }
         },
         "Nilson Rojas": {
-          "odds": 180,
+          "odds": 185,
           "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": 177,
-            "DraftKings": 180,
+            "DraftKings": 185,
             "BetMGM": 170,
             "FanDuel": 176,
             "Bovada": 173,
@@ -183,13 +183,13 @@
       "best": {
         "Chris Padilla": {
           "odds": -180,
-          "book": "BetOnline.ag",
+          "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": -180,
+            "BetOnline.ag": -181,
             "BetRivers": -186,
             "DraftKings": -185,
             "BetMGM": -180,
-            "FanDuel": -200,
+            "FanDuel": -194,
             "Bovada": -180
           }
         },
@@ -197,11 +197,11 @@
           "odds": 155,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": 153,
+            "BetOnline.ag": 154,
             "BetRivers": 150,
             "DraftKings": 154,
             "BetMGM": 145,
-            "FanDuel": 154,
+            "FanDuel": 150,
             "Bovada": 155
           }
         }
@@ -214,15 +214,15 @@
       "away": "Cody Haddon",
       "best": {
         "Chris Gutierrez": {
-          "odds": 275,
-          "book": "BetMGM",
+          "odds": 280,
+          "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": 269,
             "BetRivers": 255,
-            "DraftKings": 270,
+            "DraftKings": 280,
             "BetMGM": 275,
-            "FanDuel": 260,
-            "Bovada": 270
+            "FanDuel": 255,
+            "Bovada": 275
           }
         },
         "Cody Haddon": {
@@ -231,10 +231,10 @@
           "all_books": {
             "BetOnline.ag": -330,
             "BetRivers": -335,
-            "DraftKings": -340,
+            "DraftKings": -355,
             "BetMGM": -350,
-            "FanDuel": -360,
-            "Bovada": -330
+            "FanDuel": -350,
+            "Bovada": -340
           }
         }
       }
