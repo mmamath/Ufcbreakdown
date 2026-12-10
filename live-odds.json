@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-10T19:02:47.491220+00:00",
-  "credits_remaining": "442",
+  "updated_at": "2026-12-10T20:59:44.436044+00:00",
+  "credits_remaining": "441",
   "bout_count": 48,
   "bouts": [
     {
@@ -32,11 +32,11 @@
       "away": "Raphael Uchegbu",
       "best": {
         "Dwight Joseph": {
-          "odds": -115,
-          "book": "BetOnline.ag",
+          "odds": -114,
+          "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": -115,
-            "FanDuel": -118
+            "FanDuel": -114
           }
         },
         "Raphael Uchegbu": {
@@ -44,7 +44,7 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -105,
-            "FanDuel": -108
+            "FanDuel": -105
           }
         }
       }
@@ -95,7 +95,7 @@
           "book": "Bovada",
           "all_books": {
             "BetOnline.ag": -210,
-            "DraftKings": -225,
+            "DraftKings": -218,
             "BetMGM": -220,
             "FanDuel": -230,
             "Bovada": -205,
@@ -103,11 +103,11 @@
           }
         },
         "Nilson Rojas": {
-          "odds": 185,
+          "odds": 180,
           "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": 177,
-            "DraftKings": 185,
+            "DraftKings": 180,
             "BetMGM": 180,
             "FanDuel": 176,
             "Bovada": 173,
@@ -155,26 +155,26 @@
       "away": "John Yannis",
       "best": {
         "Malcolm Wellmaker": {
-          "odds": -155,
+          "odds": -160,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": -162,
+            "BetOnline.ag": -170,
             "BetRivers": -162,
             "FanDuel": -170,
-            "Bovada": -155,
-            "DraftKings": -155,
+            "Bovada": -160,
+            "DraftKings": -162,
             "BetMGM": -165
           }
         },
         "John Yannis": {
-          "odds": 138,
+          "odds": 145,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 138,
+            "BetOnline.ag": 145,
             "BetRivers": 130,
             "FanDuel": 132,
-            "Bovada": 133,
-            "DraftKings": 130,
+            "Bovada": 135,
+            "DraftKings": 136,
             "BetMGM": 135
           }
         }
@@ -190,7 +190,7 @@
           "odds": 145,
           "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": 140,
+            "BetOnline.ag": 135,
             "DraftKings": 136,
             "BetMGM": 145,
             "FanDuel": 132,
@@ -199,10 +199,10 @@
           }
         },
         "Michelle Montague": {
-          "odds": -157,
-          "book": "BetRivers",
+          "odds": -155,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -160,
+            "BetOnline.ag": -155,
             "DraftKings": -162,
             "BetMGM": -180,
             "FanDuel": -170,
@@ -315,11 +315,11 @@
       "away": "Ethyn Ewing",
       "best": {
         "Kyler Phillips": {
-          "odds": 235,
+          "odds": 233,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 235,
-            "DraftKings": 225,
+            "BetOnline.ag": 233,
+            "DraftKings": 230,
             "BetRivers": 215,
             "FanDuel": 215,
             "BetMGM": 230,
@@ -328,10 +328,10 @@
         },
         "Ethyn Ewing": {
           "odds": -278,
-          "book": "DraftKings",
+          "book": "BetRivers",
           "all_books": {
-            "BetOnline.ag": -285,
-            "DraftKings": -278,
+            "BetOnline.ag": -282,
+            "DraftKings": -285,
             "BetRivers": -278,
             "FanDuel": -290,
             "BetMGM": -295,
