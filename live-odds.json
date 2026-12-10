@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-10T15:32:18.397946+00:00",
-  "credits_remaining": "444",
+  "updated_at": "2026-12-10T17:19:51.170891+00:00",
+  "credits_remaining": "443",
   "bout_count": 43,
   "bouts": [
     {
@@ -155,23 +155,23 @@
           "odds": 145,
           "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": 137,
+            "BetOnline.ag": 140,
             "DraftKings": 136,
             "BetMGM": 145,
             "FanDuel": 132,
-            "Bovada": 140,
+            "Bovada": 138,
             "BetRivers": 125
           }
         },
         "Michelle Montague": {
           "odds": -157,
-          "book": "BetOnline.ag",
+          "book": "BetRivers",
           "all_books": {
-            "BetOnline.ag": -157,
+            "BetOnline.ag": -160,
             "DraftKings": -162,
             "BetMGM": -180,
             "FanDuel": -170,
-            "Bovada": -165,
+            "Bovada": -163,
             "BetRivers": -157
           }
         }
@@ -184,27 +184,27 @@
       "away": "Chase Hooper",
       "best": {
         "Chris Padilla": {
-          "odds": -177,
-          "book": "Bovada",
+          "odds": -180,
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": -182,
             "BetRivers": -186,
             "DraftKings": -185,
             "BetMGM": -180,
             "FanDuel": -194,
-            "Bovada": -177
+            "Bovada": -180
           }
         },
         "Chase Hooper": {
-          "odds": 154,
-          "book": "BetOnline.ag",
+          "odds": 155,
+          "book": "Bovada",
           "all_books": {
             "BetOnline.ag": 154,
             "BetRivers": 150,
             "DraftKings": 154,
             "BetMGM": 145,
             "FanDuel": 150,
-            "Bovada": 153
+            "Bovada": 155
           }
         }
       }
@@ -249,10 +249,10 @@
       "best": {
         "Quentin Pasley": {
           "odds": -345,
-          "book": "BetRivers",
+          "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": -350,
-            "DraftKings": -355,
+            "DraftKings": -345,
             "BetMGM": -375,
             "FanDuel": -370,
             "Bovada": -350,
@@ -264,7 +264,7 @@
           "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 284,
-            "DraftKings": 280,
+            "DraftKings": 275,
             "BetMGM": 300,
             "FanDuel": 265,
             "Bovada": 280,
@@ -319,7 +319,7 @@
             "BetRivers": -1430,
             "FanDuel": -1000,
             "Bovada": -1200,
-            "DraftKings": -1450
+            "DraftKings": -1350
           }
         },
         "Christopher Ewert": {
@@ -330,7 +330,7 @@
             "BetRivers": 750,
             "FanDuel": 560,
             "Bovada": 750,
-            "DraftKings": 850
+            "DraftKings": 800
           }
         }
       }
