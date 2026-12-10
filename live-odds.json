@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-10T07:33:53.243055+00:00",
-  "credits_remaining": "448",
+  "updated_at": "2026-12-10T09:54:06.125907+00:00",
+  "credits_remaining": "447",
   "bout_count": 43,
   "bouts": [
     {
@@ -10,17 +10,17 @@
       "away": "Benita van Rooij",
       "best": {
         "Juliet Ukah": {
-          "odds": -140,
+          "odds": -125,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -140
+            "BetOnline.ag": -125
           }
         },
         "Benita van Rooij": {
-          "odds": 120,
+          "odds": 105,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 120
+            "BetOnline.ag": 105
           }
         }
       }
@@ -119,9 +119,9 @@
       "best": {
         "Malcolm Wellmaker": {
           "odds": -150,
-          "book": "BetOnline.ag",
+          "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": -150,
+            "BetOnline.ag": -157,
             "BetRivers": -157,
             "FanDuel": -170,
             "Bovada": -155,
@@ -133,7 +133,7 @@
           "odds": 136,
           "book": "DraftKings",
           "all_books": {
-            "BetOnline.ag": 128,
+            "BetOnline.ag": 134,
             "BetRivers": 125,
             "FanDuel": 132,
             "Bovada": 133,
@@ -154,22 +154,22 @@
           "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 137,
-            "DraftKings": 130,
+            "DraftKings": 142,
             "BetMGM": 145,
             "FanDuel": 132,
-            "Bovada": 135,
+            "Bovada": 140,
             "BetRivers": 125
           }
         },
         "Michelle Montague": {
-          "odds": -155,
-          "book": "DraftKings",
+          "odds": -157,
+          "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -157,
-            "DraftKings": -155,
+            "DraftKings": -170,
             "BetMGM": -180,
             "FanDuel": -170,
-            "Bovada": -160,
+            "Bovada": -165,
             "BetRivers": -157
           }
         }
