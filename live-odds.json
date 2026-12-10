@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-10T01:11:49.817036+00:00",
-  "credits_remaining": "451",
+  "updated_at": "2026-12-10T03:31:48.879441+00:00",
+  "credits_remaining": "450",
   "bout_count": 43,
   "bouts": [
     {
@@ -154,22 +154,22 @@
           "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 137,
-            "DraftKings": 136,
+            "DraftKings": 130,
             "BetMGM": 145,
             "FanDuel": 132,
-            "Bovada": 138,
+            "Bovada": 135,
             "BetRivers": 125
           }
         },
         "Michelle Montague": {
-          "odds": -157,
-          "book": "BetOnline.ag",
+          "odds": -155,
+          "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": -157,
-            "DraftKings": -162,
+            "DraftKings": -155,
             "BetMGM": -180,
             "FanDuel": -170,
-            "Bovada": -163,
+            "Bovada": -160,
             "BetRivers": -157
           }
         }
