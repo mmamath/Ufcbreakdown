@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-10T05:32:33.202366+00:00",
-  "credits_remaining": "449",
+  "updated_at": "2026-12-10T07:33:53.243055+00:00",
+  "credits_remaining": "448",
   "bout_count": 43,
   "bouts": [
     {
@@ -404,25 +404,25 @@
       "away": "Alex Pereira",
       "best": {
         "Sergey Pavlovich": {
-          "odds": -176,
-          "book": "BetOnline.ag",
+          "odds": -175,
+          "book": "Bovada",
           "all_books": {
-            "DraftKings": -192,
+            "DraftKings": -185,
             "BetOnline.ag": -176,
             "FanDuel": -194,
             "BetRivers": -186,
-            "Bovada": -177
+            "Bovada": -175
           }
         },
         "Alex Pereira": {
-          "odds": 160,
+          "odds": 154,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": 160,
+            "DraftKings": 154,
             "BetOnline.ag": 149,
             "FanDuel": 150,
             "BetRivers": 148,
-            "Bovada": 153
+            "Bovada": 150
           }
         }
       }
