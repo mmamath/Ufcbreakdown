@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-11T11:22:47.760992+00:00",
-  "credits_remaining": "434",
+  "updated_at": "2026-12-11T13:11:53.979154+00:00",
+  "credits_remaining": "433",
   "bout_count": 48,
   "bouts": [
     {
@@ -130,7 +130,7 @@
             "BetMGM": 200,
             "Bovada": 215,
             "BetRivers": 205,
-            "FanDuel": 205,
+            "FanDuel": 210,
             "DraftKings": 225
           }
         },
@@ -142,7 +142,7 @@
             "BetMGM": -250,
             "Bovada": -260,
             "BetRivers": -265,
-            "FanDuel": -260,
+            "FanDuel": -265,
             "DraftKings": -278
           }
         }
@@ -350,7 +350,7 @@
           "odds": -900,
           "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": -1400,
+            "BetOnline.ag": -1300,
             "BetRivers": -1430,
             "FanDuel": -900,
             "Bovada": -1200,
@@ -358,10 +358,10 @@
           }
         },
         "Christopher Ewert": {
-          "odds": 851,
+          "odds": 810,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 851,
+            "BetOnline.ag": 810,
             "BetRivers": 750,
             "FanDuel": 570,
             "Bovada": 750,
