@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-11T05:25:16.681336+00:00",
-  "credits_remaining": "437",
+  "updated_at": "2026-12-11T07:28:02.643079+00:00",
+  "credits_remaining": "436",
   "bout_count": 48,
   "bouts": [
     {
@@ -307,18 +307,18 @@
             "BetOnline.ag": 233,
             "DraftKings": 230,
             "BetRivers": 215,
-            "FanDuel": 220,
+            "FanDuel": 210,
             "Bovada": 230
           }
         },
         "Ethyn Ewing": {
-          "odds": -278,
-          "book": "BetRivers",
+          "odds": -265,
+          "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": -282,
             "DraftKings": -285,
             "BetRivers": -278,
-            "FanDuel": -280,
+            "FanDuel": -265,
             "Bovada": -280
           }
         }
