@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-11T07:28:02.643079+00:00",
-  "credits_remaining": "436",
+  "updated_at": "2026-12-11T09:38:49.597271+00:00",
+  "credits_remaining": "435",
   "bout_count": 48,
   "bouts": [
     {
@@ -247,18 +247,18 @@
             "BetOnline.ag": 287,
             "BetRivers": 255,
             "DraftKings": 285,
-            "FanDuel": 260,
+            "FanDuel": 245,
             "Bovada": 275
           }
         },
         "Cody Haddon": {
-          "odds": -335,
-          "book": "BetRivers",
+          "odds": -325,
+          "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": -355,
             "BetRivers": -335,
             "DraftKings": -360,
-            "FanDuel": -340,
+            "FanDuel": -325,
             "Bovada": -340
           }
         }
@@ -331,12 +331,12 @@
       "away": "Christopher Ewert",
       "best": {
         "Damian Pinas": {
-          "odds": -950,
+          "odds": -900,
           "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": -1400,
             "BetRivers": -1430,
-            "FanDuel": -950,
+            "FanDuel": -900,
             "Bovada": -1200,
             "DraftKings": -1350
           }
@@ -347,7 +347,7 @@
           "all_books": {
             "BetOnline.ag": 851,
             "BetRivers": 750,
-            "FanDuel": 590,
+            "FanDuel": 570,
             "Bovada": 750,
             "DraftKings": 800
           }
