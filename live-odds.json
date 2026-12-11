@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-11T03:26:47.244137+00:00",
-  "credits_remaining": "438",
+  "updated_at": "2026-12-11T05:25:16.681336+00:00",
+  "credits_remaining": "437",
   "bout_count": 48,
   "bouts": [
     {
@@ -241,12 +241,12 @@
       "away": "Cody Haddon",
       "best": {
         "Chris Gutierrez": {
-          "odds": 280,
-          "book": "DraftKings",
+          "odds": 287,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 276,
+            "BetOnline.ag": 287,
             "BetRivers": 255,
-            "DraftKings": 280,
+            "DraftKings": 285,
             "FanDuel": 260,
             "Bovada": 275
           }
@@ -255,9 +255,9 @@
           "odds": -335,
           "book": "BetRivers",
           "all_books": {
-            "BetOnline.ag": -340,
+            "BetOnline.ag": -355,
             "BetRivers": -335,
-            "DraftKings": -355,
+            "DraftKings": -360,
             "FanDuel": -340,
             "Bovada": -340
           }
@@ -274,7 +274,7 @@
           "odds": -345,
           "book": "DraftKings",
           "all_books": {
-            "BetOnline.ag": -350,
+            "BetOnline.ag": -360,
             "DraftKings": -345,
             "FanDuel": -355,
             "Bovada": -350,
@@ -282,10 +282,10 @@
           }
         },
         "Junior Tafa": {
-          "odds": 284,
+          "odds": 291,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 284,
+            "BetOnline.ag": 291,
             "DraftKings": 275,
             "FanDuel": 270,
             "Bovada": 280,
@@ -334,7 +334,7 @@
           "odds": -950,
           "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": -1500,
+            "BetOnline.ag": -1400,
             "BetRivers": -1430,
             "FanDuel": -950,
             "Bovada": -1200,
@@ -342,10 +342,10 @@
           }
         },
         "Christopher Ewert": {
-          "odds": 891,
+          "odds": 851,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 891,
+            "BetOnline.ag": 851,
             "BetRivers": 750,
             "FanDuel": 590,
             "Bovada": 750,
@@ -425,8 +425,8 @@
           "book": "Bovada",
           "all_books": {
             "DraftKings": -185,
-            "BetOnline.ag": -176,
-            "FanDuel": -194,
+            "BetOnline.ag": -178,
+            "FanDuel": -188,
             "BetRivers": -180,
             "Bovada": -175
           }
@@ -436,8 +436,8 @@
           "book": "DraftKings",
           "all_books": {
             "DraftKings": 154,
-            "BetOnline.ag": 149,
-            "FanDuel": 150,
+            "BetOnline.ag": 151,
+            "FanDuel": 152,
             "BetRivers": 143,
             "Bovada": 150
           }
@@ -451,13 +451,13 @@
       "away": "Diego Lopes",
       "best": {
         "Charles Oliveira": {
-          "odds": -150,
-          "book": "Bovada",
+          "odds": -148,
+          "book": "FanDuel",
           "all_books": {
             "DraftKings": -155,
             "BetOnline.ag": -153,
             "BetRivers": -155,
-            "FanDuel": -154,
+            "FanDuel": -148,
             "Bovada": -150
           }
         },
