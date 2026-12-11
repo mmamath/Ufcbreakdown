@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-11T13:11:53.979154+00:00",
-  "credits_remaining": "433",
+  "updated_at": "2026-12-11T15:23:43.091813+00:00",
+  "credits_remaining": "432",
   "bout_count": 48,
   "bouts": [
     {
@@ -410,9 +410,9 @@
       "best": {
         "Brandon Moreno": {
           "odds": -235,
-          "book": "BetOnline.ag",
+          "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": -235,
+            "BetOnline.ag": -245,
             "DraftKings": -238,
             "BetRivers": -240,
             "FanDuel": -245,
@@ -421,10 +421,10 @@
           }
         },
         "Charles Johnson": {
-          "odds": 200,
-          "book": "BetMGM",
+          "odds": 205,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 197,
+            "BetOnline.ag": 205,
             "DraftKings": 195,
             "BetRivers": 188,
             "FanDuel": 194,
@@ -441,25 +441,25 @@
       "away": "Alex Pereira",
       "best": {
         "Sergey Pavlovich": {
-          "odds": -175,
+          "odds": -172,
           "book": "Bovada",
           "all_books": {
             "DraftKings": -185,
-            "BetOnline.ag": -178,
+            "BetOnline.ag": -185,
             "FanDuel": -188,
             "BetRivers": -180,
-            "Bovada": -175
+            "Bovada": -172
           }
         },
         "Alex Pereira": {
-          "odds": 154,
-          "book": "DraftKings",
+          "odds": 157,
+          "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": 154,
-            "BetOnline.ag": 151,
+            "BetOnline.ag": 157,
             "FanDuel": 152,
             "BetRivers": 143,
-            "Bovada": 150
+            "Bovada": 147
           }
         }
       }
