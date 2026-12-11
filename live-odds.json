@@ -1,8 +1,29 @@
 {
-  "updated_at": "2026-12-11T15:23:43.091813+00:00",
-  "credits_remaining": "432",
-  "bout_count": 48,
+  "updated_at": "2026-12-11T17:12:16.741405+00:00",
+  "credits_remaining": "431",
+  "bout_count": 51,
   "bouts": [
+    {
+      "id": "a068952eaf8ed0850888e353df84cf78",
+      "commence_time": "2026-12-12T14:00:00Z",
+      "home": "Jay Overmeer",
+      "away": "Antonio Krajinovi\u0107",
+      "best": {}
+    },
+    {
+      "id": "c9895a405cb9fc5f98a5234f1cf995db",
+      "commence_time": "2026-12-12T14:00:00Z",
+      "home": "Dmitry Menshikov",
+      "away": "Fikri Sabri",
+      "best": {}
+    },
+    {
+      "id": "44985ed0c3f98971fa196cdf42be051d",
+      "commence_time": "2026-12-12T14:00:00Z",
+      "home": "Mohamed Mezouari",
+      "away": "Nikola Todorovic",
+      "best": {}
+    },
     {
       "id": "1838f435bfb2b179b8bfc3c0f13fd38f",
       "commence_time": "2026-12-12T16:00:00Z",
@@ -350,7 +371,7 @@
           "odds": -900,
           "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": -1300,
+            "BetOnline.ag": -1250,
             "BetRivers": -1430,
             "FanDuel": -900,
             "Bovada": -1200,
@@ -358,10 +379,10 @@
           }
         },
         "Christopher Ewert": {
-          "odds": 810,
-          "book": "BetOnline.ag",
+          "odds": 800,
+          "book": "DraftKings",
           "all_books": {
-            "BetOnline.ag": 810,
+            "BetOnline.ag": 788,
             "BetRivers": 750,
             "FanDuel": 570,
             "Bovada": 750,
