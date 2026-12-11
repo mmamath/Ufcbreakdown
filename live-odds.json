@@ -1,54 +1,8 @@
 {
-  "updated_at": "2026-12-10T23:02:30.565041+00:00",
-  "credits_remaining": "440",
-  "bout_count": 48,
+  "updated_at": "2026-12-11T01:03:10.280275+00:00",
+  "credits_remaining": "439",
+  "bout_count": 46,
   "bouts": [
-    {
-      "id": "a749b8e396e6b32c84358e66a34266d9",
-      "commence_time": "2026-12-12T05:00:00Z",
-      "home": "Juliet Ukah",
-      "away": "Benita van Rooij",
-      "best": {
-        "Juliet Ukah": {
-          "odds": -125,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -125
-          }
-        },
-        "Benita van Rooij": {
-          "odds": 105,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 105
-          }
-        }
-      }
-    },
-    {
-      "id": "2689887a46c7f3112bbd1a5abc34b973",
-      "commence_time": "2026-12-12T05:00:00Z",
-      "home": "Dwight Joseph",
-      "away": "Raphael Uchegbu",
-      "best": {
-        "Dwight Joseph": {
-          "odds": -114,
-          "book": "FanDuel",
-          "all_books": {
-            "BetOnline.ag": -115,
-            "FanDuel": -114
-          }
-        },
-        "Raphael Uchegbu": {
-          "odds": -105,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -105,
-            "FanDuel": -105
-          }
-        }
-      }
-    },
     {
       "id": "1838f435bfb2b179b8bfc3c0f13fd38f",
       "commence_time": "2026-12-12T16:00:00Z",
@@ -186,7 +140,7 @@
           "all_books": {
             "BetOnline.ag": 135,
             "DraftKings": 136,
-            "FanDuel": 132,
+            "FanDuel": 134,
             "Bovada": 138,
             "BetRivers": 125
           }
@@ -197,7 +151,7 @@
           "all_books": {
             "BetOnline.ag": -155,
             "DraftKings": -162,
-            "FanDuel": -170,
+            "FanDuel": -164,
             "Bovada": -163,
             "BetRivers": -157
           }
@@ -247,7 +201,7 @@
             "BetOnline.ag": 276,
             "BetRivers": 255,
             "DraftKings": 280,
-            "FanDuel": 255,
+            "FanDuel": 260,
             "Bovada": 275
           }
         },
@@ -258,7 +212,7 @@
             "BetOnline.ag": -340,
             "BetRivers": -335,
             "DraftKings": -355,
-            "FanDuel": -350,
+            "FanDuel": -340,
             "Bovada": -340
           }
         }
@@ -276,7 +230,7 @@
           "all_books": {
             "BetOnline.ag": -350,
             "DraftKings": -345,
-            "FanDuel": -370,
+            "FanDuel": -355,
             "Bovada": -350,
             "BetRivers": -345
           }
@@ -287,7 +241,7 @@
           "all_books": {
             "BetOnline.ag": 284,
             "DraftKings": 275,
-            "FanDuel": 265,
+            "FanDuel": 270,
             "Bovada": 280,
             "BetRivers": 260
           }
