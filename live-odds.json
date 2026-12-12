@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12T12:55:40.971676+00:00",
-  "credits_remaining": "421",
+  "updated_at": "2026-12-12T14:54:55.152170+00:00",
+  "credits_remaining": "420",
   "bout_count": 52,
   "bouts": [
     {
@@ -59,17 +59,17 @@
       "away": "Benita van Rooij",
       "best": {
         "Juliet Ukah": {
-          "odds": 102,
+          "odds": 115,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 102
+            "BetOnline.ag": 115
           }
         },
         "Benita van Rooij": {
-          "odds": -122,
+          "odds": -135,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -122
+            "BetOnline.ag": -135
           }
         }
       }
@@ -88,10 +88,10 @@
       "away": "Raphael Uchegbu",
       "best": {
         "Dwight Joseph": {
-          "odds": 108,
+          "odds": 120,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 108,
+            "BetOnline.ag": 120,
             "FanDuel": 108
           }
         },
@@ -99,7 +99,7 @@
           "odds": -126,
           "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": -128,
+            "BetOnline.ag": -140,
             "FanDuel": -126
           }
         }
@@ -123,7 +123,7 @@
           "book": "Bovada",
           "all_books": {
             "BetOnline.ag": -210,
-            "DraftKings": -218,
+            "DraftKings": -225,
             "BetMGM": -220,
             "FanDuel": -225,
             "Bovada": -205,
@@ -135,7 +135,7 @@
           "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": 177,
-            "DraftKings": 180,
+            "DraftKings": 185,
             "BetMGM": 180,
             "FanDuel": 188,
             "Bovada": 173,
@@ -251,7 +251,7 @@
           "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": -360,
-            "DraftKings": -345,
+            "DraftKings": -360,
             "BetMGM": -375,
             "FanDuel": -335,
             "Bovada": -350,
@@ -263,7 +263,7 @@
           "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 291,
-            "DraftKings": 275,
+            "DraftKings": 285,
             "BetMGM": 300,
             "FanDuel": 270,
             "Bovada": 280,
@@ -279,12 +279,12 @@
       "away": "Cody Haddon",
       "best": {
         "Chris Gutierrez": {
-          "odds": 295,
+          "odds": 310,
           "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": 287,
             "BetRivers": 275,
-            "DraftKings": 295,
+            "DraftKings": 310,
             "BetMGM": 275,
             "FanDuel": 295,
             "Bovada": 280
@@ -296,7 +296,7 @@
           "all_books": {
             "BetOnline.ag": -355,
             "BetRivers": -375,
-            "DraftKings": -375,
+            "DraftKings": -395,
             "BetMGM": -350,
             "FanDuel": -370,
             "Bovada": -350
@@ -311,27 +311,27 @@
       "away": "Chase Hooper",
       "best": {
         "Chris Padilla": {
-          "odds": -177,
-          "book": "Bovada",
+          "odds": -175,
+          "book": "DraftKings",
           "all_books": {
-            "BetOnline.ag": -182,
+            "BetOnline.ag": -180,
             "BetRivers": -186,
-            "DraftKings": -185,
+            "DraftKings": -175,
             "BetMGM": -180,
             "FanDuel": -180,
-            "Bovada": -177
+            "Bovada": -175
           }
         },
         "Chase Hooper": {
-          "odds": 154,
+          "odds": 153,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 154,
+            "BetOnline.ag": 153,
             "BetRivers": 150,
-            "DraftKings": 154,
+            "DraftKings": 145,
             "BetMGM": 145,
             "FanDuel": 152,
-            "Bovada": 153
+            "Bovada": 150
           }
         }
       }
@@ -382,7 +382,7 @@
             "BetRivers": -1430,
             "FanDuel": -900,
             "Bovada": -1100,
-            "DraftKings": -1200
+            "DraftKings": -1000
           }
         },
         "Christopher Ewert": {
@@ -393,7 +393,7 @@
             "BetRivers": 750,
             "FanDuel": 610,
             "Bovada": 700,
-            "DraftKings": 750
+            "DraftKings": 650
           }
         }
       }
@@ -405,14 +405,14 @@
       "away": "Jared Gordon",
       "best": {
         "King Green": {
-          "odds": -225,
-          "book": "FanDuel",
+          "odds": -221,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -230,
+            "BetOnline.ag": -221,
             "BetRivers": -240,
             "FanDuel": -225,
             "Bovada": -235,
-            "DraftKings": -230,
+            "DraftKings": -225,
             "BetMGM": -250
           }
         },
@@ -420,11 +420,11 @@
           "odds": 200,
           "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": 193,
+            "BetOnline.ag": 186,
             "BetRivers": 188,
             "FanDuel": 188,
             "Bovada": 195,
-            "DraftKings": 190,
+            "DraftKings": 185,
             "BetMGM": 200
           }
         }
@@ -469,25 +469,25 @@
       "away": "Alex Pereira",
       "best": {
         "Sergey Pavlovich": {
-          "odds": -175,
+          "odds": -172,
           "book": "Bovada",
           "all_books": {
-            "DraftKings": -185,
-            "BetOnline.ag": -179,
+            "DraftKings": -180,
+            "BetOnline.ag": -177,
             "FanDuel": -184,
             "BetRivers": -180,
-            "Bovada": -175
+            "Bovada": -172
           }
         },
         "Alex Pereira": {
           "odds": 154,
-          "book": "DraftKings",
+          "book": "FanDuel",
           "all_books": {
-            "DraftKings": 154,
-            "BetOnline.ag": 152,
+            "DraftKings": 150,
+            "BetOnline.ag": 150,
             "FanDuel": 154,
             "BetRivers": 143,
-            "Bovada": 150
+            "Bovada": 147
           }
         }
       }
