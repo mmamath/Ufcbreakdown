@@ -1,75 +1,8 @@
 {
-  "updated_at": "2026-12-12T18:53:05.588062+00:00",
-  "credits_remaining": "418",
-  "bout_count": 47,
+  "updated_at": "2026-12-12T20:53:17.926607+00:00",
+  "credits_remaining": "417",
+  "bout_count": 42,
   "bouts": [
-    {
-      "id": "1838f435bfb2b179b8bfc3c0f13fd38f",
-      "commence_time": "2026-12-12T19:00:00Z",
-      "home": "Bahram Rajabzadeh",
-      "away": "Sina Karimian",
-      "best": {}
-    },
-    {
-      "id": "cabdad06dda07ae1bf8c45d4fb989ca9",
-      "commence_time": "2026-12-12T19:15:00Z",
-      "home": "Donovan Wisse",
-      "away": "Stefan Latescu",
-      "best": {}
-    },
-    {
-      "id": "a749b8e396e6b32c84358e66a34266d9",
-      "commence_time": "2026-12-12T19:55:00Z",
-      "home": "Juliet Ukah",
-      "away": "Benita van Rooij",
-      "best": {
-        "Juliet Ukah": {
-          "odds": 108,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 108
-          }
-        },
-        "Benita van Rooij": {
-          "odds": -128,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -128
-          }
-        }
-      }
-    },
-    {
-      "id": "14983d4ce5decfe23e67736d761333c8",
-      "commence_time": "2026-12-12T20:00:00Z",
-      "home": "Mohamed Touchassie",
-      "away": "Tarik Khbabez",
-      "best": {}
-    },
-    {
-      "id": "2689887a46c7f3112bbd1a5abc34b973",
-      "commence_time": "2026-12-12T20:20:00Z",
-      "home": "Dwight Joseph",
-      "away": "Raphael Uchegbu",
-      "best": {
-        "Dwight Joseph": {
-          "odds": 157,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 157,
-            "FanDuel": 152
-          }
-        },
-        "Raphael Uchegbu": {
-          "odds": -180,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -180,
-            "FanDuel": -180
-          }
-        }
-      }
-    },
     {
       "id": "2744b539ea637c4b0e1b52a9d95fabe5",
       "commence_time": "2026-12-12T21:00:00Z",
@@ -183,7 +116,7 @@
           "odds": 145,
           "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": 142,
+            "BetOnline.ag": 140,
             "DraftKings": 136,
             "BetMGM": 145,
             "FanDuel": 136,
@@ -195,7 +128,7 @@
           "odds": -157,
           "book": "BetRivers",
           "all_books": {
-            "BetOnline.ag": -162,
+            "BetOnline.ag": -160,
             "DraftKings": -162,
             "BetMGM": -180,
             "FanDuel": -162,
@@ -252,19 +185,19 @@
             "DraftKings": 310,
             "BetMGM": 310,
             "FanDuel": 295,
-            "Bovada": 295
+            "Bovada": 300
           }
         },
         "Cody Haddon": {
-          "odds": -370,
-          "book": "FanDuel",
+          "odds": -375,
+          "book": "BetRivers",
           "all_books": {
             "BetOnline.ag": -400,
             "BetRivers": -375,
             "DraftKings": -395,
             "BetMGM": -400,
-            "FanDuel": -370,
-            "Bovada": -370
+            "FanDuel": -375,
+            "Bovada": -380
           }
         }
       }
@@ -276,15 +209,15 @@
       "away": "Chase Hooper",
       "best": {
         "Chris Padilla": {
-          "odds": -175,
-          "book": "DraftKings",
+          "odds": -172,
+          "book": "Bovada",
           "all_books": {
             "BetOnline.ag": -180,
             "BetRivers": -186,
             "DraftKings": -175,
             "BetMGM": -180,
             "FanDuel": -180,
-            "Bovada": -175
+            "Bovada": -172
           }
         },
         "Chase Hooper": {
@@ -296,7 +229,7 @@
             "DraftKings": 145,
             "BetMGM": 145,
             "FanDuel": 152,
-            "Bovada": 150
+            "Bovada": 147
           }
         }
       }
@@ -308,13 +241,13 @@
       "away": "Ethyn Ewing",
       "best": {
         "Kyler Phillips": {
-          "odds": 235,
-          "book": "FanDuel",
+          "odds": 230,
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 198,
             "DraftKings": 210,
             "BetRivers": 215,
-            "FanDuel": 235,
+            "FanDuel": 220,
             "BetMGM": 230,
             "Bovada": 230
           }
@@ -326,7 +259,7 @@
             "BetOnline.ag": -236,
             "DraftKings": -258,
             "BetRivers": -278,
-            "FanDuel": -290,
+            "FanDuel": -270,
             "BetMGM": -295,
             "Bovada": -280
           }
@@ -343,7 +276,7 @@
           "odds": -900,
           "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": -1250,
+            "BetOnline.ag": -1100,
             "BetRivers": -1430,
             "FanDuel": -900,
             "Bovada": -1000,
@@ -351,10 +284,10 @@
           }
         },
         "Christopher Ewert": {
-          "odds": 788,
-          "book": "BetOnline.ag",
+          "odds": 750,
+          "book": "BetRivers",
           "all_books": {
-            "BetOnline.ag": 788,
+            "BetOnline.ag": 720,
             "BetRivers": 750,
             "FanDuel": 610,
             "Bovada": 650,
@@ -402,27 +335,27 @@
       "away": "Charles Johnson",
       "best": {
         "Brandon Moreno": {
-          "odds": -235,
+          "odds": -245,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": -245,
-            "DraftKings": -245,
+            "BetOnline.ag": -260,
+            "DraftKings": -258,
             "BetRivers": -265,
             "FanDuel": -250,
             "BetMGM": -250,
-            "Bovada": -235
+            "Bovada": -245
           }
         },
         "Charles Johnson": {
-          "odds": 205,
+          "odds": 216,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 205,
-            "DraftKings": 200,
+            "BetOnline.ag": 216,
+            "DraftKings": 210,
             "BetRivers": 205,
             "FanDuel": 205,
             "BetMGM": 200,
-            "Bovada": 195
+            "Bovada": 205
           }
         }
       }
@@ -434,25 +367,25 @@
       "away": "Alex Pereira",
       "best": {
         "Sergey Pavlovich": {
-          "odds": -170,
-          "book": "Bovada",
+          "odds": -166,
+          "book": "FanDuel",
           "all_books": {
-            "DraftKings": -175,
+            "DraftKings": -180,
             "BetOnline.ag": -177,
-            "FanDuel": -180,
+            "FanDuel": -166,
             "BetRivers": -180,
-            "Bovada": -170
+            "Bovada": -172
           }
         },
         "Alex Pereira": {
-          "odds": 152,
-          "book": "FanDuel",
+          "odds": 150,
+          "book": "DraftKings",
           "all_books": {
-            "DraftKings": 145,
+            "DraftKings": 150,
             "BetOnline.ag": 150,
-            "FanDuel": 152,
+            "FanDuel": 140,
             "BetRivers": 143,
-            "Bovada": 145
+            "Bovada": 147
           }
         }
       }
@@ -464,13 +397,13 @@
       "away": "Diego Lopes",
       "best": {
         "Charles Oliveira": {
-          "odds": -148,
-          "book": "FanDuel",
+          "odds": -155,
+          "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": -162,
             "BetOnline.ag": -155,
             "BetRivers": -155,
-            "FanDuel": -148,
+            "FanDuel": -162,
             "BetMGM": -165,
             "Bovada": -155
           }
@@ -482,7 +415,7 @@
             "DraftKings": 136,
             "BetOnline.ag": 132,
             "BetRivers": 123,
-            "FanDuel": 126,
+            "FanDuel": 136,
             "BetMGM": 135,
             "Bovada": 133
           }
