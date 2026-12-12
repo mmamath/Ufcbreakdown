@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12T03:15:58.750512+00:00",
-  "credits_remaining": "426",
+  "updated_at": "2026-12-12T05:09:27.462619+00:00",
+  "credits_remaining": "425",
   "bout_count": 51,
   "bouts": [
     {
@@ -176,14 +176,14 @@
       "away": "John Yannis",
       "best": {
         "Malcolm Wellmaker": {
-          "odds": -160,
-          "book": "Bovada",
+          "odds": -155,
+          "book": "DraftKings",
           "all_books": {
             "BetOnline.ag": -165,
             "BetRivers": -162,
             "FanDuel": -162,
             "Bovada": -160,
-            "DraftKings": -162,
+            "DraftKings": -155,
             "BetMGM": -165
           }
         },
@@ -195,7 +195,7 @@
             "BetRivers": 130,
             "FanDuel": 136,
             "Bovada": 135,
-            "DraftKings": 136,
+            "DraftKings": 130,
             "BetMGM": 135
           }
         }
@@ -398,12 +398,12 @@
       "away": "Jared Gordon",
       "best": {
         "King Green": {
-          "odds": -230,
-          "book": "DraftKings",
+          "odds": -225,
+          "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": -235,
             "BetRivers": -240,
-            "FanDuel": -245,
+            "FanDuel": -225,
             "Bovada": -235,
             "DraftKings": -230,
             "BetMGM": -250
@@ -411,11 +411,11 @@
         },
         "Jared Gordon": {
           "odds": 200,
-          "book": "FanDuel",
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 197,
             "BetRivers": 188,
-            "FanDuel": 200,
+            "FanDuel": 188,
             "Bovada": 195,
             "DraftKings": 190,
             "BetMGM": 200
@@ -467,7 +467,7 @@
           "all_books": {
             "DraftKings": -185,
             "BetOnline.ag": -179,
-            "FanDuel": -188,
+            "FanDuel": -184,
             "BetRivers": -180,
             "Bovada": -175
           }
@@ -478,7 +478,7 @@
           "all_books": {
             "DraftKings": 154,
             "BetOnline.ag": 152,
-            "FanDuel": 152,
+            "FanDuel": 154,
             "BetRivers": 143,
             "Bovada": 150
           }
@@ -492,15 +492,15 @@
       "away": "Diego Lopes",
       "best": {
         "Charles Oliveira": {
-          "odds": -148,
+          "odds": -144,
           "book": "FanDuel",
           "all_books": {
             "DraftKings": -155,
             "BetOnline.ag": -155,
             "BetRivers": -155,
-            "FanDuel": -148,
+            "FanDuel": -144,
             "BetMGM": -160,
-            "Bovada": -150
+            "Bovada": -155
           }
         },
         "Diego Lopes": {
@@ -510,9 +510,9 @@
             "DraftKings": 130,
             "BetOnline.ag": 132,
             "BetRivers": 123,
-            "FanDuel": 120,
+            "FanDuel": 122,
             "BetMGM": 135,
-            "Bovada": 130
+            "Bovada": 133
           }
         }
       }
