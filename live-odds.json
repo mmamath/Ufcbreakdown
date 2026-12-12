@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12T10:52:46.419921+00:00",
-  "credits_remaining": "422",
+  "updated_at": "2026-12-12T12:55:40.971676+00:00",
+  "credits_remaining": "421",
   "bout_count": 52,
   "bouts": [
     {
@@ -157,21 +157,21 @@
             "BetOnline.ag": 247,
             "BetMGM": 240,
             "Bovada": 230,
-            "BetRivers": 205,
+            "BetRivers": 240,
             "FanDuel": 235,
-            "DraftKings": 230
+            "DraftKings": 235
           }
         },
         "Shanelle Dyer": {
-          "odds": -265,
-          "book": "BetRivers",
+          "odds": -280,
+          "book": "Bovada",
           "all_books": {
             "BetOnline.ag": -300,
             "BetMGM": -300,
             "Bovada": -280,
-            "BetRivers": -265,
+            "BetRivers": -315,
             "FanDuel": -290,
-            "DraftKings": -285
+            "DraftKings": -290
           }
         }
       }
@@ -316,7 +316,7 @@
           "all_books": {
             "BetOnline.ag": -182,
             "BetRivers": -186,
-            "DraftKings": -180,
+            "DraftKings": -185,
             "BetMGM": -180,
             "FanDuel": -180,
             "Bovada": -177
@@ -328,7 +328,7 @@
           "all_books": {
             "BetOnline.ag": 154,
             "BetRivers": 150,
-            "DraftKings": 150,
+            "DraftKings": 154,
             "BetMGM": 145,
             "FanDuel": 152,
             "Bovada": 153
