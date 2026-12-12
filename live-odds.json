@@ -1,13 +1,20 @@
 {
-  "updated_at": "2026-12-12T05:09:27.462619+00:00",
-  "credits_remaining": "425",
-  "bout_count": 51,
+  "updated_at": "2026-12-12T07:09:38.334524+00:00",
+  "credits_remaining": "424",
+  "bout_count": 52,
   "bouts": [
     {
       "id": "a068952eaf8ed0850888e353df84cf78",
       "commence_time": "2026-12-12T14:00:00Z",
       "home": "Jay Overmeer",
       "away": "Antonio Krajinovi\u0107",
+      "best": {}
+    },
+    {
+      "id": "db5a142d2ae9318e54d15f9ca5584ff6",
+      "commence_time": "2026-12-12T14:00:00Z",
+      "home": "Teodor Hristov",
+      "away": "Anwar Ouled-Chaib",
       "best": {}
     },
     {
@@ -492,13 +499,13 @@
       "away": "Diego Lopes",
       "best": {
         "Charles Oliveira": {
-          "odds": -144,
+          "odds": -148,
           "book": "FanDuel",
           "all_books": {
             "DraftKings": -155,
             "BetOnline.ag": -155,
             "BetRivers": -155,
-            "FanDuel": -144,
+            "FanDuel": -148,
             "BetMGM": -160,
             "Bovada": -155
           }
@@ -510,7 +517,7 @@
             "DraftKings": 130,
             "BetOnline.ag": 132,
             "BetRivers": 123,
-            "FanDuel": 122,
+            "FanDuel": 126,
             "BetMGM": 135,
             "Bovada": 133
           }
