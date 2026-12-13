@@ -249,6 +249,49 @@
       </div>
     </div>
   </section>
+  <!-- LIVE FIGHT NIGHT AUTO-GRADER BANNER (Auto-polls ESPN UFC Live Feed every 45s) -->
+  <section id="live-fightnight-banner" class="rounded-2xl border border-emerald-500/40 bg-gradient-to-br from-[#132024] via-[#171321] to-[#1D1430] p-4 sm:p-5 shadow-xl space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-mono text-[11px] font-bold">
+          <span id="live-pulse-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          LIVE AUTO-GRADER
+        </span>
+        <h2 class="text-base sm:text-lg font-black text-[#F5F3F8]">UFC 335 Fight Night Scoreboard</h2>
+        <span id="live-feed-status" class="text-[11px] font-mono text-[#AAA3B5]">Syncing live ESPN UFC feed...</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-jump-graded" onclick="filterRiyadhRadar('GRADED'); document.getElementById('riyadh-doha-cards')?.scrollIntoView({behavior:'smooth'});" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold transition">View Graded Fights ↓</button>
+        <button type="button" id="btn-live-refresh" onclick="window.refreshLiveFightResults(true)" class="px-3 py-1.5 rounded-lg bg-[#211735] hover:bg-[#2F214C] border border-[#332941] text-[#F5F3F8] text-xs font-mono font-bold transition">↻ Refresh Live</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-center">
+      <div class="rounded-xl bg-[#100D19]/90 border border-[#332941] p-3">
+        <div class="text-[10px] font-mono uppercase tracking-wider text-[#AAA3B5]">Model Picks (Live)</div>
+        <div id="live-kpi-picks" class="text-xl font-black font-mono text-[#F5F3F8] mt-0.5">--</div>
+        <div id="live-kpi-picks-sub" class="text-[11px] text-[#AAA3B5] mt-0.5">Waiting on live feed</div>
+      </div>
+      <div class="rounded-xl bg-[#100D19]/90 border border-[#332941] p-3">
+        <div class="text-[10px] font-mono uppercase tracking-wider text-[#AAA3B5]">56%+ Confident</div>
+        <div id="live-kpi-conf" class="text-xl font-black font-mono text-[#A78BFA] mt-0.5">--</div>
+        <div id="live-kpi-conf-sub" class="text-[11px] text-[#AAA3B5] mt-0.5">Graded Road to 100</div>
+      </div>
+      <div class="rounded-xl bg-[#100D19]/90 border border-emerald-500/35 p-3">
+        <div class="text-[10px] font-mono uppercase tracking-wider text-emerald-300">Locked Singles P&amp;L</div>
+        <div id="live-kpi-pnl" class="text-xl font-black font-mono text-emerald-400 mt-0.5">+0.00u</div>
+        <div id="live-kpi-pnl-sub" class="text-[11px] text-emerald-200/80 mt-0.5">0 bets settled</div>
+      </div>
+      <div class="rounded-xl bg-[#100D19]/90 border border-amber-500/35 p-3">
+        <div class="text-[10px] font-mono uppercase tracking-wider text-amber-300">Discipline &amp; Parlays</div>
+        <div id="live-kpi-disc" class="text-xl font-black font-mono text-amber-300 mt-0.5">--</div>
+        <div id="live-kpi-disc-sub" class="text-[11px] text-[#AAA3B5] mt-0.5">Chalk traps dodged</div>
+      </div>
+    </div>
+
+    <div id="live-results-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs"></div>
+  </section>
+
 
   <!-- Unified Fight-Week Action Slip (Single Source of Truth: RIYADH_DATA + WED_PROPS + MMA_META) -->
   <section id="line-watch-section" class="bg-gradient-to-br from-[#171321] via-[#1B1429] to-[#211735] border border-[#332941] rounded-2xl p-4 sm:p-6 space-y-4">
@@ -522,6 +565,7 @@
       <button type="button" onclick="filterRiyadhRadar('Main')" class="radar-filter min-h-[40px] px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-[#AAA3B5] font-semibold hover:text-[#F5F3F8]" data-filter="Main">Main (5)</button>
       <button type="button" onclick="filterRiyadhRadar('Prelim')" class="radar-filter min-h-[40px] px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-[#AAA3B5] font-semibold hover:text-[#F5F3F8]" data-filter="Prelim">Prelims (4)</button>
       <button type="button" onclick="filterRiyadhRadar('Early Prelim')" class="radar-filter min-h-[40px] px-3 py-1.5 rounded-md bg-[#171321] border border-[#332941] text-[#AAA3B5] font-semibold hover:text-[#F5F3F8]" data-filter="Early Prelim">Early Prelims (4)</button>
+          <button type="button" onclick="filterRiyadhRadar('GRADED')" class="radar-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 transition" data-filter="GRADED">Graded Live (0)</button>
     </div>
 
     <div id="stat-glossary-drawer" class="hidden rounded-lg bg-[#171321] border border-[#332941] border-l-4 border-l-[#7041B8] p-4 text-xs space-y-3">
@@ -1070,6 +1114,7 @@ function renderRiyadhRadar(filter) {
     Main: "Main (" + activeAll.filter(x => x.card === "Main").length + ")",
     Prelim: "Prelims (" + activeAll.filter(x => x.card === "Prelim").length + ")",
     "Early Prelim": "Early Prelims (" + activeAll.filter(x => x.card === "Early Prelim").length + ")",
+    GRADED: "Graded Live (" + activeAll.filter(x => window.LIVE_RESULTS_MAP && window.LIVE_RESULTS_MAP[x.id] && window.LIVE_RESULTS_MAP[x.id].state !== "pre").length + ")",
   };
   document.querySelectorAll(".radar-filter[data-filter]").forEach(btn => {
     const k = btn.getAttribute("data-filter");
@@ -1083,6 +1128,7 @@ function renderRiyadhRadar(filter) {
     if (filter === "HIGH_CONV") return b.high_conv;
     if (filter === "POLY_EV") return b.status === "POLY_EV";
     if (filter === "PROPS") return (window.WED_PROPS || []).some(p => p.id === b.id);
+    if (filter === "GRADED") return !!(window.LIVE_RESULTS_MAP && window.LIVE_RESULTS_MAP[b.id] && window.LIVE_RESULTS_MAP[b.id].state !== "pre");
     return b.card === filter;
   });
   list.forEach(b => {
@@ -1093,7 +1139,7 @@ function renderRiyadhRadar(filter) {
       : (b.status === "AVOID_JUICE" ? "bg-rose-500/20 text-rose-300 border-rose-500/40" : "bg-[#211735] text-[#AAA3B5] border-[#332941]");
     tr.innerHTML =
       '<td class="py-3 px-3"><div class="font-bold text-[#F5F3F8]"><button type="button" onclick="openFightModal(' + b.id + ')" class="text-left hover:text-[#A78BFA] transition">' + b.matchup + '</button>' + (b.high_conv ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-[#7041B8]/25 text-[#A78BFA] border border-[#7041B8]/40 text-[10px] font-bold">CONFIDENT PICK</span>' : ' <span class="ml-1 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] text-[10px]">COIN-FLIP LEAN</span>') + '</div><div class="text-[11px] text-[#AAA3B5]">' + b.card + ' · ' + b.weight + ' · ' + b.script + '</div></td>' +
-      '<td class="py-3 px-3 font-semibold text-[#A78BFA]">' + b.pick + ' <span class="font-mono text-[#F5F3F8]">(' + b.prob + '%)</span> <span class="text-[10px] text-[#AAA3B5] font-mono">[' + b.pure_prob + '% raw]</span></td>' +
+      '<td class="py-3 px-3 font-semibold text-[#A78BFA]"><div>' + b.pick + ' <span class="font-mono text-[#F5F3F8]">(' + b.prob + '%)</span> <span class="text-[10px] text-[#AAA3B5] font-mono">[' + b.pure_prob + '% raw]</span></div>' + (typeof window.renderLiveTableBadge === 'function' ? window.renderLiveTableBadge(b) : '') + '</td>' +
       '<td class="py-3 px-3 font-mono text-[#F5F3F8]"><div>' + fmtAmer(b.sharp_amer) + ' / ' + fmtAmer(b.retail_amer) + '</div>' + (typeof window.renderLivePillHtml === "function" ? window.renderLivePillHtml(b, "table") : "") + '</td>' +
       '<td class="py-3 px-3 font-mono font-bold text-amber-300">' + fmtAmer(b.max_amer) + '</td>' +
       '<td class="py-3 px-3 text-[#F5F3F8]">' + b.prop_lean + '</td>' +
@@ -1204,6 +1250,7 @@ const BOUT_VIDEOS = {
             '</div>' +
             '<div class="flex items-center gap-2 shrink-0">' +
               (b.proj_badge ? '<span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-amber-500/12 border border-amber-400/35 text-amber-300 text-[10px] font-bold">Proj: ' + b.proj_badge + '</span>' : '') +
+              (typeof window.renderLiveHeaderPill === 'function' ? window.renderLiveHeaderPill(b) : '') +
               '<span class="px-2 py-0.5 rounded border text-[10px] sm:text-[11px] font-bold ' + badgeCls + '">' + b.status_label + '</span>' +
               '<span id="doha-chev-' + b.id + '" class="text-[#AAA3B5] text-sm font-mono transition-transform" style="transform:' + (startOpen ? 'rotate(0deg)' : 'rotate(-90deg)') + '">▾</span>' +
             '</div>' +
@@ -1225,6 +1272,7 @@ const BOUT_VIDEOS = {
               faceAv(b.f2, !f1Pick) +
             '</div>' +
           '</div>' +
+          (typeof window.renderLiveCardOutcomeBar === 'function' ? window.renderLiveCardOutcomeBar(b) : '') +
         '</div>' +
         '<div id="doha-body-' + b.id + '" class="' + (startOpen ? '' : 'hidden ') + 'border-t border-[#332941] p-4 sm:p-5 space-y-4">' +
           '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
@@ -2152,5 +2200,430 @@ if (document.readyState === "loading") {
 </script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5e27b45f897649ccba13acfea7752602"}'></script><!-- End Cloudflare Web Analytics -->
+
+<script>
+(function() {
+  const ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard";
+  const LIVE_FALLBACK_SNAPSHOT = {"events": [{"name": "UFC 335: Oliveira vs. Lopes", "status": {"type": {"id": "2", "name": "STATUS_IN_PROGRESS", "state": "in", "completed": false, "description": "In Progress", "detail": "In Progress", "shortDetail": "In Progress"}}, "competitions": [{"status": {"period": 3, "displayClock": "5:00", "type": {"state": "post", "description": "Final", "shortDetail": "Final", "completed": true}}, "competitors": [{"athlete": {"displayName": "Roque Concei\u00e7\u00e3o"}, "winner": true}, {"athlete": {"displayName": "Nilson Rojas"}, "winner": false}], "details": [{"type": {"text": "Unofficial Winner Decision"}}]}, {"status": {"period": 3, "displayClock": "5:00", "type": {"state": "post", "description": "Final", "shortDetail": "Final", "completed": true}}, "competitors": [{"athlete": {"displayName": "Angela Hill"}, "winner": true}, {"athlete": {"displayName": "Shanelle Dyer"}, "winner": false}], "details": [{"type": {"text": "Unofficial Winner Decision"}}]}, {"status": {"period": 3, "displayClock": "5:00", "type": {"state": "post", "description": "Final", "shortDetail": "Final", "completed": true}}, "competitors": [{"athlete": {"displayName": "John Yannis"}, "winner": true}, {"athlete": {"displayName": "Malcolm Wellmaker"}, "winner": false}], "details": [{"type": {"text": "Unofficial Winner Decision"}}]}, {"status": {"period": 2, "displayClock": "2:20", "type": {"state": "post", "description": "Final", "shortDetail": "Final", "completed": true}}, "competitors": [{"athlete": {"displayName": "Jacqueline Cavalcanti"}, "winner": false}, {"athlete": {"displayName": "Michelle Montague"}, "winner": true}], "details": [{"type": {"text": "Unofficial Winner Kotko"}}]}, {"status": {"period": 0, "displayClock": "-", "type": {"state": "in", "description": "Walkouts", "shortDetail": "Walkouts", "completed": false}}, "competitors": [{"athlete": {"displayName": "Junior Tafa"}, "winner": false}, {"athlete": {"displayName": "Quentin Pasley"}, "winner": false}], "details": [{"type": {"text": "Walkout"}}]}, {"status": {"period": 0, "displayClock": "-", "type": {"state": "pre", "description": "Scheduled", "shortDetail": "12/12 - 7:00 PM EST", "completed": false}}, "competitors": [{"athlete": {"displayName": "Chris Gutierrez"}, "winner": false}, {"athlete": {"displayName": "Cody Haddon"}, "winner": false}], "details": []}, {"status": {"period": 0, "displayClock": "-", "type": {"state": "pre", "description": "Scheduled", "shortDetail": "12/12 - 7:00 PM EST", "completed": false}}, "competitors": [{"athlete": {"displayName": "Chris Padilla"}, "winner": false}, {"athlete": {"displayName": "Chase Hooper"}, "winner": false}], "details": []}, {"status": {"period": 0, "displayClock": "-", "type": {"state": "pre", "description": "Scheduled", "shortDetail": "12/12 - 7:00 PM EST", "completed": false}}, "competitors": [{"athlete": {"displayName": "Kyler Phillips"}, "winner": false}, {"athlete": {"displayName": "Ethyn Ewing"}, "winner": false}], "details": []}, {"status": {"period": 0, "displayClock": "-", "type": {"state": "pre", "description": "Scheduled", "shortDetail": "12/12 - 9:00 PM EST", "completed": false}}, "competitors": [{"athlete": {"displayName": "Chris Ewert"}, "winner": false}, {"athlete": {"displayName": "Damian Pinas"}, "winner": false}], "details": []}, {"status": {"period": 0, "displayClock": "-", "type": {"state": "pre", "description": "Scheduled", "shortDetail": "12/12 - 9:00 PM EST", "completed": false}}, "competitors": [{"athlete": {"displayName": "King Green"}, "winner": false}, {"athlete": {"displayName": "Jared Gordon"}, "winner": false}], "details": []}, {"status": {"period": 0, "displayClock": "-", "type": {"state": "pre", "description": "Scheduled", "shortDetail": "12/12 - 9:00 PM EST", "completed": false}}, "competitors": [{"athlete": {"displayName": "Brandon Moreno"}, "winner": false}, {"athlete": {"displayName": "Charles Johnson"}, "winner": false}], "details": []}, {"status": {"period": 0, "displayClock": "-", "type": {"state": "pre", "description": "Scheduled", "shortDetail": "12/12 - 9:00 PM EST", "completed": false}}, "competitors": [{"athlete": {"displayName": "Sergei Pavlovich"}, "winner": false}, {"athlete": {"displayName": "Alex Pereira"}, "winner": false}], "details": []}, {"status": {"period": 0, "displayClock": "-", "type": {"state": "pre", "description": "Scheduled", "shortDetail": "12/12 - 9:00 PM EST", "completed": false}}, "competitors": [{"athlete": {"displayName": "Charles Oliveira"}, "winner": false}, {"athlete": {"displayName": "Diego Lopes"}, "winner": false}], "details": []}]}]};
+  const POLL_MS = 45000;
+  let pollTimer = null;
+
+  const LOCKED_BETS = {
+    1: {
+      type: "ROCKET",
+      totalUnits: 5.00,
+      mlUnits: 3.00, mlAmer: 126, mlSide: "Diego Lopes",
+      o25Units: 1.25, o25Amer: -110,
+      decUnits: 0.75, decAmer: 525, decSide: "Diego Lopes"
+    },
+    11: {
+      type: "ML",
+      totalUnits: 1.50,
+      mlUnits: 1.50, mlAmer: 132, mlSide: "John Yannis",
+      note: "Cashed +132 fight-day dog & cleared Leg 1 of +424 Lopes/Yannis parlay"
+    }
+  };
+
+  const PARLAY_DEFS = [
+    { key: "+578", stake: 0.50, payout: 2.89, legs: [{ id: 1, side: "Diego Lopes" }, { id: 4, side: "Jared Gordon" }] },
+    { key: "+424", stake: 0.25, payout: 1.06, legs: [{ id: 11, side: "John Yannis" }, { id: 1, side: "Diego Lopes" }] },
+    { key: "+800", stake: 0.25, payout: 2.00, legs: [{ id: 4, side: "Jared Gordon" }, { id: 3, side: "Charles Johnson" }] }
+  ];
+
+  window.LIVE_RESULTS_MAP = {};
+
+  function normName(s) {
+    return String(s || "")
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function namesMatch(a, b) {
+    const na = normName(a), nb = normName(b);
+    if (!na || !nb) return false;
+    if (na === nb) return true;
+    const pa = na.split(" "), pb = nb.split(" ");
+    const lastA = pa[pa.length - 1], lastB = pb[pb.length - 1];
+    if (lastA === lastB && pa[0].slice(0, 3) === pb[0].slice(0, 3)) return true;
+    if (na.includes(nb) || nb.includes(na)) return true;
+    return false;
+  }
+
+  function amerProfit(units, amer) {
+    return amer > 0 ? units * (amer / 100.0) : units * (100.0 / Math.abs(amer));
+  }
+
+  function parseMethod(comp) {
+    const details = comp.details || [];
+    const txt = String((details[0] && details[0].type && details[0].type.text) || "").toLowerCase();
+    if (txt.includes("decision")) return "Decision";
+    if (txt.includes("ko") || txt.includes("tko")) return "KO/TKO";
+    if (txt.includes("sub")) return "Submission";
+    if (txt.includes("draw")) return "Draw";
+    if (txt.includes("no contest") || txt.includes("nc")) return "No Contest";
+    const pd = Number(comp.status && comp.status.period || 0);
+    const clk = String(comp.status && comp.status.displayClock || "");
+    if ((pd === 3 || pd === 5) && clk === "5:00") return "Decision";
+    return "Finish";
+  }
+
+  function parseClockSec(clk) {
+    const m = String(clk || "").match(/(\d+):(\d+)/);
+    return m ? Number(m[1]) * 60 + Number(m[2]) : 0;
+  }
+
+  function gradeBetForBout(b, res) {
+    const bet = LOCKED_BETS[b.id];
+    const pickHit = res.winner && namesMatch(res.winner, b.pick);
+    const simDec = /dec/i.test(String(b.script || b.prop_lean || ""));
+    const simKo = /ko/i.test(String(b.script || b.prop_lean || ""));
+    const methodMatch = (res.method === "Decision" && simDec) || (res.method === "KO/TKO" && simKo);
+
+    if (!bet) {
+      if (pickHit) {
+        return {
+          betPlaced: false,
+          unitsRisked: 0,
+          pnl: 0,
+          tag: "STRICT PASS · 0.00u",
+          tone: "pass_hit",
+          explain: "Pre-fight prediction hit" + (methodMatch ? " (including " + res.method + " method)" : "") + ", but we passed on the negative EV retail price so 0.00u was risked."
+        };
+      }
+      return {
+        betPlaced: false,
+        unitsRisked: 0,
+        pnl: 0,
+        tag: "PASS SAVED BANKROLL · 0.00u",
+        tone: "pass_saved",
+        explain: "Model leaned " + b.pick + " (" + b.prob + "%), but the EV filter flagged " + b.status_label + " and passed. Zero units lost on the upset."
+      };
+    }
+
+    if (bet.type === "ML") {
+      const won = res.winner && namesMatch(res.winner, bet.mlSide);
+      const pnl = won ? amerProfit(bet.mlUnits, bet.mlAmer) : -bet.mlUnits;
+      return {
+        betPlaced: true,
+        unitsRisked: bet.totalUnits,
+        pnl: pnl,
+        won: won,
+        tag: (won ? "BET CASHED · +" : "BET LOSS · ") + pnl.toFixed(2) + "u",
+        tone: won ? "bet_win" : "bet_loss",
+        explain: won
+          ? "Locked " + bet.mlUnits.toFixed(2) + "u ML at +" + bet.mlAmer + " before walkouts. Won +" + pnl.toFixed(2) + "u profit" + (methodMatch ? " and nailed his #1 simulated method (" + res.method + ")" : "") + (bet.note ? " (" + bet.note + ")." : ".")
+          : "Backed " + bet.mlSide + " for " + bet.mlUnits.toFixed(2) + "u ML at +" + bet.mlAmer + ". Lost -" + bet.mlUnits.toFixed(2) + "u on the official slip."
+      };
+    }
+
+    if (bet.type === "ROCKET") {
+      const mlWon = res.winner && namesMatch(res.winner, bet.mlSide);
+      const o25Won = res.method === "Decision" || res.round > 3 || (res.round === 3 && parseClockSec(res.clock) >= 150);
+      const decWon = mlWon && res.method === "Decision";
+      const mlPnl = mlWon ? amerProfit(bet.mlUnits, bet.mlAmer) : -bet.mlUnits;
+      const o25Pnl = o25Won ? amerProfit(bet.o25Units, bet.o25Amer) : -bet.o25Units;
+      const decPnl = decWon ? amerProfit(bet.decUnits, bet.decAmer) : -bet.decUnits;
+      const tot = mlPnl + o25Pnl + decPnl;
+      const legs = [
+        "ML " + (mlWon ? "✓ +" + mlPnl.toFixed(2) + "u" : "✗ -" + bet.mlUnits.toFixed(2) + "u"),
+        "Over 2.5 " + (o25Won ? "✓ +" + o25Pnl.toFixed(2) + "u" : "✗ -" + bet.o25Units.toFixed(2) + "u"),
+        "Lopes Dec " + (decWon ? "✓ +" + decPnl.toFixed(2) + "u" : "✗ -" + bet.decUnits.toFixed(2) + "u")
+      ].join(" · ");
+      return {
+        betPlaced: true,
+        unitsRisked: bet.totalUnits,
+        pnl: tot,
+        won: tot >= 0,
+        tag: (tot >= 0 ? "ROCKET CASHED · +" : "ROCKET LOSS · ") + tot.toFixed(2) + "u",
+        tone: tot >= 0 ? "bet_win" : "bet_loss",
+        explain: "3-Stage Rocket (5.00u total): " + legs + "."
+      };
+    }
+  }
+
+  function ingestEspnPayload(data, sourceLabel) {
+    const events = (data && data.events) || [];
+    const ev = events.find(e => /335|oliveira|lopes/i.test(e.name || "")) || events[0];
+    if (!ev) return;
+    const comps = ev.competitions || [];
+    const bouts = window.RIYADH_DATA || [];
+    const map = {};
+
+    bouts.forEach(b => {
+      const match = comps.find(c => {
+        const names = (c.competitors || []).map(x => (x.athlete && x.athlete.displayName) || "");
+        return names.some(n => namesMatch(n, b.f1)) && names.some(n => namesMatch(n, b.f2));
+      });
+      if (!match) return;
+      const st = match.status || {};
+      const stype = st.type || {};
+      const state = stype.state || "pre";
+      const winnerObj = (match.competitors || []).find(x => x.winner);
+      const loserObj = (match.competitors || []).find(x => !x.winner);
+      const winner = winnerObj && winnerObj.athlete ? winnerObj.athlete.displayName : null;
+      const loser = loserObj && loserObj.athlete ? loserObj.athlete.displayName : null;
+      const method = state === "post" ? parseMethod(match) : null;
+      const round = Number(st.period || 0);
+      const clock = st.displayClock || "";
+      const res = {
+        state,
+        statusDesc: stype.description || "Scheduled",
+        winner,
+        loser,
+        method,
+        round,
+        clock,
+        pickHit: state === "post" && winner ? namesMatch(winner, b.pick) : null
+      };
+      if (state === "post") {
+        res.betGrade = gradeBetForBout(b, res);
+      }
+      map[b.id] = res;
+    });
+
+    window.LIVE_RESULTS_MAP = map;
+    const allDone = bouts.length > 0 && bouts.every(b => map[b.id] && map[b.id].state === "post");
+    if (allDone && pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+      const dot = document.getElementById("live-pulse-dot");
+      if (dot) dot.classList.remove("animate-pulse");
+    }
+    updateScoreboardUI(bouts, map, allDone ? "All 13 UFC 335 Bouts Final · Auto-poll paused" : sourceLabel);
+    updateSlipAndParlayLiveBadges(map);
+    if (typeof renderRiyadhRadar === "function") {
+      renderRiyadhRadar(window.CURRENT_RADAR_FILTER || "ALL");
+    }
+  }
+
+  function updateScoreboardUI(bouts, map, sourceLabel) {
+    const finished = bouts.filter(b => map[b.id] && map[b.id].state === "post");
+    const liveNow = bouts.filter(b => map[b.id] && map[b.id].state === "in");
+    const hits = finished.filter(b => map[b.id].pickHit).length;
+    const misses = finished.length - hits;
+    const confFin = finished.filter(b => b.high_conv);
+    const confHits = confFin.filter(b => map[b.id].pickHit).length;
+    const confMiss = confFin.length - confHits;
+
+    let pnl = 0, betWins = 0, betLosses = 0, passesSaved = 0;
+    finished.forEach(b => {
+      const bg = map[b.id].betGrade;
+      if (!bg) return;
+      if (bg.betPlaced) {
+        pnl += bg.pnl;
+        if (bg.won) betWins++; else betLosses++;
+      } else if (bg.tone === "pass_saved") {
+        passesSaved++;
+      }
+    });
+
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt("live-feed-status", sourceLabel + (liveNow.length ? " · " + liveNow.length + " bout in Octagon" : ""));
+    setTxt("live-kpi-picks", finished.length ? (hits + "-" + misses) : "0-0");
+    setTxt("live-kpi-picks-sub", finished.length + " of " + bouts.length + " finished" + (finished.length ? " (" + Math.round((hits / finished.length) * 100) + "%)" : ""));
+    setTxt("live-kpi-conf", confFin.length ? (confHits + "-" + confMiss) : "0-0");
+    setTxt("live-kpi-conf-sub", confFin.length ? Math.round((confHits / confFin.length) * 100) + "% on 56%+ spots" : "Waiting on 56%+ bouts");
+
+    const pnlEl = document.getElementById("live-kpi-pnl");
+    if (pnlEl) {
+      pnlEl.textContent = (pnl >= 0 ? "+" : "") + pnl.toFixed(2) + "u";
+      pnlEl.className = "text-xl font-black font-mono mt-0.5 " + (pnl >= 0 ? "text-emerald-400" : "text-rose-400");
+    }
+    setTxt("live-kpi-pnl-sub", (betWins + betLosses) + " bet" + ((betWins + betLosses) === 1 ? "" : "s") + " settled (" + betWins + "-" + betLosses + ")");
+
+    const yDone = map[11] && map[11].state === "post" && map[11].pickHit;
+    const lDone = map[1] && map[1].state === "post";
+    let discTitle = passesSaved + " Dodged";
+    let discSub = "Negative-EV chalk misses skipped";
+    if (yDone && !lDone) {
+      discTitle = "Leg 1 ✓ · " + passesSaved + " Dodged";
+      discSub = "+424 Parlay live (needs Lopes)";
+    } else if (yDone && lDone) {
+      const lHit = map[1].pickHit;
+      discTitle = (lHit ? "+424 CASHED · " : "") + passesSaved + " Dodged";
+      discSub = lHit ? "Lopes + Yannis parlay hit (+1.06u)" : "Negative-EV chalk misses skipped";
+    }
+    setTxt("live-kpi-disc", discTitle);
+    setTxt("live-kpi-disc-sub", discSub);
+
+    const strip = document.getElementById("live-results-strip");
+    if (strip) {
+      const shown = [...liveNow, ...finished.sort((a, b) => b.id - a.id)];
+      strip.innerHTML = shown.map(b => {
+        const r = map[b.id];
+        if (r.state === "in") {
+          return '<button type="button" onclick="scrollToBout(\'bout-' + b.id + '\')" class="text-left rounded-xl bg-amber-500/15 border border-amber-400/50 p-2.5 hover:bg-amber-500/20 transition">' +
+            '<div class="flex items-center justify-between gap-1 text-[10px] font-mono font-bold text-amber-300"><span>● LIVE · BOUT #' + b.id + '</span><span>R' + r.round + ' ' + r.clock + '</span></div>' +
+            '<div class="font-bold text-[#F5F3F8] truncate mt-0.5">' + b.matchup + '</div>' +
+            '<div class="text-[11px] text-[#AAA3B5] truncate">Pick: ' + b.pick + ' (' + b.prob + '%)</div>' +
+          '</button>';
+        }
+        const bg = r.betGrade;
+        const ok = r.pickHit;
+        const border = bg && bg.betPlaced ? (bg.won ? "border-emerald-400/60 bg-emerald-500/12" : "border-rose-400/60 bg-rose-500/12") : (ok ? "border-emerald-500/35 bg-[#100D19]/90" : "border-rose-500/35 bg-[#100D19]/90");
+        const icon = ok ? '<span class="text-emerald-400 font-black">✓ HIT</span>' : '<span class="text-rose-400 font-black">✗ MISS</span>';
+        const pill = bg && bg.betPlaced
+          ? '<span class="px-1.5 py-0.5 rounded ' + (bg.won ? 'bg-emerald-500/25 text-emerald-300' : 'bg-rose-500/25 text-rose-300') + ' font-mono text-[10px] font-bold">' + (bg.pnl >= 0 ? "+" : "") + bg.pnl.toFixed(2) + 'u</span>'
+          : '<span class="px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] font-mono text-[10px]">PASS · 0u</span>';
+        return '<button type="button" onclick="scrollToBout(\'bout-' + b.id + '\')" class="text-left rounded-xl border p-2.5 hover:brightness-110 transition ' + border + '">' +
+          '<div class="flex items-center justify-between gap-1 text-[10px] font-mono">' + icon + pill + '</div>' +
+          '<div class="font-bold text-[#F5F3F8] truncate mt-1">#' + b.id + ' ' + r.winner + ' (' + r.method + ')</div>' +
+          '<div class="text-[10px] text-[#AAA3B5] truncate mt-0.5">Pred: ' + b.pick + ' ' + b.prob + '%</div>' +
+        '</button>';
+      }).join("");
+    }
+  }
+
+  function updateSlipAndParlayLiveBadges(map) {
+    // 1. Update Action Slip live stamps cleanly (idempotent)
+    const yRes = map[11];
+    if (yRes && yRes.state === "post" && yRes.betGrade) {
+      document.querySelectorAll("#atab-pane-plays div").forEach(el => {
+        const txt = el.textContent || "";
+        if (el.children.length > 0 && txt.includes("John Yannis ML") && txt.includes("+132")) {
+          let sp = el.querySelector(".live-yannis-stamp");
+          if (!sp) {
+            const anchor = el.querySelector("span.font-bold, strong");
+            if (anchor && anchor.parentNode) {
+              sp = document.createElement("span");
+              sp.className = "live-yannis-stamp ml-2 px-2 py-0.5 rounded font-mono text-[10px] font-black border";
+              anchor.parentNode.appendChild(sp);
+            }
+          }
+          if (sp) {
+            const won = yRes.betGrade.won;
+            sp.className = "live-yannis-stamp ml-2 px-2 py-0.5 rounded font-mono text-[10px] font-black border " + (won ? "bg-emerald-500/25 border-emerald-400/60 text-emerald-200" : "bg-rose-500/25 border-rose-400/60 text-rose-200");
+            sp.textContent = won ? "✓ CASHED (+" + yRes.betGrade.pnl.toFixed(2) + "u · " + yRes.method.toUpperCase() + ")" : "✗ LOST (-1.50u)";
+          }
+        }
+      });
+    }
+
+    // 2. Dynamically grade all 3 +EV Parlay cards in Dogs+ & Parlays tab
+    document.querySelectorAll("#high-variance-radar .rounded-xl").forEach(card => {
+      const txt = card.textContent || "";
+      const pdef = PARLAY_DEFS.find(pd => txt.includes(pd.key));
+      if (!pdef) return;
+      const statuses = pdef.legs.map(lg => {
+        const r = map[lg.id];
+        if (!r || r.state === "pre") return { side: lg.side, st: "pending" };
+        if (r.state === "in") return { side: lg.side, st: "live" };
+        return { side: lg.side, st: namesMatch(r.winner, lg.side) ? "won" : "lost", method: r.method };
+      });
+      if (statuses.every(s => s.st === "pending")) return;
+
+      let bar = card.querySelector(".live-parlay-stamp");
+      if (!bar) {
+        bar = document.createElement("div");
+        card.appendChild(bar);
+      }
+      const anyLost = statuses.some(s => s.st === "lost");
+      const allWon = statuses.every(s => s.st === "won");
+      if (allWon) {
+        bar.className = "live-parlay-stamp mt-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/60 text-[11px] font-mono font-bold text-emerald-200";
+        bar.textContent = "✓ PARLAY CASHED: Won +" + pdef.payout.toFixed(2) + "u on " + pdef.stake.toFixed(2) + "u";
+      } else if (anyLost) {
+        const lNames = statuses.filter(s => s.st === "lost").map(s => s.side).join(", ");
+        bar.className = "live-parlay-stamp mt-1.5 px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-400/50 text-[11px] font-mono font-bold text-rose-200";
+        bar.textContent = "✗ PARLAY MISSED (-" + pdef.stake.toFixed(2) + "u): " + lNames + " lost";
+      } else {
+        const wonLegs = statuses.filter(s => s.st === "won").map(s => s.side + " ✓ (" + s.method + ")").join(", ");
+        const openLegs = statuses.filter(s => s.st !== "won").map(s => s.side).join(", ");
+        bar.className = "live-parlay-stamp mt-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-[11px] font-mono font-bold text-emerald-200";
+        bar.textContent = "✓ LEG 1 CASHED: " + wonLegs + " · Needs " + openLegs + " for +" + pdef.payout.toFixed(2) + "u";
+      }
+    });
+  }
+
+  window.renderLiveHeaderPill = function(b) {
+    const r = window.LIVE_RESULTS_MAP && window.LIVE_RESULTS_MAP[b.id];
+    if (!r || r.state === "pre") return "";
+    if (r.state === "in") {
+      return '<span class="px-2 py-0.5 rounded bg-amber-500/25 border border-amber-400/60 text-amber-200 font-mono text-[10px] font-black animate-pulse">● LIVE R' + r.round + ' ' + r.clock + '</span>';
+    }
+    if (r.pickHit) {
+      return '<span class="px-2 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 font-mono text-[10px] font-black">✓ PICK HIT</span>';
+    }
+    return '<span class="px-2 py-0.5 rounded bg-rose-500/25 border border-rose-400/60 text-rose-200 font-mono text-[10px] font-black">✗ PICK MISS</span>';
+  };
+
+  window.renderLiveTableBadge = function(b) {
+    const r = window.LIVE_RESULTS_MAP && window.LIVE_RESULTS_MAP[b.id];
+    if (!r || r.state === "pre") return "";
+    if (r.state === "in") {
+      return '<div class="mt-1 text-[10px] font-mono text-amber-300 font-bold">● LIVE IN OCTAGON · R' + r.round + ' ' + r.clock + '</div>';
+    }
+    const bg = r.betGrade;
+    const resCls = r.pickHit ? "text-emerald-300" : "text-rose-300";
+    const icon = r.pickHit ? "✓" : "✗";
+    return '<div class="mt-1 text-[10px] font-mono ' + resCls + ' font-bold">' + icon + ' Final: ' + r.winner + ' (' + r.method + ' R' + r.round + ') · ' + (bg ? bg.tag : "") + '</div>';
+  };
+
+  window.renderLiveCardOutcomeBar = function(b) {
+    const r = window.LIVE_RESULTS_MAP && window.LIVE_RESULTS_MAP[b.id];
+    if (!r || r.state === "pre") return "";
+    if (r.state === "in") {
+      return '<div class="mt-2 rounded-lg bg-amber-500/15 border border-amber-400/45 px-3 py-2 flex items-center justify-between gap-2 text-[11px] font-mono">' +
+        '<span class="text-amber-200 font-bold">● FIGHT IN PROGRESS (Round ' + r.round + ' · ' + r.clock + ')</span>' +
+        '<span class="text-[#F5F3F8]">Pre-Fight Prediction Locked: ' + b.pick + ' (' + b.prob + '%)</span>' +
+      '</div>';
+    }
+    const bg = r.betGrade;
+    const isWinBet = bg && bg.tone === "bet_win";
+    const isLossBet = bg && bg.tone === "bet_loss";
+    const isSaved = bg && bg.tone === "pass_saved";
+    const boxCls = isWinBet
+      ? "bg-emerald-500/15 border-emerald-400/55"
+      : (isLossBet ? "bg-rose-500/15 border-rose-400/55" : (isSaved ? "bg-amber-500/10 border-amber-400/40" : "bg-emerald-500/10 border-emerald-500/35"));
+    const tagCls = isWinBet
+      ? "bg-emerald-500/25 text-emerald-200 border-emerald-400/60"
+      : (isLossBet ? "bg-rose-500/25 text-rose-200 border-rose-400/60" : (isSaved ? "bg-amber-500/20 text-amber-200 border-amber-400/50" : "bg-[#211735] text-[#D6D1E0] border-[#4A3B63]"));
+    const verdictIcon = r.pickHit
+      ? '<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-500/25 text-emerald-300 font-black text-xs shrink-0">✓</span>'
+      : '<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-rose-500/25 text-rose-300 font-black text-xs shrink-0">✗</span>';
+
+    return '<div class="mt-2 rounded-xl border px-3 py-2.5 space-y-1.5 ' + boxCls + '">' +
+      '<div class="flex flex-wrap items-center justify-between gap-2">' +
+        '<div class="flex items-center gap-2 text-xs font-bold text-[#F5F3F8]">' +
+          verdictIcon +
+          '<span>Official Result: <span class="' + (r.pickHit ? 'text-emerald-300' : 'text-rose-300') + '">' + r.winner + '</span> def. ' + r.loser + ' <span class="font-mono text-[11px] text-[#D6D1E0]">(' + r.method + ' · R' + r.round + ' ' + r.clock + ')</span></span>' +
+        '</div>' +
+        '<span class="px-2 py-0.5 rounded border font-mono text-[10px] font-black ' + tagCls + '">' + (bg ? bg.tag : "") + '</span>' +
+      '</div>' +
+      '<div class="text-[11px] text-[#D6D1E0] leading-snug pl-7">' +
+        '<strong class="text-[#A78BFA]">Pre-Fight Prediction Kept Visible:</strong> ' + b.pick + ' (' + b.prob + '%) · ' + (bg ? bg.explain : "") +
+      '</div>' +
+    '</div>';
+  };
+
+  window.refreshLiveFightResults = async function(manual) {
+    const btn = document.getElementById("btn-live-refresh");
+    if (btn && manual) btn.textContent = "↻ Updating...";
+    try {
+      const resp = await fetch(ESPN_SCOREBOARD_URL + "?_t=" + Date.now(), { mode: "cors", cache: "no-store" });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const liveJson = await resp.json();
+      const nowStr = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      ingestEspnPayload(liveJson, "Live ESPN Feed · Synced " + nowStr + " · Auto-updates every 45s");
+    } catch (err) {
+      ingestEspnPayload(LIVE_FALLBACK_SNAPSHOT, "Offline Fallback Snapshot (Live ESPN feed blocked by browser/network)");
+    } finally {
+      if (btn) btn.textContent = "↻ Refresh Live";
+    }
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      window.refreshLiveFightResults(false);
+      pollTimer = setInterval(() => window.refreshLiveFightResults(false), POLL_MS);
+    }, 120);
+  });
+})();
+</script>
+
 </body>
 </html>
