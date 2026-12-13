@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-13T14:57:11.552010+00:00",
-  "credits_remaining": "408",
+  "updated_at": "2026-12-13T16:55:44.743497+00:00",
+  "credits_remaining": "407",
   "bout_count": 32,
   "bouts": [
     {
@@ -334,17 +334,19 @@
       "away": "Mike Perry",
       "best": {
         "Jorge Masvidal": {
-          "odds": 130,
-          "book": "DraftKings",
+          "odds": 138,
+          "book": "BetRivers",
           "all_books": {
-            "DraftKings": 130
+            "DraftKings": 130,
+            "BetRivers": 138
           }
         },
         "Mike Perry": {
           "odds": -155,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": -155
+            "DraftKings": -155,
+            "BetRivers": -175
           }
         }
       }
@@ -359,14 +361,16 @@
           "odds": -130,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": -130
+            "DraftKings": -130,
+            "BetRivers": -134
           }
         },
         "Nassourdine Imavov": {
           "odds": 110,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": 110
+            "DraftKings": 110,
+            "BetRivers": 108
           }
         }
       }
