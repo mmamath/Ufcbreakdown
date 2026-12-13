@@ -270,9 +270,9 @@
         <div class="inline-flex flex-wrap items-center gap-2 text-xs font-medium text-[#A78BFA] px-3 py-1 rounded-full bg-[#211735]/80 border border-[#7041B8]/40">
           <span>Independent UFC Analytics</span>
           <span class="text-[#564673]">·</span>
-          <span class="font-mono text-emerald-400 font-semibold">Riyadh Graded · +4.04u Unified</span>
+          <span id="idx-pill-event" class="font-mono text-emerald-400 font-semibold">Riyadh Graded · +4.04u Unified</span>
           <span class="text-[#564673]">·</span>
-          <span class="font-mono text-emerald-400 font-semibold">29 / 100 Confident</span>
+          <span id="idx-pill-conf" class="font-mono text-emerald-400 font-semibold">29 / 100 Confident</span>
         </div>
         <h1 class="editorial-display text-4xl sm:text-5xl lg:text-[3.4rem] font-black text-[#F5F3F8] leading-[1.06]">
           Transparent UFC Math.<br/>
@@ -373,8 +373,8 @@
         </div>
         <div class="p-4 sm:p-5 grid grid-cols-2 gap-3 text-xs">
           <div class="bg-[#100D19]/90 border border-[#332941] rounded-xl p-3">
-            <div class="text-[10px] font-mono text-[#AAA3B5] uppercase">Riyadh Settled</div>
-            <div class="text-sm sm:text-base font-extrabold font-mono text-emerald-400 mt-0.5">+2.65u <span class="text-[10px] text-[#AAA3B5] font-normal">(+4.04u All)</span></div>
+            <div id="idx-card-event-lbl" class="text-[10px] font-mono text-[#AAA3B5] uppercase">Riyadh Settled</div>
+            <div id="idx-card-event-val" class="text-sm sm:text-base font-extrabold font-mono text-emerald-400 mt-0.5">+2.65u <span class="text-[10px] text-[#AAA3B5] font-normal">(+4.04u All)</span></div>
           </div>
           <div class="bg-[#100D19]/90 border border-[#332941] rounded-xl p-3">
             <div class="text-[10px] font-mono text-[#AAA3B5] uppercase">Live Brier / ROI</div>
@@ -640,7 +640,7 @@
     <div>
       <div class="font-bold text-[#F5F3F8] text-sm">MMA Math Predictions</div>
       <p class="mt-2 leading-relaxed">Quantitative UFC forecasting powered by Engine v5.1 (Hybrid Logistic + GBDT + MLP) and 1,000-run Monte Carlo fight simulations.</p>
-      <div class="mt-3 font-mono text-[11px] text-emerald-400">Release: UFC 335 · Updated: Dec 12, 2026 · Challenge: 29 / 100 Confident (39 Total) Graded</div>
+      <div id="idx-footer-meta" class="mt-3 font-mono text-[11px] text-emerald-400">Release: UFC 335 · Updated: Dec 12, 2026 · Challenge: 29 / 100 Confident (39 Total) Graded</div>
       <div class="mt-2 text-[11px] text-[#AAA3B5]">Notice a bug? Send me an email and I'll fix it promptly. Feedback is always appreciated.</div>
       <div class="mt-1.5 text-[11px] flex flex-wrap items-center gap-x-2 gap-y-1"><a href="mailto:MMAMATHPREDICTIONS@gmail.com" class="text-[#A78BFA] hover:underline font-mono">MMAMATHPREDICTIONS@gmail.com</a><span class="text-[#332941]">·</span><a href="https://linktr.ee/mmamathpredictions" target="_blank" rel="noopener" class="text-[#A78BFA] hover:underline font-mono">linktr.ee/mmamathpredictions ↗</a><span class="text-[#332941]">·</span><a href="https://buy.stripe.com/5kQ4gBeC6aVY6Wx9bEcZa00" target="_blank" rel="noopener" class="text-amber-300 hover:underline font-mono">Buy Me a Beer ↗</a></div>
     </div>
@@ -1689,13 +1689,19 @@ if (document.readyState === "loading") {
       const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
       const setW = (id, w) => { const el = document.getElementById(id); if (el) el.style.width = w; };
 
-      setTxt("idx-nav-sub", "Engine v5.1 · " + confW + "-" + confL + " (" + confPct + "% · 56%+) · LIVE");
+      const isFinal = evDone >= UFC335_BOUTS.length;
+      const evPnlStr = (evPnl >= 0 ? "+" : "") + evPnl.toFixed(2) + "u";
+      const evCardRec = evAllW + "-" + evAllL + (evAllD ? "-" + evAllD : "");
+
+      setTxt("idx-nav-sub", "Engine v5.1 · " + confW + "-" + confL + " (" + confPct + "% · 56%+) · " + (isFinal ? "UFC 335 FINAL" : "LIVE"));
+      setTxt("idx-pill-event", (isFinal ? "UFC 335 Final (13/13)" : "UFC 335 Live (" + evDone + "/13)") + " · " + evPnlStr + " Singles");
+      setTxt("idx-pill-conf", confTot + " / " + BASE.goal + " Confident");
       setTxt("idx-hero-conf", confW + "-" + confL + " (" + confPct + "%)");
       const pill = document.getElementById("idx-live-pill");
       if (pill) pill.classList.remove("hidden");
-      setTxt("idx-live-pill-txt", evDone >= UFC335_BOUTS.length ? "UFC 335 FINAL (" + evDone + "/13)" : "LIVE UFC 335 (" + evDone + "/13)");
+      setTxt("idx-live-pill-txt", isFinal ? "UFC 335 FINAL (" + evDone + "/13)" : "LIVE UFC 335 (" + evDone + "/13)");
 
-      setTxt("idx-gauge-sub", confW + "-" + confL + " · " + evConfW + "-" + evConfL + " UFC 335 LIVE");
+      setTxt("idx-gauge-sub", confW + "-" + confL + " · " + evConfW + "-" + evConfL + (isFinal ? " UFC 335 FINAL" : " UFC 335 LIVE"));
       setW("idx-gauge-fill", confPct + "%");
       setTxt("idx-gauge-pct", confPct + "% CONFIDENT WIN RATE");
       setTxt("idx-gauge-cnt", confTot + "/" + BASE.goal);
@@ -1708,33 +1714,13 @@ if (document.readyState === "loading") {
       setTxt("idx-card-conf-pct", confPct + "%");
       setTxt("idx-card-bank-sub", "100.00u Start · " + (mainU >= 0 ? "+" : "") + mainU.toFixed(2) + "u Main (" + (uniU >= 0 ? "+" : "") + uniU.toFixed(2) + "u Unified)");
       setTxt("idx-card-bank-val", bankU.toFixed(2) + "u");
-
-      // Also sync Road to 100 progress bar elements that use data-ledger
-      document.querySelectorAll('[data-ledger="progressLabel"]').forEach(el => {
-        el.textContent = confTot + "% (" + confTot + " / " + BASE.goal + " · Live)";
-      });
-      document.querySelectorAll('[data-ledger-width="progressPct"]').forEach(el => {
-        el.style.width = Math.min(100, confTot) + "%";
-      });
-      document.querySelectorAll('[data-ledger="creatorBadge"]').forEach(el => {
-        el.textContent = confTot + " / " + BASE.goal + " Confident Fights Graded · Live UFC 335";
-      });
-
-      if (evDone >= UFC335_BOUTS.length && timer) {
-        clearInterval(timer);
-        timer = null;
+      setTxt("idx-card-event-lbl", isFinal ? "UFC 335 Final" : "UFC 335 Live (" + evDone + "/13)");
+      const evValEl = document.getElementById("idx-card-event-val");
+      if (evValEl) {
+        evValEl.className = "text-sm sm:text-base font-extrabold font-mono mt-0.5 " + (evPnl >= 0 ? "text-emerald-400" : "text-rose-400");
+        evValEl.innerHTML = evPnlStr + ' <span class="text-[10px] text-[#AAA3B5] font-normal">(' + evCardRec + ' Card)</span>';
       }
-    } catch (e) {}
-  }
-
-  window.addEventListener("DOMContentLoaded", () => {
-    setTimeout(() => {
-      pollHomeLive();
-      timer = setInterval(pollHomeLive, POLL_MS);
-    }, 150);
-  });
-})();
-</script>
+      const fm = document.getElementById("idx-footer-meta"); if (fm) fm.textContent = fm.textContent.replace(/Challenge:.*$/, "Challenge: " + confTot + " / " + BASE.goal + " Confident (" + allTot + " Total · " + (isFinal ? "Final" : "Live") + ") Graded");
 
 </body>
 </html>
