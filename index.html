@@ -1720,7 +1720,37 @@ if (document.readyState === "loading") {
         evValEl.className = "text-sm sm:text-base font-extrabold font-mono mt-0.5 " + (evPnl >= 0 ? "text-emerald-400" : "text-rose-400");
         evValEl.innerHTML = evPnlStr + ' <span class="text-[10px] text-[#AAA3B5] font-normal">(' + evCardRec + ' Card)</span>';
       }
-      const fm = document.getElementById("idx-footer-meta"); if (fm) fm.textContent = fm.textContent.replace(/Challenge:.*$/, "Challenge: " + confTot + " / " + BASE.goal + " Confident (" + allTot + " Total · " + (isFinal ? "Final" : "Live") + ") Graded");
+      const fm = document.getElementById("idx-footer-meta");
+      if (fm) {
+        fm.textContent = fm.textContent.replace(/Challenge:.*$/, "Challenge: " + confTot + " / " + BASE.goal + " Confident (" + allTot + " Total · " + (isFinal ? "Final" : "Live") + ") Graded");
+      }
+
+      // Also sync Road to 100 progress bar elements that use data-ledger
+      document.querySelectorAll('[data-ledger="progressLabel"]').forEach(el => {
+        el.textContent = confTot + "% (" + confTot + " / " + BASE.goal + " · " + (isFinal ? "Final" : "Live") + ")";
+      });
+      document.querySelectorAll('[data-ledger-width="progressPct"]').forEach(el => {
+        el.style.width = Math.min(100, confTot) + "%";
+      });
+      document.querySelectorAll('[data-ledger="creatorBadge"]').forEach(el => {
+        el.textContent = confTot + " / " + BASE.goal + " Confident Fights Graded · " + (isFinal ? "UFC 335 Final" : "Live UFC 335");
+      });
+
+      if (evDone >= UFC335_BOUTS.length && timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    } catch (e) {}
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      pollHomeLive();
+      timer = setInterval(pollHomeLive, POLL_MS);
+    }, 150);
+  });
+})();
+</script>
 
 </body>
 </html>
