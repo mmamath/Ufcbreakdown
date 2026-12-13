@@ -2257,16 +2257,20 @@ if (document.readyState === "loading") {
     return amer > 0 ? units * (amer / 100.0) : units * (100.0 / Math.abs(amer));
   }
 
-  function parseMethod(comp) {
+  function parseMethod(comp, hasWinner) {
     const details = comp.details || [];
-    const txt = String((details[0] && details[0].type && details[0].type.text) || "").toLowerCase();
-    if (txt.includes("decision")) return "Decision";
-    if (txt.includes("ko") || txt.includes("tko")) return "KO/TKO";
-    if (txt.includes("sub")) return "Submission";
-    if (txt.includes("draw")) return "Draw";
-    if (txt.includes("no contest") || txt.includes("nc")) return "No Contest";
+    const allTxt = details.map(d => String((d && d.type && d.type.text) || "")).join(" ").toLowerCase();
     const pd = Number(comp.status && comp.status.period || 0);
     const clk = String(comp.status && comp.status.displayClock || "");
+    if (!hasWinner) {
+      if (allTxt.includes("draw")) return "Draw";
+      if (allTxt.includes("no contest") || allTxt.includes("low blow") || allTxt.includes("eye poke") || allTxt.includes("foul")) return "No Contest";
+      if ((pd === 3 || pd === 5) && clk === "5:00") return "Draw";
+      return "No Contest";
+    }
+    if (allTxt.includes("decision")) return "Decision";
+    if (allTxt.includes("ko") || allTxt.includes("tko") || allTxt.includes("kotko")) return "KO/TKO";
+    if (allTxt.includes("sub")) return "Submission";
     if ((pd === 3 || pd === 5) && clk === "5:00") return "Decision";
     return "Finish";
   }
@@ -2278,6 +2282,29 @@ if (document.readyState === "loading") {
 
   function gradeBetForBout(b, res) {
     const bet = LOCKED_BETS[b.id];
+    if (res.isPush) {
+      if (!bet) {
+        return {
+          betPlaced: false,
+          isPush: true,
+          unitsRisked: 0,
+          pnl: 0,
+          tag: "PUSH · NO ACTION · 0.00u",
+          tone: "push",
+          explain: "Fight ended in a " + res.method + " (Push), so the pre-fight prediction is voided and does not count as a hit or miss. Zero units risked."
+        };
+      }
+      return {
+        betPlaced: true,
+        isPush: true,
+        unitsRisked: bet.totalUnits,
+        pnl: 0,
+        won: null,
+        tag: "PUSH · REFUNDED · 0.00u",
+        tone: "push",
+        explain: "Fight ended in a " + res.method + " (Push). Locked " + bet.totalUnits.toFixed(2) + "u stake is refunded at 0.00u P&L."
+      };
+    }
     const pickHit = res.winner && namesMatch(res.winner, b.pick);
     const simDec = /dec/i.test(String(b.script || b.prop_lean || ""));
     const simKo = /ko/i.test(String(b.script || b.prop_lean || ""));
@@ -2366,7 +2393,8 @@ if (document.readyState === "loading") {
       const loserObj = (match.competitors || []).find(x => !x.winner);
       const winner = winnerObj && winnerObj.athlete ? winnerObj.athlete.displayName : null;
       const loser = loserObj && loserObj.athlete ? loserObj.athlete.displayName : null;
-      const method = state === "post" ? parseMethod(match) : null;
+      const isPush = state === "post" && !winner;
+      const method = state === "post" ? parseMethod(match, !!winner) : null;
       const round = Number(st.period || 0);
       const clock = st.displayClock || "";
       const res = {
@@ -2374,10 +2402,11 @@ if (document.readyState === "loading") {
         statusDesc: stype.description || "Scheduled",
         winner,
         loser,
+        isPush,
         method,
         round,
         clock,
-        pickHit: state === "post" && winner ? namesMatch(winner, b.pick) : null
+        pickHit: state === "post" && !isPush ? namesMatch(winner, b.pick) : null
       };
       if (state === "post") {
         res.betGrade = gradeBetForBout(b, res);
@@ -2403,11 +2432,15 @@ if (document.readyState === "loading") {
   function updateScoreboardUI(bouts, map, sourceLabel) {
     const finished = bouts.filter(b => map[b.id] && map[b.id].state === "post");
     const liveNow = bouts.filter(b => map[b.id] && map[b.id].state === "in");
-    const hits = finished.filter(b => map[b.id].pickHit).length;
-    const misses = finished.length - hits;
+    const decided = finished.filter(b => !map[b.id].isPush);
+    const pushes = finished.length - decided.length;
+    const hits = decided.filter(b => map[b.id].pickHit).length;
+    const misses = decided.length - hits;
     const confFin = finished.filter(b => b.high_conv);
-    const confHits = confFin.filter(b => map[b.id].pickHit).length;
-    const confMiss = confFin.length - confHits;
+    const confDec = confFin.filter(b => !map[b.id].isPush);
+    const confPush = confFin.length - confDec.length;
+    const confHits = confDec.filter(b => map[b.id].pickHit).length;
+    const confMiss = confDec.length - confHits;
 
     let pnl = 0, betWins = 0, betLosses = 0, passesSaved = 0;
     finished.forEach(b => {
@@ -2415,7 +2448,9 @@ if (document.readyState === "loading") {
       if (!bg) return;
       if (bg.betPlaced) {
         pnl += bg.pnl;
-        if (bg.won) betWins++; else betLosses++;
+        if (!bg.isPush) {
+          if (bg.won) betWins++; else betLosses++;
+        }
       } else if (bg.tone === "pass_saved") {
         passesSaved++;
       }
@@ -2423,10 +2458,10 @@ if (document.readyState === "loading") {
 
     const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     setTxt("live-feed-status", sourceLabel + (liveNow.length ? " · " + liveNow.length + " bout in Octagon" : ""));
-    setTxt("live-kpi-picks", finished.length ? (hits + "-" + misses) : "0-0");
-    setTxt("live-kpi-picks-sub", finished.length + " of " + bouts.length + " finished" + (finished.length ? " (" + Math.round((hits / finished.length) * 100) + "%)" : ""));
-    setTxt("live-kpi-conf", confFin.length ? (confHits + "-" + confMiss) : "0-0");
-    setTxt("live-kpi-conf-sub", confFin.length ? Math.round((confHits / confFin.length) * 100) + "% on 56%+ spots" : "Waiting on 56%+ bouts");
+    setTxt("live-kpi-picks", finished.length ? (hits + "-" + misses + (pushes ? "-" + pushes : "")) : "0-0");
+    setTxt("live-kpi-picks-sub", finished.length + " of " + bouts.length + " finished" + (decided.length ? " (" + Math.round((hits / decided.length) * 100) + "%" + (pushes ? " · " + pushes + " push" : "") + ")" : ""));
+    setTxt("live-kpi-conf", confFin.length ? (confHits + "-" + confMiss + (confPush ? "-" + confPush : "")) : "0-0");
+    setTxt("live-kpi-conf-sub", confDec.length ? Math.round((confHits / confDec.length) * 100) + "% on decided 56%+" + (confPush ? " (" + confPush + " push)" : "") : "Waiting on 56%+ bouts");
 
     const pnlEl = document.getElementById("live-kpi-pnl");
     if (pnlEl) {
@@ -2440,6 +2475,7 @@ if (document.readyState === "loading") {
       const sts = pd.legs.map(lg => {
         const rr = map[lg.id];
         if (!rr || rr.state !== "post") return "open";
+        if (rr.isPush) return "push";
         return namesMatch(rr.winner, lg.side) ? "won" : "lost";
       });
       if (sts.every(s => s === "won")) { pWon++; pPnl += pd.payout; }
@@ -2479,6 +2515,13 @@ if (document.readyState === "loading") {
           '</button>';
         }
         const bg = r.betGrade;
+        if (r.isPush) {
+          return '<button type="button" onclick="scrollToBout(\'bout-' + b.id + '\')" class="text-left rounded-xl border p-2.5 hover:brightness-110 transition border-amber-400/45 bg-[#100D19]/90">' +
+            '<div class="flex items-center justify-between gap-1 text-[10px] font-mono"><span class="text-amber-300 font-black">= PUSH</span><span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 font-mono text-[10px] font-bold">PUSH · 0u</span></div>' +
+            '<div class="font-bold text-[#F5F3F8] truncate mt-1">#' + b.id + ' ' + r.method + ' (R' + r.round + ' ' + r.clock + ')</div>' +
+            '<div class="text-[10px] text-[#AAA3B5] truncate mt-0.5">Pred: ' + b.pick + ' ' + b.prob + '%</div>' +
+          '</button>';
+        }
         const ok = r.pickHit;
         const border = bg && bg.betPlaced ? (bg.won ? "border-emerald-400/60 bg-emerald-500/12" : "border-rose-400/60 bg-rose-500/12") : (ok ? "border-emerald-500/35 bg-[#100D19]/90" : "border-rose-500/35 bg-[#100D19]/90");
         const icon = ok ? '<span class="text-emerald-400 font-black">✓ HIT</span>' : '<span class="text-rose-400 font-black">✗ MISS</span>';
@@ -2561,6 +2604,9 @@ if (document.readyState === "loading") {
     if (r.state === "in") {
       return '<span class="px-2 py-0.5 rounded bg-amber-500/25 border border-amber-400/60 text-amber-200 font-mono text-[10px] font-black animate-pulse">● ' + (r.round > 0 ? ('LIVE R' + r.round + ' ' + r.clock) : 'WALKOUTS') + '</span>';
     }
+    if (r.isPush) {
+      return '<span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-amber-200 font-mono text-[10px] font-black">= PUSH (' + (r.method === "Draw" ? "DRAW" : "NC") + ')</span>';
+    }
     if (r.pickHit) {
       return '<span class="px-2 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 font-mono text-[10px] font-black">✓ PICK HIT</span>';
     }
@@ -2574,6 +2620,9 @@ if (document.readyState === "loading") {
       return '<div class="mt-1 text-[10px] font-mono text-amber-300 font-bold">● ' + (r.round > 0 ? ('LIVE IN OCTAGON · R' + r.round + ' ' + r.clock) : 'WALKOUTS · STARTING NOW') + '</div>';
     }
     const bg = r.betGrade;
+    if (r.isPush) {
+      return '<div class="mt-1 text-[10px] font-mono text-amber-300 font-bold">= Push: ' + r.method + ' (R' + r.round + ' ' + r.clock + ') · ' + (bg ? bg.tag : "0.00u") + '</div>';
+    }
     const resCls = r.pickHit ? "text-emerald-300" : "text-rose-300";
     const icon = r.pickHit ? "✓" : "✗";
     return '<div class="mt-1 text-[10px] font-mono ' + resCls + ' font-bold">' + icon + ' Final: ' + r.winner + ' (' + r.method + ' R' + r.round + ') · ' + (bg ? bg.tag : "") + '</div>';
@@ -2589,6 +2638,20 @@ if (document.readyState === "loading") {
       '</div>';
     }
     const bg = r.betGrade;
+    if (r.isPush) {
+      return '<div class="mt-2 rounded-xl border px-3 py-2.5 space-y-1.5 bg-amber-500/10 border-amber-400/45">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div class="flex items-center gap-2 text-xs font-bold text-[#F5F3F8]">' +
+            '<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-500/25 text-amber-200 font-black text-xs shrink-0">=</span>' +
+            '<span>Official Result: <span class="text-amber-200">Push (' + r.method + ')</span> <span class="font-mono text-[11px] text-[#D6D1E0]">(R' + r.round + ' ' + r.clock + ')</span></span>' +
+          '</div>' +
+          '<span class="px-2 py-0.5 rounded border font-mono text-[10px] font-black bg-amber-500/20 text-amber-200 border-amber-400/50">' + (bg ? bg.tag : "PUSH · 0.00u") + '</span>' +
+        '</div>' +
+        '<div class="text-[11px] text-[#D6D1E0] leading-snug pl-7">' +
+          '<strong class="text-[#A78BFA]">Pre-Fight Prediction Kept Visible:</strong> ' + b.pick + ' (' + b.prob + '%) · ' + (bg ? bg.explain : "") +
+        '</div>' +
+      '</div>';
+    }
     const isWinBet = bg && bg.tone === "bet_win";
     const isLossBet = bg && bg.tone === "bet_loss";
     const isSaved = bg && bg.tone === "pass_saved";

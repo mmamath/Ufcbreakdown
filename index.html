@@ -1595,16 +1595,20 @@ if (document.readyState === "loading") {
     if (pa[pa.length - 1] === pb[pb.length - 1] && pa[0].slice(0, 3) === pb[0].slice(0, 3)) return true;
     return na.includes(nb) || nb.includes(na);
   }
-  function parseMethod(comp) {
-    const d0 = comp.details && comp.details[0] && comp.details[0].type && comp.details[0].type.text;
-    const txt = String(d0 || "").toLowerCase();
-    if (txt.includes("decision")) return "Decision";
-    if (txt.includes("ko") || txt.includes("tko")) return "KO/TKO";
-    if (txt.includes("sub")) return "Submission";
-    if (txt.includes("draw")) return "Draw";
-    if (txt.includes("no contest") || txt.includes("nc")) return "No Contest";
+  function parseMethod(comp, hasWinner) {
+    const details = comp.details || [];
+    const allTxt = details.map(d => String((d && d.type && d.type.text) || "")).join(" ").toLowerCase();
     const pd = Number(comp.status && comp.status.period || 0);
     const clk = String(comp.status && comp.status.displayClock || "");
+    if (!hasWinner) {
+      if (allTxt.includes("draw")) return "Draw";
+      if (allTxt.includes("no contest") || allTxt.includes("low blow") || allTxt.includes("eye poke") || allTxt.includes("foul")) return "No Contest";
+      if ((pd === 3 || pd === 5) && clk === "5:00") return "Draw";
+      return "No Contest";
+    }
+    if (allTxt.includes("decision")) return "Decision";
+    if (allTxt.includes("ko") || allTxt.includes("tko") || allTxt.includes("kotko")) return "KO/TKO";
+    if (allTxt.includes("sub")) return "Submission";
     if ((pd === 3 || pd === 5) && clk === "5:00") return "Decision";
     return "Finish";
   }
@@ -1635,15 +1639,16 @@ if (document.readyState === "loading") {
         if (state !== "post") return;
 
         evDone++;
-        const method = parseMethod(match);
-        const round = Number(st.period || 0);
-        const clock = st.displayClock || "";
         const wObj = (match.competitors || []).find(x => x.winner);
         const winner = wObj && wObj.athlete ? wObj.athlete.displayName : null;
+        const isPush = !winner;
+        const method = parseMethod(match, !!winner);
+        const round = Number(st.period || 0);
+        const clock = st.displayClock || "";
 
-        if (method === "Draw") {
+        if (isPush || method === "Draw" || method === "No Contest") {
           evAllD++;
-        } else if (method !== "No Contest" && winner) {
+        } else {
           const hit = namesMatch(winner, b.pick);
           if (hit) evAllW++; else evAllL++;
           if (b.high_conv) {

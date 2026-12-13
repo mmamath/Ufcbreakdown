@@ -349,17 +349,25 @@ function computeEngineRecord(fighterId) {
     if (lr && lr.state === "post") {
       liveGraded += 1;
       let outcome = "LOSS";
-      if (lr.method === "Draw") { d += 1; outcome = "DRAW"; }
-      else if (lr.method === "No Contest") { nc += 1; outcome = "NC"; }
-      else if (lr.pickHit) { w += 1; outcome = "WIN"; }
-      else { l += 1; outcome = "LOSS"; }
+      const isPush = lr.isPush || !lr.winner || lr.method === "Draw" || lr.method === "No Contest";
+      if (isPush) {
+        if (lr.method === "Draw") { d += 1; outcome = "PUSH (DRAW)"; }
+        else { nc += 1; outcome = "PUSH (NC)"; }
+      } else if (lr.pickHit) {
+        w += 1; outcome = "WIN";
+      } else {
+        l += 1; outcome = "LOSS";
+      }
+      const resStr = isPush
+        ? (lr.method + " · Push" + (lr.round > 0 ? " (R" + lr.round + " " + lr.clock + ")" : ""))
+        : (lr.winner + " def. " + lr.loser + " (" + lr.method + (lr.round > 0 ? " · R" + lr.round + " " + lr.clock : "") + ")");
       history.push({
         event: b.event + " (Live)",
         card: b.card + " · " + b.weight,
         oppId,
         oppName,
         predDetail: b.predicted_winner_name + " (" + b.prob + "%)",
-        resultDetail: lr.winner + " def. " + lr.loser + " (" + lr.method + (lr.round > 0 ? " · R" + lr.round + " " + lr.clock : "") + ")",
+        resultDetail: resStr,
         outcome,
         href: "next-card.html?bout=" + b.num_id
       });
@@ -1498,16 +1506,20 @@ if ("serviceWorker" in navigator) {
     if (pa[pa.length - 1] === pb[pb.length - 1] && pa[0].slice(0, 3) === pb[0].slice(0, 3)) return true;
     return na.includes(nb) || nb.includes(na);
   }
-  function parseMethod(comp) {
-    const d0 = comp.details && comp.details[0] && comp.details[0].type && comp.details[0].type.text;
-    const txt = String(d0 || "").toLowerCase();
-    if (txt.includes("decision")) return "Decision";
-    if (txt.includes("ko") || txt.includes("tko")) return "KO/TKO";
-    if (txt.includes("sub")) return "Submission";
-    if (txt.includes("draw")) return "Draw";
-    if (txt.includes("no contest") || txt.includes("nc")) return "No Contest";
+  function parseMethod(comp, hasWinner) {
+    const details = comp.details || [];
+    const allTxt = details.map(d => String((d && d.type && d.type.text) || "")).join(" ").toLowerCase();
     const pd = Number(comp.status && comp.status.period || 0);
     const clk = String(comp.status && comp.status.displayClock || "");
+    if (!hasWinner) {
+      if (allTxt.includes("draw")) return "Draw";
+      if (allTxt.includes("no contest") || allTxt.includes("low blow") || allTxt.includes("eye poke") || allTxt.includes("foul")) return "No Contest";
+      if ((pd === 3 || pd === 5) && clk === "5:00") return "Draw";
+      return "No Contest";
+    }
+    if (allTxt.includes("decision")) return "Decision";
+    if (allTxt.includes("ko") || allTxt.includes("tko") || allTxt.includes("kotko")) return "KO/TKO";
+    if (allTxt.includes("sub")) return "Submission";
     if ((pd === 3 || pd === 5) && clk === "5:00") return "Decision";
     return "Finish";
   }
@@ -1560,17 +1572,19 @@ if ("serviceWorker" in navigator) {
         const lObj = (match.competitors || []).find(x => !x.winner);
         const winner = wObj && wObj.athlete ? wObj.athlete.displayName : null;
         const loser = lObj && lObj.athlete ? lObj.athlete.displayName : null;
-        const method = state === "post" ? parseMethod(match) : null;
+        const isPush = state === "post" && !winner;
+        const method = state === "post" ? parseMethod(match, !!winner) : null;
         const round = Number(st.period || 0);
         const clock = st.displayClock || "";
         b.live_result = {
           state,
           winner,
           loser,
+          isPush,
           method,
           round,
           clock,
-          pickHit: state === "post" && winner ? namesMatch(winner, b.predicted_winner_name) : null
+          pickHit: state === "post" && !isPush ? namesMatch(winner, b.predicted_winner_name) : null
         };
         sigParts.push(b.num_id + ":" + state + ":" + (winner || "") + ":" + (method || ""));
       });
