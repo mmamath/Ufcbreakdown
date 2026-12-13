@@ -339,26 +339,52 @@ function computeEngineRecord(fighterId) {
     });
   });
 
+  let livePending = 0;
+  let liveGraded = 0;
   upcoming.forEach(b => {
     const isA = b.fighter_a_id === fighterId;
     const oppId = isA ? b.fighter_b_id : b.fighter_a_id;
     const oppName = isA ? b.fighter_b_name : b.fighter_a_name;
-    history.push({
-      event: b.event,
-      card: b.card + " · " + b.weight,
-      oppId,
-      oppName,
-      predDetail: b.predicted_winner_name + " (" + b.prob + "%)",
-      resultDetail: "Scheduled Dec 12, 2026",
-      outcome: "PENDING",
-      href: "next-card.html?bout=" + b.num_id
-    });
+    const lr = b.live_result;
+    if (lr && lr.state === "post") {
+      liveGraded += 1;
+      let outcome = "LOSS";
+      if (lr.method === "Draw") { d += 1; outcome = "DRAW"; }
+      else if (lr.method === "No Contest") { nc += 1; outcome = "NC"; }
+      else if (lr.pickHit) { w += 1; outcome = "WIN"; }
+      else { l += 1; outcome = "LOSS"; }
+      history.push({
+        event: b.event + " (Live)",
+        card: b.card + " · " + b.weight,
+        oppId,
+        oppName,
+        predDetail: b.predicted_winner_name + " (" + b.prob + "%)",
+        resultDetail: lr.winner + " def. " + lr.loser + " (" + lr.method + (lr.round > 0 ? " · R" + lr.round + " " + lr.clock : "") + ")",
+        outcome,
+        href: "next-card.html?bout=" + b.num_id
+      });
+    } else {
+      livePending += 1;
+      const liveTxt = (lr && lr.state === "in")
+        ? ("LIVE IN OCTAGON" + (lr.round > 0 ? " · R" + lr.round + " " + lr.clock : " · Walkouts"))
+        : "Scheduled Dec 12, 2026";
+      history.push({
+        event: b.event,
+        card: b.card + " · " + b.weight,
+        oppId,
+        oppName,
+        predDetail: b.predicted_winner_name + " (" + b.prob + "%)",
+        resultDetail: liveTxt,
+        outcome: "PENDING",
+        href: "next-card.html?bout=" + b.num_id
+      });
+    }
   });
 
   return {
     w, l, d, nc, cancelled,
-    pending: upcoming.length,
-    gradedCount: graded.length,
+    pending: livePending,
+    gradedCount: graded.length + liveGraded,
     display: w + "–" + l + "–" + d,
     history
   };
@@ -1453,5 +1479,122 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5e27b45f897649ccba13acfea7752602"}'></script><!-- End Cloudflare Web Analytics -->
+
+<script>
+(function() {
+  const ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard";
+  const POLL_MS = 45000;
+  let lastSig = "";
+  let timer = null;
+
+  function normName(s) {
+    return String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function namesMatch(a, b) {
+    const na = normName(a), nb = normName(b);
+    if (!na || !nb) return false;
+    if (na === nb) return true;
+    const pa = na.split(" "), pb = nb.split(" ");
+    if (pa[pa.length - 1] === pb[pb.length - 1] && pa[0].slice(0, 3) === pb[0].slice(0, 3)) return true;
+    return na.includes(nb) || nb.includes(na);
+  }
+  function parseMethod(comp) {
+    const d0 = comp.details && comp.details[0] && comp.details[0].type && comp.details[0].type.text;
+    const txt = String(d0 || "").toLowerCase();
+    if (txt.includes("decision")) return "Decision";
+    if (txt.includes("ko") || txt.includes("tko")) return "KO/TKO";
+    if (txt.includes("sub")) return "Submission";
+    if (txt.includes("draw")) return "Draw";
+    if (txt.includes("no contest") || txt.includes("nc")) return "No Contest";
+    const pd = Number(comp.status && comp.status.period || 0);
+    const clk = String(comp.status && comp.status.displayClock || "");
+    if ((pd === 3 || pd === 5) && clk === "5:00") return "Decision";
+    return "Finish";
+  }
+
+  function rerenderActiveView() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("compare") !== null) {
+        if (typeof renderCompareBody === "function") renderCompareBody();
+        return;
+      }
+      const rawSlug = params.get("fighter");
+      if (!rawSlug) {
+        if (typeof filterDirectory === "function" && document.getElementById("dir-grid")) {
+          filterDirectory();
+        } else if (typeof renderDirectory === "function") {
+          renderDirectory();
+        }
+        return;
+      }
+      if (typeof sanitizeSlug === "function" && typeof FIGHTERS_BY_SLUG !== "undefined" && typeof renderProfile === "function") {
+        const m = FIGHTERS_BY_SLUG[sanitizeSlug(rawSlug)];
+        if (m) renderProfile(m);
+      }
+    } catch (e) {}
+  }
+
+  async function pollFightersLive() {
+    if (!window.FIGHTERS_DB || !Array.isArray(window.FIGHTERS_DB.upcoming_bouts)) return;
+    try {
+      const resp = await fetch(ESPN_SCOREBOARD_URL + "?_t=" + Date.now(), { mode: "cors", cache: "no-store" });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const ev = ((data && data.events) || []).find(e => /335|oliveira|lopes/i.test(e.name || "")) || (data && data.events && data.events[0]);
+      if (!ev) return;
+      const comps = ev.competitions || [];
+      const sigParts = [];
+      let allDone = true;
+
+      window.FIGHTERS_DB.upcoming_bouts.forEach(b => {
+        const match = comps.find(c => {
+          const names = (c.competitors || []).map(x => (x.athlete && x.athlete.displayName) || "");
+          return names.some(n => namesMatch(n, b.fighter_a_name)) && names.some(n => namesMatch(n, b.fighter_b_name));
+        });
+        if (!match) { allDone = false; return; }
+        const st = match.status || {};
+        const state = (st.type && st.type.state) || "pre";
+        if (state !== "post") allDone = false;
+        const wObj = (match.competitors || []).find(x => x.winner);
+        const lObj = (match.competitors || []).find(x => !x.winner);
+        const winner = wObj && wObj.athlete ? wObj.athlete.displayName : null;
+        const loser = lObj && lObj.athlete ? lObj.athlete.displayName : null;
+        const method = state === "post" ? parseMethod(match) : null;
+        const round = Number(st.period || 0);
+        const clock = st.displayClock || "";
+        b.live_result = {
+          state,
+          winner,
+          loser,
+          method,
+          round,
+          clock,
+          pickHit: state === "post" && winner ? namesMatch(winner, b.predicted_winner_name) : null
+        };
+        sigParts.push(b.num_id + ":" + state + ":" + (winner || "") + ":" + (method || ""));
+      });
+
+      const sig = sigParts.join("|");
+      if (sig && sig !== lastSig) {
+        lastSig = sig;
+        rerenderActiveView();
+      }
+      if (allDone && timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    } catch (e) {}
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => {
+      pollFightersLive();
+      timer = setInterval(pollFightersLive, POLL_MS);
+    }, 150);
+  });
+})();
+</script>
+
 </body>
 </html>

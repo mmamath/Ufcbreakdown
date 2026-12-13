@@ -283,9 +283,9 @@
         <div id="live-kpi-pnl-sub" class="text-[11px] text-emerald-200/80 mt-0.5">0 bets settled</div>
       </div>
       <div class="rounded-xl bg-[#100D19]/90 border border-amber-500/35 p-3">
-        <div class="text-[10px] font-mono uppercase tracking-wider text-amber-300">Discipline &amp; Parlays</div>
+        <div class="text-[10px] font-mono uppercase tracking-wider text-amber-300">Live +EV Parlays</div>
         <div id="live-kpi-disc" class="text-xl font-black font-mono text-amber-300 mt-0.5">--</div>
-        <div id="live-kpi-disc-sub" class="text-[11px] text-[#AAA3B5] mt-0.5">Chalk traps dodged</div>
+        <div id="live-kpi-disc-sub" class="text-[11px] text-[#AAA3B5] mt-0.5">3 sprinkles tracked live</div>
       </div>
     </div>
 
@@ -2435,17 +2435,33 @@ if (document.readyState === "loading") {
     }
     setTxt("live-kpi-pnl-sub", (betWins + betLosses) + " bet" + ((betWins + betLosses) === 1 ? "" : "s") + " settled (" + betWins + "-" + betLosses + ")");
 
-    const yDone = map[11] && map[11].state === "post" && map[11].pickHit;
-    const lDone = map[1] && map[1].state === "post";
-    let discTitle = passesSaved + " Dodged";
-    let discSub = "Negative-EV chalk misses skipped";
-    if (yDone && !lDone) {
-      discTitle = "Leg 1 ✓ · " + passesSaved + " Dodged";
-      discSub = "+424 Parlay live (needs Lopes)";
-    } else if (yDone && lDone) {
-      const lHit = map[1].pickHit;
-      discTitle = (lHit ? "+424 CASHED · " : "") + passesSaved + " Dodged";
-      discSub = lHit ? "Lopes + Yannis parlay hit (+1.06u)" : "Negative-EV chalk misses skipped";
+    let pWon = 0, pLost = 0, pPnl = 0, pHalf = null;
+    PARLAY_DEFS.forEach(pd => {
+      const sts = pd.legs.map(lg => {
+        const rr = map[lg.id];
+        if (!rr || rr.state !== "post") return "open";
+        return namesMatch(rr.winner, lg.side) ? "won" : "lost";
+      });
+      if (sts.every(s => s === "won")) { pWon++; pPnl += pd.payout; }
+      else if (sts.some(s => s === "lost")) { pLost++; pPnl -= pd.stake; }
+      else if (sts.some(s => s === "won")) {
+        const wLeg = pd.legs[sts.indexOf("won")].side.split(" ").pop();
+        const oLeg = pd.legs[sts.indexOf("open")].side.split(" ").pop();
+        pHalf = { key: pd.key, wLeg, oLeg };
+      }
+    });
+    const pOpen = PARLAY_DEFS.length - pWon - pLost;
+    let discTitle = pOpen + " of " + PARLAY_DEFS.length + " Open";
+    let discSub = "Tracked outside singles";
+    if (pOpen === 0) {
+      discTitle = pWon + "-" + pLost + " (" + (pPnl >= 0 ? "+" : "") + pPnl.toFixed(2) + "u)";
+      discSub = "All 3 +EV parlays settled";
+    } else if (pHalf) {
+      discTitle = "Leg 1 ✓ (" + pHalf.key + ")";
+      discSub = pHalf.wLeg + " ✓ · Needs " + pHalf.oLeg + " (" + pOpen + " live)";
+    } else if (pWon > 0) {
+      discTitle = pWon + " Cashed (+" + pPnl.toFixed(2) + "u)";
+      discSub = pOpen + " parlay" + (pOpen === 1 ? "" : "s") + " still open";
     }
     setTxt("live-kpi-disc", discTitle);
     setTxt("live-kpi-disc-sub", discSub);
@@ -2457,7 +2473,7 @@ if (document.readyState === "loading") {
         const r = map[b.id];
         if (r.state === "in") {
           return '<button type="button" onclick="scrollToBout(\'bout-' + b.id + '\')" class="text-left rounded-xl bg-amber-500/15 border border-amber-400/50 p-2.5 hover:bg-amber-500/20 transition">' +
-            '<div class="flex items-center justify-between gap-1 text-[10px] font-mono font-bold text-amber-300"><span>● LIVE · BOUT #' + b.id + '</span><span>R' + r.round + ' ' + r.clock + '</span></div>' +
+            '<div class="flex items-center justify-between gap-1 text-[10px] font-mono font-bold text-amber-300"><span>● LIVE · BOUT #' + b.id + '</span><span>' + (r.round > 0 ? ('R' + r.round + ' ' + r.clock) : 'WALKOUTS') + '</span></div>' +
             '<div class="font-bold text-[#F5F3F8] truncate mt-0.5">' + b.matchup + '</div>' +
             '<div class="text-[11px] text-[#AAA3B5] truncate">Pick: ' + b.pick + ' (' + b.prob + '%)</div>' +
           '</button>';
@@ -2543,7 +2559,7 @@ if (document.readyState === "loading") {
     const r = window.LIVE_RESULTS_MAP && window.LIVE_RESULTS_MAP[b.id];
     if (!r || r.state === "pre") return "";
     if (r.state === "in") {
-      return '<span class="px-2 py-0.5 rounded bg-amber-500/25 border border-amber-400/60 text-amber-200 font-mono text-[10px] font-black animate-pulse">● LIVE R' + r.round + ' ' + r.clock + '</span>';
+      return '<span class="px-2 py-0.5 rounded bg-amber-500/25 border border-amber-400/60 text-amber-200 font-mono text-[10px] font-black animate-pulse">● ' + (r.round > 0 ? ('LIVE R' + r.round + ' ' + r.clock) : 'WALKOUTS') + '</span>';
     }
     if (r.pickHit) {
       return '<span class="px-2 py-0.5 rounded bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 font-mono text-[10px] font-black">✓ PICK HIT</span>';
@@ -2555,7 +2571,7 @@ if (document.readyState === "loading") {
     const r = window.LIVE_RESULTS_MAP && window.LIVE_RESULTS_MAP[b.id];
     if (!r || r.state === "pre") return "";
     if (r.state === "in") {
-      return '<div class="mt-1 text-[10px] font-mono text-amber-300 font-bold">● LIVE IN OCTAGON · R' + r.round + ' ' + r.clock + '</div>';
+      return '<div class="mt-1 text-[10px] font-mono text-amber-300 font-bold">● ' + (r.round > 0 ? ('LIVE IN OCTAGON · R' + r.round + ' ' + r.clock) : 'WALKOUTS · STARTING NOW') + '</div>';
     }
     const bg = r.betGrade;
     const resCls = r.pickHit ? "text-emerald-300" : "text-rose-300";
@@ -2568,7 +2584,7 @@ if (document.readyState === "loading") {
     if (!r || r.state === "pre") return "";
     if (r.state === "in") {
       return '<div class="mt-2 rounded-lg bg-amber-500/15 border border-amber-400/45 px-3 py-2 flex items-center justify-between gap-2 text-[11px] font-mono">' +
-        '<span class="text-amber-200 font-bold">● FIGHT IN PROGRESS (Round ' + r.round + ' · ' + r.clock + ')</span>' +
+        '<span class="text-amber-200 font-bold">● FIGHT IN PROGRESS ' + (r.round > 0 ? ('(Round ' + r.round + ' · ' + r.clock + ')') : '(Walkouts · Starting Now)') + '</span>' +
         '<span class="text-[#F5F3F8]">Pre-Fight Prediction Locked: ' + b.pick + ' (' + b.prob + '%)</span>' +
       '</div>';
     }
