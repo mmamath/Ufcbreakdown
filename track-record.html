@@ -32,6 +32,122 @@
       background-color: var(--mp-purple) !important;
       color: var(--mp-text) !important;
     }
+
+    /* Unified Sculpted UFC Championship Belt Bar (Molten Silk + Subtle Violet) */
+    .belt-silhouette-clip {
+      clip-path: polygon(
+        1.0% 50%, 2.0% 28%, 4.5% 20%, 26.0% 18%, 30.5% 10%, 35.5% 4%,
+        64.5% 4%, 69.5% 10%, 74.0% 18%, 95.5% 20%, 98.0% 28%, 99.0% 50%,
+        98.0% 72%, 95.5% 80%, 74.0% 82%, 69.5% 90%, 64.5% 96%,
+        35.5% 96%, 30.5% 90%, 26.0% 82%, 4.5% 80%, 2.0% 72%
+      );
+    }
+    .belt-obsidian-bg {
+      background:
+        radial-gradient(ellipse 60% 120% at 50% 0%, rgba(139, 92, 246, 0.14) 0%, transparent 62%),
+        linear-gradient(180deg, #06040B 0%, #0E0A18 46%, #090712 100%);
+      box-shadow: inset 0 5px 16px rgba(0, 0, 0, 0.96), inset 0 -4px 12px rgba(0, 0, 0, 0.85);
+    }
+    @keyframes moltenTide {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    @keyframes liquidWaveGlide {
+      0% { transform: translate3d(-135%, 0, 0) skewX(-22deg); opacity: 0; }
+      18% { opacity: 0.78; }
+      68% { opacity: 0.78; }
+      88% { opacity: 0; }
+      100% { transform: translate3d(245%, 0, 0) skewX(-22deg); opacity: 0; }
+    }
+    @keyframes counterDrift {
+      0% { transform: translate3d(-24%, 0, 0) scaleX(1.02); opacity: 0.32; }
+      50% { transform: translate3d(24%, 0, 0) scaleX(1.18); opacity: 0.64; }
+      100% { transform: translate3d(-24%, 0, 0) scaleX(1.02); opacity: 0.32; }
+    }
+    @keyframes plasmaMeniscus {
+      0%, 100% { opacity: 0.72; transform: translateX(-50%) scale(0.95, 0.96); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.08, 1.05); }
+    }
+    @keyframes rimGlintSweep {
+      0% { transform: translate3d(-120%, 0, 0) skewX(-28deg); opacity: 0; }
+      25% { opacity: 0.55; }
+      65% { opacity: 0.55; }
+      100% { transform: translate3d(240%, 0, 0) skewX(-28deg); opacity: 0; }
+    }
+    @keyframes beltRevealScale {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .belt-fill-subtle-violet {
+      background: linear-gradient(
+        98deg,
+        #5B21B6 0%,
+        #4C1D95 10%,
+        #0F766E 36%,
+        #0D9488 56%,
+        #10B981 78%,
+        #34D399 100%
+      );
+      background-size: 165% 100%;
+      animation: moltenTide 9s ease-in-out infinite alternate;
+    }
+    .belt-liquid-mask {
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 20px), rgba(0, 0, 0, 0.72) calc(100% - 9px), transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 20px), rgba(0, 0, 0, 0.72) calc(100% - 9px), transparent 100%);
+      transform-origin: left center;
+      animation: beltRevealScale 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transition: width 760ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: width, transform;
+    }
+    .belt-liquid-aurora {
+      position: absolute;
+      inset: -15% -24%;
+      background: radial-gradient(ellipse 42% 130% at 50% 45%, rgba(255, 255, 255, 0.24) 0%, rgba(167, 243, 208, 0.12) 44%, transparent 74%);
+      animation: counterDrift 7.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .belt-liquid-sweep {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 54%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.06) 24%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0.06) 76%, transparent 100%);
+      animation: liquidWaveGlide 6.8s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+      pointer-events: none;
+    }
+    .belt-bevel-glass {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.08) 26%, transparent 52%, rgba(0, 0, 0, 0.24) 100%);
+      pointer-events: none;
+    }
+    .belt-meniscus-glow {
+      position: absolute;
+      top: 4%;
+      bottom: 4%;
+      width: 34px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse 52% 58% at 50% 50%, rgba(209, 250, 229, 0.82) 0%, rgba(52, 211, 153, 0.44) 38%, rgba(16, 185, 129, 0.12) 68%, transparent 100%);
+      animation: plasmaMeniscus 3.8s ease-in-out infinite;
+      transition: left 760ms cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      will-change: left, transform, opacity;
+    }
+    .belt-rim-glint {
+      position: absolute;
+      inset: 0;
+      width: 38%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+      animation: rimGlintSweep 7.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .belt-fill-subtle-violet, .belt-liquid-mask, .belt-liquid-aurora,
+      .belt-liquid-sweep, .belt-meniscus-glow, .belt-rim-glint {
+        animation: none !important;
+      }
+    }
   </style>
   <link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRuQQAABXRUJQVlA4INgQAACQOwCdASqAAIAAPj0aikMiIaEVS274IAPEoGcA0ECiD+y0bj3KAxlv/0M+KN03fMR52fpy/zPqAfzLqT+ix9VX+/f7LqAP//jYd7PkF9g+zH7s81PqzzI+y/6f8e/x8++f8x/wPyA/ID2Z6IH2Eew/8n+Nn5hccGAX6o/5T8gP7p8Tv3nmT9mPuA+gD+a/1D/Qfl5/UufY+5eoR/RP7R/sv7t+T3yYf8P+j/M72v/V//l9wr+bf2X/df3395f8R80f//9v37Uf//3N/2C/+6iPDDyjKGnM+32JLpb0IMsYRsVC8fvyGlpI4mqqEcmXJMLTDwehC9Iuqrbh+PbvgrBtvDGlofT//VBf1exuwintSlybJ0fRbeGEe8S8Y0RoOC/v3v91T9aF4bWANXags9ofonKIPD5HqOWf+p0EjXqkjNngGDNvkOuNkj5lF0NbxHNvygtOVpmXOnmXzTuCQMAv7jcXiIahHpXqfcRsfLsexNgmMEl8uIkFwxtWM0P06PUyxSC2nndbhz76wbt33QlwapgBVT6gAz6zuZAvmBzrSYbWbCqiecvSXmyLFUbTreMDvsff03sV4Cm/Jz65kyeGZdlhbgBJ5d4sNxi0cj/YOIG8/8TGXfrm4splOsB1lbokud06AAD+/oDV+k/R/O+FBS3pJ4yjhhepmaBaVtU1epruYVgTd1zAE8e+mT+sk1y85rJ2De8s7Nv3UbqH1uestbLfJzLKrosX7CPVF6rCQPiaJn+NEdGyenGZkjfkZ6wsc0s7VkA/BPbTyKIuVzq19Tr369NAoTR5uneR+2MAwlWnyNwzVLBl97pxT6bbOMhkuvcwWodz2EBnoEt7ea4UEpNYMCncuVNsU3ddo5uWRstiWeTlD8tz0SZ1//djCaXMmPqKyEabxALdwQ8ppR5JaHeRhWDAbHUbeOXbtREBb33bCAdBLAD8GrekYnwKZdW0dcA59XGxgBuK74dzLh2WebEO+5arb5wxcfhJgvQ/mmxSJR/NNikb3QEd9q/Ye7xlAg72UDdFEFVXnNWLqRqicEveGvGKkbyLQFApfhg1Mwk2Gyti2y27CzahALwX/lKZ/8PxfT+ooKj2e9KYE+iW/5b6FpR0tXppC4SGonvwpPPGJP3MDlgZJCyThWDOEITixjwksqPs5ZAUbpI4pzJpBIobcvXYNek7NyJrj+LJ4tp/VJXZQS+1cNWy2rL1xeUMw1qjcvTFjS6vJ/ZM9vZci+XqpfQrkol6fLZ2fhJIsciRp+MK1S8oBZZ+qou9sekAmCf/4CqHr5+cfoCkQi/Ce22+VHiuf2CmvJ3NUmMHRcPU4w7yLPmJ3OmJvxbnLz+TgB6YTOfZsIWM1ddmGpyXQ+w85ibY4L3ywnLwdrvL2huxvJtmgpDmO0fG1znZNzH14j/x5m0/I3xU23RpdPI9EZl0bHSMFis6J0LEv6ttY6j7f2hVOv2WjLupG7pc0UDUtGIwcKJxKFraxfs2pVHOv/Ww0WoLWmqVVAms2D0U/ktb++ecV1CRQYKlz1HMmMt9lnS6oto8DLI+BKcH+V37w67+DjfnwhNABdP+WCKbmnVtPusK/sbyGjqm0sjkZKWwJd7ieU65ugSxEZx0ySjrf/bxaabFHl9vy83YWUKwfqtgXLyXUuQBpZbDP9HzwcZlB1uXbIAnkaHEXEJDa+2Oz5i22gqmIrRodkchbPnpoUSce0AvZR7CpvbBBIRWHYwfFau3bW2i4Ha57VLuUwHhZHSxi5QglpdPqyw02MYzIopitr2f0U1/Age/8BhXqkjt7wYHBfDvLtKilIXb9eXb12Dnmjnv2BZafc7nFhIykP4QB7KmDVgWhpDP3RlXOqvK0jXPJcb/VMahAY+Unx8DXzydkXdI0YiebNg4aJnQ3GkazQkmoA461Oc8b6U9WYszjJaMLbKCHre8JXb9l/pOlCzHspl46c+4Q5dtDU6MksF/482/4U5RY8Y2id5Fr2bUiMJ6tiBQbBYYnJ60xZkxsJ3cGwvnHytWnia/Opnk/zoEurzNSXvVA8e+poehkWegrW4qA6twxAHXgG3KPcETXJryQJIPHpaHMu3FlGEt4Z5no0gsHRLxIo9s7LkZUF75bXDgi6D5dDMrijAeG0CcAvFx9vrkirkcSoqYJOWzEixgkUesRSGZICXNGFy7UR65gSPeEG62Wo9XgMhuzKSkPEV9LZnKF8GZ7ooh9szxWG2yQEEKu08JENTrhONljMt47tgwQ8uLPL5qWKH3AA0FENA0/4TNiz4IMjvtn4xccW0BD5znYlx309n2W1wTw8cp7HZ8Gl5Ep7LP7Fv/pDTGIaoFQ+9IFkoiNsTLO5LXWuhnOgfXR6+Y2ulZqXrrh6t/OB9udKmgYfluauZ6EZ08vgNssIQi2nUQQSPZ1BgtXzSoublwjvK9nWbK4TXzCHj9m3yfUkEtWF2/2ZeiOCiEkQG850UvZZ0XPbJdSqVOO5uHhDukQhocnbUSlE8t0bYLOPRONx+WdtzuZzKZ3uQuHe1qavNh1C0hk9gnP7gsDpEaFBCOQS2/D/5XfRHzY6h2P6/dMta0+W7kHA1qDiqpiX3/4P9AwedvVVDDPzlfOM0TGHGOE6pKpghIK2sPr+BXnt9Y1AcU+lfFFu57NXpNXwIH9T5I4wvrH/NBrjjoTp3yeYU/AFfyX7LBvgwRvM1dKe0QPmN9VNbdP98e9oUrqppOnVUkjWgfwZq68ijKrEqUQcQBOhFpLFuLbNTID0u8Pot5cbzS30kRBJWa4VGgYGUcIUE+QVzJE0avcH9eYpfzEKlSWTQDf8nzxjhsVTTPb+xK4JYXVF8Kj8UIwesj8t8wJU58f2eOCvvY2v8xbF9JXMI53Xks+5kyMMbSO6roto+eZOG2uOIbhAx5v+fog2WyfU15unKpajV7yWIuLR/3YhS14bzexnf/oThLzfPoFt5hrr1ai74xiUnhUokDRTwq3KexJfpYdfSp/GzsFzwBQf4f+QcpFEGbQV0Hv/vX/5mcPee1m45yfLeG5Q/P4Q55r9Q8Vh3WbxrfoEzQOQF0VQv0TL6a/sa+Kxwf7XT2uD8WubtIkQ6qp7s37viQUXmtyAU5DnN2EhGp8/nbcKSsh8vbyqvxH6BFvle+8iI1yqk+bBNXx0I5d93oZ3rrSz3fLXEZDUZUyNHn2ohIhEoUmUL8syFhjHeiAvUiCddkPqH8w0l4qogctcJHX4U3LM0rdzAoLrQf/ilRpJ6CDd7C49Q30ycr17qQ/X+NXaChcRa40j8QiBL/tanFycDiJrkJgH283sZR9Uqcxgnw3OCqePUO/VKPb3nraIuiGZPnGW9UIufeQEDd5WJuhrZHFbgn0j28ZLzi8LgtIti1OwWMi5bVMSPKsN6+x9P0JkTO4UV4RO6PlPJTnphpFVYAQjhDXac+epeHw98Udboks9e6j/T4gg1/I9BWz1G8XvrU/i4234N59Nisgc0/iMv/+Zedw6C2hkJt9I80hG+d2qjXDzXAB8Fac+JsntWfE+EfnQOxpY5yqpjpkTyfOTxG4wbMjenEX+DLS9sOYfCW9VBIah1yjsLgIJdC/feV+WX7Pipj8TtZtHRKdM63x7V6c76w50osLLb6MRri9De0f5g//qNJU6JbXbA2Ct0lSrxZyp46EicFXovRkfY9qo7W5E1HAWYT2T1TLiUwYrExWSFI7ZfslZDeJF521iZs+HJZ8PrE/zi6rzRAHmHbNnqgkxHwXe1fD/+TAMf4w/Vaq8v9jS4YrTt2/lFMVjanCG0z5YyDWDh50lwI6CNMsbImaoY1COwe31Y5rFyhtnSWkTQRYMUjWQoEJ7de2koQQg3Nt8+otlqUUYFxesG8eWPDuY9lkHOErc3m5lO3yZnoNGHxNNca2//5PznOrLsdBRwijUPcmL5yDo+LdMFkj/VdZeE6vNDd9j4TH2A6YOqi97s6yONhEdh079qAcl8xO/ooD7GQ123/+W7gZbUw/st0DM6Z3sY7/xcVU6hGluANYQpgheOfXSLXCOfrL6V3fM7W6aiBWe5+CsQonoYjx4tZKt7a+3jjJ0kcpPiPV4sM7km9+Bq/3JHH6CVXCelgUpd8yqrc/ZDjiRk9KdPXyjO+tnllMGZfxG0dIxXguv8/v5jhOsE8LcnFQB1rc4Mku9WNoKkL6moFpox9HHTWXYn15ALvkEqeRKiDP2O5GpAVNDwSmoNCr99egmordXFYvUAfD5jqupd/ZKoz0huU8ABME8CrsTmw+tokIG3+wUj0EA3mnamJq1JaC1Z8Jg4gJWV2Aga2+OeDDwxivYVrpPAdNAPXNfKJ7I/iShRvfzodeb49wgR5rqwGFUTO4KurCOJOuHcQfjC3pV80bnZ2+EjXktrAw9N37eK2YVfa8nxC0rVuWcOB3/UzZCQl5B8Uhjwzzo5gaGuejeOLc7q8WQHhM1NPcSSCceePaMETRHZl1oFYZedc/MuetCuTfXsg8NxaeH6fo8RPcWAoWAjEJ7SRGWAHv/Evm3ONH+M31vfwHJIiuzBiI7eAMjWn70+Qi/CV6bI7Pfe5rNsiG1j6aMw3YaAUTtFPZcRxpQ4eAlhct8MXkmeYsYTf6k+bc6wb8Owl3UMrcybEFKBZUilvK5Yx3/1p/CXtN/qFL0Vndu4vDA89XkeJLj0a6Nu9ZQuvvXGQfoD538LkkkNW9xm7vC96COzS/baMjX9sNmZQ0ULn41i0AYIy1ZipS9aXor2c8u7ZcOK3mLrgVbILPVZKq4NUWG2C9pEvtqZjuIHjY5miXv97bXq97qBv+DaaJIhVbpb0BhUKZbi3yF5dJrMmJ63sd8HRRgQz2cpl7aXHJrXGE5QfN3eE9si3OqHi7JV6vajs/kzO1c8BTPRP8yhqnS9Laxi6LX0ybinYuUgbhwWaxlC7VmkXDfSyVmUIm7Q6JOx8fSGD8KDxsmppRcWyYcfH+ZVtHUEjqozbCJjYTKKAzm48kCCBEBNnzQQOoXy/5AG6m9DT83VG/3Qpyu2wd1FfVDF65+tGLG94guPUIMgtW8IyZmCTdCyfdp/0O0ulMkTSImspFdYul0sZKuv3guUkrpbrqFiOS3D0uysvJDE6p2PjeBCd9Zx0WvROArXyb4Ie/FyjRq88z33viUpK3mHOqt1sMCFXBHc0jFI0Pilk+PBOYtSAw+HIPF10HNhCaLTuWXIJ/T4PeXOygjzViMGf0n5m4akQoURLxiDPaCzOs9Cv0McMTeLgv6lisT30ll98kXOy2TwNqiMgj9YOMsM//Yp7EowMZgQqAIoROoiJJFeiCGBxT0FIcenBzYhYSNq7Oq/zINWYzrQl8SFcwHrIETS8HQul8isUJw3wN/X+XcZuvFzUwsYvmTfnOajNVLOphIZ76stZiV3qa+ErVy9fdfFN9dj0BlvuXKNoegKUmYi+hcO3cNiEgS+lM+EElyEcH6w5b08zUQ0oz5WhWa29+bJGK8Sz9jH3wRV+knDYOEBOWvx/Nr6D0N0ChctvFiFAwBkJZSumJf+IwQZmnrS3fHaunlLjjO8LRUBog3odLqW60ROWLGmY8I3bQNwsOqe3KzPeB0HRV21fSEyvz0JFFauO1WZvjLKf1Wd8GQyeH4mC7Oi6Ufop/p4sgBe6khljmM+Mp3B2R0Y4RAmovRQmxfQbbEMbSscwjzm0h4SXCUN085SlthO8fvwpHpnSQa0qAfIMxYteTUO16+26wKQDJDwlez3qKJIV7jBJiuyqSTs0xpaAAAAA"/>
   <link rel="apple-touch-icon" href="data:image/webp;base64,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"/>
@@ -128,9 +244,59 @@
             <div class="text-xs font-mono font-bold text-[#F5F3F8] mt-1">29-11 (7-4-1 NC on UFC 335)</div>
           </div>
         </div>
-        <div class="w-full h-3.5 rounded-full bg-[#231C33] overflow-hidden mt-3 border border-emerald-500/20">
-          <div class="h-full rounded-full bg-gradient-to-r from-[#7041B8] via-emerald-500 to-emerald-300" style="width:72.5%"></div>
-        </div>
+          <div class="relative w-full h-[60px] sm:h-[64px] drop-shadow-[0_4px_24px_rgba(16,185,129,0.22)] mt-3.5">
+            <!-- Sculpted Championship Belt Interior + Subtle Violet Molten Silk Fill -->
+            <div class="belt-silhouette-clip belt-obsidian-bg relative w-full h-full overflow-hidden">
+              <div id="tr-gauge-fill" class="belt-liquid-mask belt-fill-subtle-violet relative h-full overflow-hidden" style="width:74.7%">
+                <div class="belt-liquid-aurora"></div>
+                <div class="belt-liquid-sweep"></div>
+                <div class="belt-bevel-glass"></div>
+              </div>
+              <div id="tr-gauge-meniscus" class="belt-meniscus-glow" style="left:72.5%"></div>
+              <div class="belt-rim-glint"></div>
+            </div>
+            <!-- Sculpted UFC Championship Belt Metallic Line-Art Overlay -->
+            <svg class="pointer-events-none absolute inset-0 w-full h-full z-20" viewBox="0 0 440 68" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="trBeltGaugeStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#A78BFA"/>
+                  <stop offset="45%" stop-color="#8B5CF6"/>
+                  <stop offset="75%" stop-color="#14B8A6"/>
+                  <stop offset="100%" stop-color="#34D399"/>
+                </linearGradient>
+              </defs>
+              <polygon points="4.4,34 8.8,19 19.8,13.6 114.4,12.2 134.2,6.8 156.2,2.7 283.8,2.7 305.8,6.8 325.6,12.2 420.2,13.6 431.2,19 435.6,34 431.2,49 420.2,54.4 325.6,55.8 305.8,61.2 283.8,65.3 156.2,65.3 134.2,61.2 114.4,55.8 19.8,54.4 8.8,49" stroke="url(#trBeltGaugeStroke)" stroke-width="1.9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              <polygon points="158,6.8 282,6.8 308,18.5 308,49.5 282,61.2 158,61.2 132,49.5 132,18.5" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.34" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              <polygon points="24,18.5 52,17.5 52,50.5 24,49.5 18,41.5 18,26.5" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.22" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              <polygon points="416,18.5 348,17.5 348,50.5 416,49.5 422,41.5 422,26.5" fill="#07050E" fill-opacity="0.72" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.56" stroke-width="1.25" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              <line x1="26" y1="16.8" x2="112" y2="15.6" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.28" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
+              <line x1="26" y1="51.2" x2="112" y2="52.4" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.28" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
+              <line x1="328" y1="15.6" x2="414" y2="16.8" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.28" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
+              <line x1="328" y1="52.4" x2="414" y2="51.2" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.28" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
+              <polygon points="164,10.5 276,10.5 296,20.5 296,47.5 276,57.5 164,57.5 144,47.5 144,20.5" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.22" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              <line x1="192" y1="6.4" x2="248" y2="6.4" stroke="#DDD6FE" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <line x1="192" y1="61.6" x2="248" y2="61.6" stroke="#6EE7B7" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <polygon points="410,22 356,21.2 356,46.8 410,46 415,40 415,28" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.28" stroke-width="0.9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              <circle cx="15" cy="27.5" r="1.7" fill="#DDD6FE" fill-opacity="0.58"/>
+              <circle cx="15" cy="40.5" r="1.7" fill="#DDD6FE" fill-opacity="0.58"/>
+              <circle cx="425" cy="27.5" r="1.7" fill="#6EE7B7" fill-opacity="0.62"/>
+              <circle cx="425" cy="40.5" r="1.7" fill="#6EE7B7" fill-opacity="0.62"/>
+              <circle cx="160" cy="10" r="1.3" fill="#C4B5FD" fill-opacity="0.65"/>
+              <circle cx="280" cy="10" r="1.3" fill="#6EE7B7" fill-opacity="0.65"/>
+              <circle cx="160" cy="58" r="1.3" fill="#C4B5FD" fill-opacity="0.65"/>
+              <circle cx="280" cy="58" r="1.3" fill="#6EE7B7" fill-opacity="0.65"/>
+            </svg>
+            <!-- Broadcast Typography Overlay -->
+            <div class="absolute inset-y-0 left-0 right-[22%] z-30 flex items-center pl-6 sm:pl-7 pointer-events-none">
+              <div class="flex items-baseline gap-1.5 sm:gap-2 drop-shadow-[0_1px_6px_rgba(0,0,0,0.98)]">
+                <span id="tr-gauge-pct" class="text-sm sm:text-[15px] font-black font-mono text-white tracking-tight">72.5%</span>
+                <span class="text-[10px] sm:text-[11px] font-extrabold font-mono uppercase tracking-[0.1em] text-white/90">CONFIDENT WIN RATE</span>
+              </div>
+            </div>
+            <div class="absolute inset-y-0 left-[79.1%] w-[16.8%] z-30 flex items-center justify-center pointer-events-none">
+              <span id="tr-gauge-cnt" class="text-[10px] sm:text-[11px] font-mono font-extrabold text-[#EDE9FE] tracking-wide">40/100</span>
+            </div>
+          </div>
       </div>
       <div class="bg-[#100D19]/80 border border-[#332941] rounded-lg px-4 py-2.5 space-y-1.5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
@@ -222,6 +388,53 @@
           <span class="text-xs font-mono text-[#AAA3B5] mr-1">$</span>
           <input id="vb-unit-input" type="number" min="1" step="1" value="10" oninput="renderBankrollUSD()" aria-label="Custom unit size in dollars" class="w-14 bg-transparent text-xs font-mono text-[#F5F3F8] focus:outline-none" />
         </div>
+      </div>
+    </div>
+
+
+    <!-- Interactive Bankroll & Per-Card ROI Chart (Zero-Dependency Offline SVG, Auto-Fed from window.BANKROLL_HISTORY) -->
+    <div id="vb-bankroll-chart-card" class="bg-[#100D19] border border-[#332941] rounded-xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-sm sm:text-base font-extrabold text-[#F5F3F8]">Bankroll Curve &amp; Per-Card ROI</h3>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-mono font-bold text-emerald-300">Auto-Synced</span>
+          </div>
+          <p id="vb-chart-sub" class="text-[11px] text-[#AAA3B5] mt-0.5">
+            Tracks wagered events starting at UFC Doha (100.00u start). UFC 334 (9-3-1) was accuracy-only (0u risked).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center bg-[#171321] border border-[#332941] rounded-lg p-0.5 text-[11px] font-semibold">
+            <button type="button" id="vb-tab-curve" onclick="setBankrollChartTab('curve')" class="px-2.5 py-1.5 rounded-md bg-[#7041B8] text-[#F5F3F8] transition">Bankroll + Card ROI %</button>
+            <button type="button" id="vb-tab-oos" onclick="setBankrollChartTab('oos')" class="px-2.5 py-1.5 rounded-md text-[#AAA3B5] hover:text-[#F5F3F8] transition">ROI % vs. OOS (+17.25%)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="vb-chart-series-bar" class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div class="inline-flex flex-wrap items-center gap-1.5">
+          <button type="button" id="vb-ser-both" onclick="setBankrollChartSeries('both')" class="px-2.5 py-1 rounded-md font-mono font-bold bg-[#211735] border border-[#8B5CF6]/70 text-[#F5F3F8] transition">Both Curves</button>
+          <button type="button" id="vb-ser-main" onclick="setBankrollChartSeries('main')" class="px-2.5 py-1 rounded-md font-mono font-semibold bg-[#171321] border border-[#332941] text-[#AAA3B5] hover:text-emerald-300 transition">Main Singles</button>
+          <button type="button" id="vb-ser-uni" onclick="setBankrollChartSeries('unified')" class="px-2.5 py-1 rounded-md font-mono font-semibold bg-[#171321] border border-[#332941] text-[#AAA3B5] hover:text-[#C4B5FD] transition">Unified (+Red Tab)</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-[10px] font-mono text-[#AAA3B5]">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-emerald-400 inline-block"></span>Main Curve</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-[#A78BFA] inline-block"></span>Unified Curve</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-emerald-500/35 border border-emerald-400/50 inline-block"></span>Card ROI % Bars</span>
+        </div>
+      </div>
+
+      <div class="w-full rounded-lg bg-[#0B0814] border border-[#2A2138] p-2 sm:p-3 overflow-hidden">
+        <svg id="vb-bankroll-svg" viewBox="0 0 680 265" class="w-full h-auto block select-none" role="img" aria-label="Interactive Bankroll Curve and Per-Card ROI Chart"></svg>
+      </div>
+
+      <!-- Tap/Click Card Inspector Readout (Synced Live with Unit Size) -->
+      <div id="vb-chart-detail" class="bg-[#171321] border border-[#332941] rounded-lg p-3 grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs"></div>
+
+      <div class="text-[11px] text-[#AAA3B5] leading-relaxed flex flex-wrap items-center justify-between gap-2">
+        <span><strong class="text-[#F5F3F8]">Risk-Cap Transparency:</strong> UFC Doha (35.00u risked, +101.0% ROI) ran under initial launch sizing. Starting with UFC Riyadh (18.31u Unified) and UFC 335 (8.60u Unified), Engine v5.1 enforces permanent caps (3.00u standard, 5.00u Rocket, 1.50u coin-flip), so per-card ROI % bars keep every event on the same apples-to-apples scale.</span>
       </div>
     </div>
 
@@ -1048,7 +1261,330 @@ if (document.readyState === "loading") {
         '</div>'
       ).join("");
     }
+    if (typeof window.renderBankrollChart === "function") window.renderBankrollChart(u);
   };
+
+  window.BANKROLL_HISTORY = {"start_u": 100.0, "oos_roi_pct": 17.25, "oos_odds_matched_n": 580, "oos_period": "Jan 2025 - Aug 2026", "events": [{"event_num": 1, "slug": "ufc334", "short_name": "UFC 334", "title": "UFC 334: Gane vs. Hokit", "date_iso": "2026-11-14", "date_display": "Nov 14, 2026", "staking_regime": "Accuracy Baseline (0u)", "all_record": "9-3-1", "conf_record": "9-3-1", "main_risked_u": 0.0, "main_profit_u": 0.0, "main_roi_pct": 0.0, "red_risked_u": 0.0, "red_profit_u": 0.0, "uni_risked_u": 0.0, "uni_profit_u": 0.0, "uni_roi_pct": 0.0, "cum_main_bankroll_u": 100.0, "cum_uni_bankroll_u": 100.0, "cum_main_roi_pct": 0.0, "cum_uni_roi_pct": 0.0, "wagered": false}, {"event_num": 2, "slug": "doha", "short_name": "UFC Doha", "title": "UFC Fight Night Doha: Procházka vs. Stirling", "date_iso": "2026-11-21", "date_display": "Nov 21, 2026", "staking_regime": "Pre-Cap Launch Sizing", "all_record": "9-3", "conf_record": "7-2", "main_risked_u": 35.0, "main_profit_u": 35.35, "main_roi_pct": 101.0, "red_risked_u": 0.0, "red_profit_u": 0.0, "uni_risked_u": 35.0, "uni_profit_u": 35.35, "uni_roi_pct": 101.0, "cum_main_bankroll_u": 135.35, "cum_uni_bankroll_u": 135.35, "cum_main_roi_pct": 101.0, "cum_uni_roi_pct": 101.0, "wagered": true}, {"event_num": 3, "slug": "riyadh", "short_name": "UFC Riyadh", "title": "UFC Fight Night Riyadh: Adesanya vs. Kopylov", "date_iso": "2026-12-05", "date_display": "Dec 5, 2026", "staking_regime": "Engine v5.1 Risk Caps", "all_record": "7-7", "conf_record": "6-2", "main_risked_u": 13.86, "main_profit_u": 2.65, "main_roi_pct": 19.1, "red_risked_u": 4.45, "red_profit_u": 1.39, "uni_risked_u": 18.31, "uni_profit_u": 4.04, "uni_roi_pct": 22.1, "cum_main_bankroll_u": 138.0, "cum_uni_bankroll_u": 139.39, "cum_main_roi_pct": 77.8, "cum_uni_roi_pct": 73.9, "wagered": true}, {"event_num": 4, "slug": "ufc335", "short_name": "UFC 335", "title": "UFC 335: Oliveira vs. Lopes", "date_iso": "2026-12-12", "date_display": "Dec 12, 2026", "staking_regime": "Engine v5.1 Risk Caps", "all_record": "8-4-1", "conf_record": "7-4-1", "main_risked_u": 6.5, "main_profit_u": 3.76, "main_roi_pct": 57.8, "red_risked_u": 2.1, "red_profit_u": 3.65, "uni_risked_u": 8.6, "uni_profit_u": 7.41, "uni_roi_pct": 86.2, "cum_main_bankroll_u": 141.76, "cum_uni_bankroll_u": 146.8, "cum_main_roi_pct": 75.4, "cum_uni_roi_pct": 75.6, "wagered": true}]};
+  let VB_CHART_TAB = "curve";
+  let VB_CHART_SERIES = "both";
+  let VB_SELECTED_IDX = -1;
+  let VB_LAST_UNIT_USD = 10;
+
+  function fmtSignedU(v) {
+    return (v >= 0 ? "+" : "") + Number(v).toFixed(2) + "u";
+  }
+  function fmtSignedPct(v) {
+    return (v >= 0 ? "+" : "") + Number(v).toFixed(1) + "%";
+  }
+  function fmtSignedUSD(v) {
+    const abs = Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (v >= 0 ? "+$" : "-$") + abs;
+  }
+
+  function monotonePath(pts) {
+    if (!pts.length) return "";
+    if (pts.length === 1) return "M " + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
+    if (pts.length === 2) {
+      return "M " + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1) + " L " + pts[1].x.toFixed(1) + " " + pts[1].y.toFixed(1);
+    }
+    const n = pts.length;
+    const dx = [];
+    const dy = [];
+    const m = [];
+    for (let i = 0; i < n - 1; i++) {
+      dx.push(pts[i + 1].x - pts[i].x);
+      dy.push(pts[i + 1].y - pts[i].y);
+      m.push(dx[i] !== 0 ? dy[i] / dx[i] : 0);
+    }
+    const tangents = [m[0]];
+    for (let i = 1; i < n - 1; i++) {
+      if (m[i - 1] * m[i] <= 0) {
+        tangents.push(0);
+      } else {
+        tangents.push((m[i - 1] + m[i]) / 2);
+      }
+    }
+    tangents.push(m[n - 2]);
+    for (let i = 0; i < n - 1; i++) {
+      if (m[i] === 0) {
+        tangents[i] = 0;
+        tangents[i + 1] = 0;
+      } else {
+        const a = tangents[i] / m[i];
+        const b = tangents[i + 1] / m[i];
+        const s = a * a + b * b;
+        if (s > 9) {
+          const t = 3 / Math.sqrt(s);
+          tangents[i] = t * a * m[i];
+          tangents[i + 1] = t * b * m[i];
+        }
+      }
+    }
+    let d = "M " + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
+    for (let i = 0; i < n - 1; i++) {
+      const h = dx[i] / 3;
+      const c1x = pts[i].x + h;
+      const c1y = pts[i].y + tangents[i] * h;
+      const c2x = pts[i + 1].x - h;
+      const c2y = pts[i + 1].y - tangents[i + 1] * h;
+      d += " C " + c1x.toFixed(1) + " " + c1y.toFixed(1) + ", " + c2x.toFixed(1) + " " + c2y.toFixed(1) + ", " + pts[i + 1].x.toFixed(1) + " " + pts[i + 1].y.toFixed(1);
+    }
+    return d;
+  }
+
+  window.setBankrollChartTab = function(tab) {
+    VB_CHART_TAB = tab;
+    const tCurve = document.getElementById("vb-tab-curve");
+    const tOos = document.getElementById("vb-tab-oos");
+    const sBar = document.getElementById("vb-chart-series-bar");
+    if (tCurve) tCurve.className = tab === "curve" ? "px-2.5 py-1.5 rounded-md bg-[#7041B8] text-[#F5F3F8] transition" : "px-2.5 py-1.5 rounded-md text-[#AAA3B5] hover:text-[#F5F3F8] transition";
+    if (tOos) tOos.className = tab === "oos" ? "px-2.5 py-1.5 rounded-md bg-[#7041B8] text-[#F5F3F8] transition" : "px-2.5 py-1.5 rounded-md text-[#AAA3B5] hover:text-[#F5F3F8] transition";
+    if (sBar) sBar.classList.toggle("hidden", tab !== "curve");
+    window.renderBankrollChart(VB_LAST_UNIT_USD);
+  };
+
+  window.setBankrollChartSeries = function(ser) {
+    VB_CHART_SERIES = ser;
+    const ids = { both: "vb-ser-both", main: "vb-ser-main", unified: "vb-ser-uni" };
+    Object.keys(ids).forEach((k) => {
+      const el = document.getElementById(ids[k]);
+      if (!el) return;
+      el.className = k === ser
+        ? "px-2.5 py-1 rounded-md font-mono font-bold bg-[#211735] border border-[#8B5CF6]/70 text-[#F5F3F8] transition"
+        : "px-2.5 py-1 rounded-md font-mono font-semibold bg-[#171321] border border-[#332941] text-[#AAA3B5] hover:text-[#F5F3F8] transition";
+    });
+    window.renderBankrollChart(VB_LAST_UNIT_USD);
+  };
+
+  window.selectBankrollPoint = function(idx) {
+    VB_SELECTED_IDX = idx;
+    window.renderBankrollChart(VB_LAST_UNIT_USD);
+  };
+
+  window.renderBankrollChart = function(unitUsd) {
+    const svg = document.getElementById("vb-bankroll-svg");
+    const detail = document.getElementById("vb-chart-detail");
+    const bh = window.BANKROLL_HISTORY;
+    if (!svg || !bh || !Array.isArray(bh.events)) return;
+
+    const u = (!isNaN(unitUsd) && unitUsd >= 1) ? Number(unitUsd) : VB_LAST_UNIT_USD;
+    VB_LAST_UNIT_USD = u;
+
+    const wagered = bh.events.filter((e) => e.wagered);
+    if (!wagered.length) return;
+    if (VB_SELECTED_IDX < 0 || VB_SELECTED_IDX >= wagered.length) {
+      VB_SELECTED_IDX = wagered.length - 1;
+    }
+
+    const W = 680;
+    const H = 265;
+    const padL = 54;
+    const padR = 50;
+    const padT = 26;
+    const padB = 42;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const baseY = padT + plotH;
+
+    let out = '<defs>' +
+      '<linearGradient id="vbMainGrad" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>' +
+        '<stop offset="100%" stop-color="#10B981" stop-opacity="0.01"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="vbUniGrad" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#A78BFA" stop-opacity="0.22"/>' +
+        '<stop offset="100%" stop-color="#A78BFA" stop-opacity="0.01"/>' +
+      '</linearGradient>' +
+    '</defs>';
+
+    if (VB_CHART_TAB === "curve") {
+      // Build curve starting cleanly at Start (100.00u) -> each wagered card
+      const nodes = [{ short_name: "Start", date_display: "Baseline", cum_main_bankroll_u: bh.start_u, cum_uni_bankroll_u: bh.start_u, main_roi_pct: 0, uni_roi_pct: 0, is_start: true }].concat(wagered);
+      const vals = [bh.start_u];
+      wagered.forEach((e) => {
+        vals.push(e.cum_main_bankroll_u, e.cum_uni_bankroll_u);
+      });
+      const minB = Math.floor(Math.min.apply(null, vals.concat([95])) / 5) * 5;
+      const maxB = Math.ceil((Math.max.apply(null, vals) + 6) / 10) * 10;
+      const spanB = Math.max(10, maxB - minB);
+
+      const roiVals = wagered.map((e) => Math.max(Math.abs(e.main_roi_pct), Math.abs(e.uni_roi_pct)));
+      const maxRoi = Math.max(110, Math.ceil((Math.max.apply(null, roiVals) + 10) / 20) * 20);
+
+      const xFor = (i) => padL + (nodes.length === 1 ? plotW / 2 : (i / (nodes.length - 1)) * plotW);
+      const yForBank = (val) => baseY - ((val - minB) / spanB) * plotH;
+      const yForRoiBar = (roi) => Math.max(0, Math.min(1, Math.max(0, roi) / maxRoi)) * (plotH * 0.56);
+
+      // Horizontal gridlines (4 steps)
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (g / 4) * plotH;
+        const bTick = maxB - (g / 4) * spanB;
+        const rTick = Math.round(((4 - g) / 4) * maxRoi);
+        out += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#251C36" stroke-width="1"/>';
+        out += '<text x="' + (padL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="#8F87A0" font-family="ui-monospace, monospace" font-size="10">' + bTick.toFixed(0) + 'u</text>';
+        out += '<text x="' + (W - padR + 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="start" fill="#6F6882" font-family="ui-monospace, monospace" font-size="9">+' + rTick + '%</text>';
+      }
+
+      // Axis titles
+      out += '<text x="' + padL + '" y="14" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">CUMULATIVE BANKROLL (u)</text>';
+      out += '<text x="' + (W - padR) + '" y="14" text-anchor="end" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">SINGLE-CARD ROI %</text>';
+
+      // Balanced Per-Card ROI % bars behind curve (no giant raw-unit towers)
+      const barW = Math.min(34, Math.max(18, Math.floor(plotW / Math.max(4, wagered.length * 3.4))));
+      wagered.forEach((ev, idx) => {
+        const cx = xFor(idx + 1);
+        const roiUse = VB_CHART_SERIES === "main" ? ev.main_roi_pct : ev.uni_roi_pct;
+        const bhPx = yForRoiBar(roiUse);
+        const by = baseY - bhPx;
+        const isSel = idx === VB_SELECTED_IDX;
+        const fillCol = roiUse >= 0
+          ? (isSel ? "rgba(16,185,129,0.42)" : "rgba(16,185,129,0.22)")
+          : (isSel ? "rgba(244,63,94,0.42)" : "rgba(244,63,94,0.22)");
+        const strokeCol = roiUse >= 0 ? (isSel ? "#34D399" : "rgba(52,211,153,0.45)") : "#FB7185";
+        out += '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW + '" height="' + Math.max(3, bhPx).toFixed(1) + '" rx="4" fill="' + fillCol + '" stroke="' + strokeCol + '" stroke-width="1" style="cursor:pointer" onclick="selectBankrollPoint(' + idx + ')"/>';
+        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY - Math.max(3, bhPx) - 5).toFixed(1) + '" text-anchor="middle" fill="' + (isSel ? "#6EE7B7" : "#86EFAC") + '" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">' + fmtSignedPct(roiUse) + '</text>';
+      });
+
+      const showMain = VB_CHART_SERIES === "both" || VB_CHART_SERIES === "main";
+      const showUni = VB_CHART_SERIES === "both" || VB_CHART_SERIES === "unified";
+
+      if (showUni) {
+        const uPts = nodes.map((nd, i) => ({ x: xFor(i), y: yForBank(nd.cum_uni_bankroll_u) }));
+        const uPath = monotonePath(uPts);
+        const uArea = uPath + " L " + uPts[uPts.length - 1].x.toFixed(1) + " " + baseY + " L " + uPts[0].x.toFixed(1) + " " + baseY + " Z";
+        out += '<path d="' + uArea + '" fill="url(#vbUniGrad)"/>';
+        out += '<path d="' + uPath + '" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-dasharray="' + (VB_CHART_SERIES === "both" ? "5 3" : "none") + '" stroke-linecap="round"/>';
+        uPts.forEach((pt, i) => {
+          if (i === 0) {
+            out += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="3.5" fill="#A78BFA"/>';
+            return;
+          }
+          const idx = i - 1;
+          const isSel = idx === VB_SELECTED_IDX;
+          out += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (isSel ? 5.5 : 4) + '" fill="#100D19" stroke="#A78BFA" stroke-width="2.4"/>';
+          if (idx === wagered.length - 1 || isSel) {
+            out += '<text x="' + (pt.x - (idx === wagered.length - 1 ? 6 : 0)).toFixed(1) + '" y="' + (pt.y - 10).toFixed(1) + '" text-anchor="' + (idx === wagered.length - 1 ? "end" : "middle") + '" fill="#DDD6FE" font-family="ui-monospace, monospace" font-size="10" font-weight="800">' + nodes[i].cum_uni_bankroll_u.toFixed(2) + 'u</text>';
+          }
+        });
+      }
+
+      if (showMain) {
+        const mPts = nodes.map((nd, i) => ({ x: xFor(i), y: yForBank(nd.cum_main_bankroll_u) }));
+        const mPath = monotonePath(mPts);
+        const mArea = mPath + " L " + mPts[mPts.length - 1].x.toFixed(1) + " " + baseY + " L " + mPts[0].x.toFixed(1) + " " + baseY + " Z";
+        out += '<path d="' + mArea + '" fill="url(#vbMainGrad)"/>';
+        out += '<path d="' + mPath + '" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>';
+        mPts.forEach((pt, i) => {
+          if (i === 0) {
+            out += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="4" fill="#10B981"/>';
+            return;
+          }
+          const idx = i - 1;
+          const isSel = idx === VB_SELECTED_IDX;
+          out += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (isSel ? 6 : 4.5) + '" fill="#100D19" stroke="#34D399" stroke-width="2.5"/>';
+          if (idx === wagered.length - 1 || (isSel && !showUni)) {
+            const yOff = showUni ? 16 : -10;
+            out += '<text x="' + (pt.x - (idx === wagered.length - 1 ? 6 : 0)).toFixed(1) + '" y="' + (pt.y + yOff).toFixed(1) + '" text-anchor="' + (idx === wagered.length - 1 ? "end" : "middle") + '" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10" font-weight="800">' + nodes[i].cum_main_bankroll_u.toFixed(2) + 'u</text>';
+          }
+        });
+      }
+
+      // X-axis labels + generous touch/click targets for every wagered card
+      nodes.forEach((nd, i) => {
+        const cx = xFor(i);
+        const isSel = i > 0 && (i - 1) === VB_SELECTED_IDX;
+        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY + 17) + '" text-anchor="middle" fill="' + (isSel ? "#F5F3F8" : "#AAA3B5") + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="' + (isSel ? "800" : "600") + '">' + nd.short_name + '</text>';
+        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY + 31) + '" text-anchor="middle" fill="#6F6882" font-family="ui-monospace, monospace" font-size="9.5">' + nd.date_display.replace(", 2026", "").replace(", 2027", "") + '</text>';
+        if (i > 0) {
+          out += '<rect x="' + (cx - 42).toFixed(1) + '" y="' + padT + '" width="84" height="' + (plotH + 34) + '" fill="transparent" style="cursor:pointer" onclick="selectBankrollPoint(' + (i - 1) + ')"/>';
+        }
+      });
+    } else {
+      // Tab 2: Per-Card ROI % vs. 580-Fight OOS Backtest Benchmark (+17.25%)
+      const oosRoi = Number(bh.oos_roi_pct || 17.25);
+      const allRois = [oosRoi, 0];
+      wagered.forEach((e) => { allRois.push(e.main_roi_pct, e.uni_roi_pct); });
+      const minR = Math.min(0, Math.floor((Math.min.apply(null, allRois) - 10) / 20) * 20);
+      const maxR = Math.max(120, Math.ceil((Math.max.apply(null, allRois) + 15) / 20) * 20);
+      const spanR = Math.max(40, maxR - minR);
+      const yForR = (v) => baseY - ((v - minR) / spanR) * plotH;
+      const zeroY = yForR(0);
+      const oosY = yForR(oosRoi);
+
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (g / 4) * plotH;
+        const tick = maxR - (g / 4) * spanR;
+        out += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#251C36" stroke-width="1"/>';
+        out += '<text x="' + (padL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="#8F87A0" font-family="ui-monospace, monospace" font-size="10">' + (tick >= 0 ? "+" : "") + Math.round(tick) + '%</text>';
+      }
+      out += '<text x="' + padL + '" y="14" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">SINGLE-CARD ROI % (MAIN vs. UNIFIED)</text>';
+
+      // OOS +17.25% benchmark line
+      out += '<line x1="' + padL + '" y1="' + oosY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + oosY.toFixed(1) + '" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 4"/>';
+      out += '<rect x="' + (W - padR - 172) + '" y="' + (oosY - 19).toFixed(1) + '" width="170" height="16" rx="4" fill="#171321" stroke="#F59E0B" stroke-opacity="0.6"/>';
+      out += '<text x="' + (W - padR - 87) + '" y="' + (oosY - 8).toFixed(1) + '" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">OOS Benchmark: +' + oosRoi.toFixed(2) + '%</text>';
+
+      const stepW = plotW / wagered.length;
+      const bw = Math.min(34, Math.max(18, Math.floor(stepW * 0.22)));
+      wagered.forEach((ev, idx) => {
+        const cx = padL + stepW * (idx + 0.5);
+        const isSel = idx === VB_SELECTED_IDX;
+        const mTop = Math.min(zeroY, yForR(ev.main_roi_pct));
+        const mH = Math.max(3, Math.abs(yForR(ev.main_roi_pct) - zeroY));
+        const uTop = Math.min(zeroY, yForR(ev.uni_roi_pct));
+        const uH = Math.max(3, Math.abs(yForR(ev.uni_roi_pct) - zeroY));
+
+        out += '<rect x="' + (cx - bw - 3).toFixed(1) + '" y="' + mTop.toFixed(1) + '" width="' + bw + '" height="' + mH.toFixed(1) + '" rx="4" fill="' + (isSel ? "#10B981" : "rgba(16,185,129,0.72)") + '" stroke="' + (isSel ? "#A7F3D0" : "none") + '" stroke-width="1.2" style="cursor:pointer" onclick="selectBankrollPoint(' + idx + ')"/>';
+        out += '<text x="' + (cx - bw / 2 - 3).toFixed(1) + '" y="' + (mTop - 5).toFixed(1) + '" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">' + fmtSignedPct(ev.main_roi_pct) + '</text>';
+
+        out += '<rect x="' + (cx + 3).toFixed(1) + '" y="' + uTop.toFixed(1) + '" width="' + bw + '" height="' + uH.toFixed(1) + '" rx="4" fill="' + (isSel ? "#8B5CF6" : "rgba(139,92,246,0.72)") + '" stroke="' + (isSel ? "#DDD6FE" : "none") + '" stroke-width="1.2" style="cursor:pointer" onclick="selectBankrollPoint(' + idx + ')"/>';
+        out += '<text x="' + (cx + bw / 2 + 3).toFixed(1) + '" y="' + (uTop - 5).toFixed(1) + '" text-anchor="middle" fill="#DDD6FE" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">' + fmtSignedPct(ev.uni_roi_pct) + '</text>';
+
+        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY + 17) + '" text-anchor="middle" fill="' + (isSel ? "#F5F3F8" : "#AAA3B5") + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="' + (isSel ? "800" : "600") + '">' + ev.short_name + '</text>';
+        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY + 31) + '" text-anchor="middle" fill="#6F6882" font-family="ui-monospace, monospace" font-size="9.5">' + ev.main_risked_u.toFixed(1) + 'u / ' + ev.uni_risked_u.toFixed(1) + 'u</text>';
+      });
+    }
+
+    svg.innerHTML = out;
+
+    // Update interactive card inspector strip
+    if (detail) {
+      const sel = wagered[VB_SELECTED_IDX];
+      const useUni = VB_CHART_SERIES === "unified";
+      const cardProf = useUni ? sel.uni_profit_u : sel.main_profit_u;
+      const cardRisk = useUni ? sel.uni_risked_u : sel.main_risked_u;
+      const cardRoi = useUni ? sel.uni_roi_pct : sel.main_roi_pct;
+      const cumBank = useUni ? sel.cum_uni_bankroll_u : sel.cum_main_bankroll_u;
+      const modeLbl = useUni ? "Unified" : "Main Singles";
+      detail.innerHTML =
+        '<div class="col-span-2 sm:col-span-1">' +
+          '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Selected Card</div>' +
+          '<div class="font-extrabold text-[#F5F3F8] mt-0.5">' + sel.short_name + '</div>' +
+          '<div class="text-[10px] font-mono text-[#A78BFA] mt-0.5">' + sel.staking_regime + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">' + modeLbl + ' P&amp;L</div>' +
+          '<div class="font-mono font-extrabold ' + (cardProf >= 0 ? 'text-emerald-400' : 'text-rose-400') + ' mt-0.5">' + fmtSignedU(cardProf) + '</div>' +
+          '<div class="text-[10px] font-mono text-[#AAA3B5]">' + fmtSignedUSD(cardProf * u) + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Units Risked</div>' +
+          '<div class="font-mono font-bold text-[#F5F3F8] mt-0.5">' + cardRisk.toFixed(2) + 'u</div>' +
+          '<div class="text-[10px] font-mono text-[#AAA3B5]">' + fmtUSD(cardRisk * u) + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Card ROI %</div>' +
+          '<div class="font-mono font-extrabold ' + (cardRoi >= 0 ? 'text-emerald-300' : 'text-rose-400') + ' mt-0.5">' + fmtSignedPct(cardRoi) + '</div>' +
+          '<div class="text-[10px] font-mono text-[#AAA3B5]">Conf: ' + sel.conf_record + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Cum. Bankroll</div>' +
+          '<div class="font-mono font-extrabold text-emerald-300 mt-0.5">' + cumBank.toFixed(2) + 'u</div>' +
+          '<div class="text-[10px] font-mono text-[#AAA3B5]">' + fmtUSD(cumBank * u) + '</div>' +
+        '</div>';
+    }
+  };
+
   function initBankroll() {
     let saved = 10;
     try {
