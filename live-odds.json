@@ -1,102 +1,8 @@
 {
-  "updated_at": "2026-12-13T03:33:32.746436+00:00",
-  "credits_remaining": "414",
-  "bout_count": 31,
+  "updated_at": "2026-12-13T05:53:10.469799+00:00",
+  "credits_remaining": "413",
+  "bout_count": 32,
   "bouts": [
-    {
-      "id": "8b46f803bc4422591dadec99e4448a1a",
-      "commence_time": "2026-12-13T03:30:00Z",
-      "home": "Brandon Moreno",
-      "away": "Charles Johnson",
-      "best": {
-        "Brandon Moreno": {
-          "odds": -250,
-          "book": "FanDuel",
-          "all_books": {
-            "BetOnline.ag": -275,
-            "DraftKings": -298,
-            "BetRivers": -305,
-            "FanDuel": -250,
-            "BetMGM": -275,
-            "Bovada": -265
-          }
-        },
-        "Charles Johnson": {
-          "odds": 228,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 228,
-            "DraftKings": 220,
-            "BetRivers": 200,
-            "FanDuel": 205,
-            "BetMGM": 220,
-            "Bovada": 220
-          }
-        }
-      }
-    },
-    {
-      "id": "579d237070d5d36330194867176cb694",
-      "commence_time": "2026-12-13T04:00:00Z",
-      "home": "Sergey Pavlovich",
-      "away": "Alex Pereira",
-      "best": {
-        "Sergey Pavlovich": {
-          "odds": -165,
-          "book": "Bovada",
-          "all_books": {
-            "DraftKings": -185,
-            "BetOnline.ag": -170,
-            "FanDuel": -166,
-            "BetRivers": -180,
-            "Bovada": -165
-          }
-        },
-        "Alex Pereira": {
-          "odds": 154,
-          "book": "DraftKings",
-          "all_books": {
-            "DraftKings": 154,
-            "BetOnline.ag": 145,
-            "FanDuel": 140,
-            "BetRivers": 143,
-            "Bovada": 140
-          }
-        }
-      }
-    },
-    {
-      "id": "a76e5fe6c1ea7ed1398b624857d980fc",
-      "commence_time": "2026-12-13T04:30:00Z",
-      "home": "Charles Oliveira",
-      "away": "Diego Lopes",
-      "best": {
-        "Charles Oliveira": {
-          "odds": -155,
-          "book": "BetRivers",
-          "all_books": {
-            "DraftKings": -166,
-            "BetOnline.ag": -164,
-            "BetRivers": -155,
-            "FanDuel": -162,
-            "BetMGM": -170,
-            "Bovada": -155
-          }
-        },
-        "Diego Lopes": {
-          "odds": 140,
-          "book": "DraftKings",
-          "all_books": {
-            "DraftKings": 140,
-            "BetOnline.ag": 140,
-            "BetRivers": 123,
-            "FanDuel": 136,
-            "BetMGM": 140,
-            "Bovada": 135
-          }
-        }
-      }
-    },
     {
       "id": "c0d24eeb24d69c7f938f38f857924c72",
       "commence_time": "2026-12-31T05:00:00Z",
@@ -312,9 +218,10 @@
           "book": "BetRivers",
           "all_books": {
             "DraftKings": -185,
-            "BetOnline.ag": -180,
+            "BetOnline.ag": -177,
             "BetRivers": -167,
-            "FanDuel": -184
+            "FanDuel": -184,
+            "BetMGM": -185
           }
         },
         "Michael Morales": {
@@ -322,9 +229,10 @@
           "book": "DraftKings",
           "all_books": {
             "DraftKings": 154,
-            "BetOnline.ag": 153,
+            "BetOnline.ag": 150,
             "BetRivers": 135,
-            "FanDuel": 142
+            "FanDuel": 142,
+            "BetMGM": 140
           }
         }
       }
@@ -342,7 +250,8 @@
             "DraftKings": -125,
             "BetOnline.ag": -125,
             "BetRivers": -121,
-            "FanDuel": -138
+            "FanDuel": -138,
+            "BetMGM": -140
           }
         },
         "Manel Kape": {
@@ -352,7 +261,8 @@
             "DraftKings": 105,
             "BetOnline.ag": 107,
             "BetRivers": -103,
-            "FanDuel": 108
+            "FanDuel": 108,
+            "BetMGM": 105
           }
         }
       }
@@ -418,6 +328,50 @@
       }
     },
     {
+      "id": "65e56e150910d104b34928d07e487c69",
+      "commence_time": "2027-02-21T04:30:00Z",
+      "home": "Jorge Masvidal",
+      "away": "Mike Perry",
+      "best": {
+        "Jorge Masvidal": {
+          "odds": 130,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": 130
+          }
+        },
+        "Mike Perry": {
+          "odds": -155,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": -155
+          }
+        }
+      }
+    },
+    {
+      "id": "271c2f58a43ed251f362d1f456ee4864",
+      "commence_time": "2027-02-21T05:00:00Z",
+      "home": "Sean Strickland",
+      "away": "Nassourdine Imavov",
+      "best": {
+        "Sean Strickland": {
+          "odds": -130,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": -130
+          }
+        },
+        "Nassourdine Imavov": {
+          "odds": 110,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": 110
+          }
+        }
+      }
+    },
+    {
       "id": "a07b585e39e3bdba3b3d2692e0552524",
       "commence_time": "2027-04-25T02:00:00Z",
       "home": "Islam Makhachev",
@@ -457,6 +411,50 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 174
+          }
+        }
+      }
+    },
+    {
+      "id": "a8bb323b06b3b1512ad02b9618553f60",
+      "commence_time": "2027-06-27T00:00:00Z",
+      "home": "Ciryl Gane",
+      "away": "Alex Pereira",
+      "best": {
+        "Ciryl Gane": {
+          "odds": -220,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -220
+          }
+        },
+        "Alex Pereira": {
+          "odds": 186,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 186
+          }
+        }
+      }
+    },
+    {
+      "id": "e9415b5e0900005e9e06522e47f23aba",
+      "commence_time": "2027-06-27T00:00:00Z",
+      "home": "Alex Pereira",
+      "away": "Josh Hokit",
+      "best": {
+        "Alex Pereira": {
+          "odds": -125,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -125
+          }
+        },
+        "Josh Hokit": {
+          "odds": 105,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 105
           }
         }
       }
