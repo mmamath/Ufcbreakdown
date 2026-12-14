@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-14T17:24:40.142028+00:00",
-  "credits_remaining": "396",
+  "updated_at": "2026-12-14T19:10:44.944084+00:00",
+  "credits_remaining": "395",
   "bout_count": 35,
   "bouts": [
     {
@@ -249,19 +249,19 @@
           "odds": -121,
           "book": "BetRivers",
           "all_books": {
-            "DraftKings": -135,
-            "BetOnline.ag": -135,
+            "DraftKings": -130,
+            "BetOnline.ag": -130,
             "BetRivers": -121,
             "FanDuel": -138,
             "BetMGM": -140
           }
         },
         "Manel Kape": {
-          "odds": 116,
+          "odds": 111,
           "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": 114,
-            "BetOnline.ag": 116,
+            "DraftKings": 110,
+            "BetOnline.ag": 111,
             "BetRivers": -103,
             "FanDuel": 108,
             "BetMGM": 105
