@@ -1,8 +1,250 @@
 {
-  "updated_at": "2026-12-14T21:05:21.355836+00:00",
-  "credits_remaining": "394",
-  "bout_count": 35,
+  "updated_at": "2026-12-14T23:05:32.008113+00:00",
+  "credits_remaining": "393",
+  "bout_count": 46,
   "bouts": [
+    {
+      "id": "ab53f684f620e0094dd584362b3c4f16",
+      "commence_time": "2026-12-19T01:00:00Z",
+      "home": "Brahyan Zurcher",
+      "away": "Damion Nelson",
+      "best": {
+        "Brahyan Zurcher": {
+          "odds": -200,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -200
+          }
+        },
+        "Damion Nelson": {
+          "odds": 150,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 150
+          }
+        }
+      }
+    },
+    {
+      "id": "d5a91c429c0505727fb4bd190a6aacf1",
+      "commence_time": "2026-12-19T01:00:00Z",
+      "home": "Charlie Cleveland",
+      "away": "Luther Egerson",
+      "best": {
+        "Charlie Cleveland": {
+          "odds": -300,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -300
+          }
+        },
+        "Luther Egerson": {
+          "odds": 200,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "51cd0b9d4876332d9f1a64fc0a393db7",
+      "commence_time": "2026-12-19T01:00:00Z",
+      "home": "Roberto Hernandez",
+      "away": "Chris Mecate",
+      "best": {
+        "Roberto Hernandez": {
+          "odds": 300,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 300
+          }
+        },
+        "Chris Mecate": {
+          "odds": -500,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -500
+          }
+        }
+      }
+    },
+    {
+      "id": "4410598424f8ef02002b6d653d3762c1",
+      "commence_time": "2026-12-19T01:00:00Z",
+      "home": "Davi Bittencourt",
+      "away": "Mason Carzino-Hartshorn",
+      "best": {
+        "Davi Bittencourt": {
+          "odds": -300,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -300
+          }
+        },
+        "Mason Carzino-Hartshorn": {
+          "odds": 200,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "6302a775072191cd4a2d78a2407a3e2f",
+      "commence_time": "2026-12-19T01:00:00Z",
+      "home": "Shealor Ladd",
+      "away": "Wildemar Santos",
+      "best": {
+        "Shealor Ladd": {
+          "odds": -400,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -400
+          }
+        },
+        "Wildemar Santos": {
+          "odds": 250,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 250
+          }
+        }
+      }
+    },
+    {
+      "id": "827c86031be3d3944d169edebacfaad0",
+      "commence_time": "2026-12-19T15:00:00Z",
+      "home": "Abdoul Abdouraguimov",
+      "away": "Andreeas Binder",
+      "best": {
+        "Abdoul Abdouraguimov": {
+          "odds": -400,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -400
+          }
+        },
+        "Andreeas Binder": {
+          "odds": 300,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 300
+          }
+        }
+      }
+    },
+    {
+      "id": "f8d29ade3d52ee1c0cf48810f2143ba7",
+      "commence_time": "2026-12-19T15:00:00Z",
+      "home": "Oualy Tandia",
+      "away": "Alex Lohore",
+      "best": {
+        "Oualy Tandia": {
+          "odds": -240,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -240
+          }
+        },
+        "Alex Lohore": {
+          "odds": 200,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "760ab3e83638664c01db29d8c585f7cc",
+      "commence_time": "2026-12-19T15:00:00Z",
+      "home": "Baris Adiguzel",
+      "away": "Jack Shore",
+      "best": {
+        "Baris Adiguzel": {
+          "odds": -110,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -110
+          }
+        },
+        "Jack Shore": {
+          "odds": -110,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -110
+          }
+        }
+      }
+    },
+    {
+      "id": "d446ded0e7fcc5949045bfe7523bdeb0",
+      "commence_time": "2026-12-19T15:00:00Z",
+      "home": "Boris Mbarga Atangana",
+      "away": "Bryan Battle",
+      "best": {
+        "Boris Mbarga Atangana": {
+          "odds": -166,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -166
+          }
+        },
+        "Bryan Battle": {
+          "odds": 146,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 146
+          }
+        }
+      }
+    },
+    {
+      "id": "257113198ad1d25b323e47137c92116c",
+      "commence_time": "2026-12-19T15:00:00Z",
+      "home": "Dean Garnett",
+      "away": "Bryce Meredith",
+      "best": {
+        "Dean Garnett": {
+          "odds": 177,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 177
+          }
+        },
+        "Bryce Meredith": {
+          "odds": -205,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -205
+          }
+        }
+      }
+    },
+    {
+      "id": "7d39b234b628dfa2dccfaac2ffe5ad2c",
+      "commence_time": "2026-12-19T15:00:00Z",
+      "home": "Fabian Edwards",
+      "away": "Ilian Bouafia",
+      "best": {
+        "Fabian Edwards": {
+          "odds": -175,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -175
+          }
+        },
+        "Ilian Bouafia": {
+          "odds": 153,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 153
+          }
+        }
+      }
+    },
     {
       "id": "c0d24eeb24d69c7f938f38f857924c72",
       "commence_time": "2026-12-31T05:00:00Z",
@@ -340,17 +582,17 @@
       "away": "Cris Cyborg",
       "best": {
         "Julianna Pena": {
-          "odds": 120,
+          "odds": 160,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 120
+            "BetOnline.ag": 160
           }
         },
         "Cris Cyborg": {
-          "odds": -160,
+          "odds": -230,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -160
+            "BetOnline.ag": -230
           }
         }
       }
