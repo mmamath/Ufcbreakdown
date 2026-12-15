@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T20:56:58.785310+00:00",
-  "credits_remaining": "382",
+  "updated_at": "2026-12-15T23:00:11.189103+00:00",
+  "credits_remaining": "381",
   "bout_count": 57,
   "bouts": [
     {
@@ -10,17 +10,17 @@
       "away": "Damion Nelson",
       "best": {
         "Brahyan Zurcher": {
-          "odds": -200,
+          "odds": -190,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -200
+            "BetOnline.ag": -190
           }
         },
         "Damion Nelson": {
-          "odds": 150,
+          "odds": 165,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 150
+            "BetOnline.ag": 165
           }
         }
       }
@@ -39,10 +39,10 @@
           }
         },
         "Luther Egerson": {
-          "odds": 200,
+          "odds": 245,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 200
+            "BetOnline.ag": 245
           }
         }
       }
@@ -54,10 +54,10 @@
       "away": "Chris Mecate",
       "best": {
         "Roberto Hernandez": {
-          "odds": 300,
+          "odds": 383,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 300
+            "BetOnline.ag": 383
           }
         },
         "Chris Mecate": {
@@ -83,10 +83,10 @@
           }
         },
         "Mason Carzino-Hartshorn": {
-          "odds": 160,
+          "odds": 189,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 160
+            "BetOnline.ag": 189
           }
         }
       }
@@ -105,10 +105,10 @@
           }
         },
         "Wildemar Santos": {
-          "odds": 170,
+          "odds": 207,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 170
+            "BetOnline.ag": 207
           }
         }
       }
@@ -677,7 +677,7 @@
             "DraftKings": -155,
             "BetUS": -155,
             "BetRivers": -157,
-            "Bovada": -160,
+            "Bovada": -155,
             "FanDuel": -164
           }
         },
@@ -689,7 +689,7 @@
             "DraftKings": 130,
             "BetUS": 130,
             "BetRivers": 120,
-            "Bovada": 130,
+            "Bovada": 125,
             "FanDuel": 128
           }
         }
