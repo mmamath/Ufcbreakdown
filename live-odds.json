@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T05:28:52.863409+00:00",
-  "credits_remaining": "390",
+  "updated_at": "2026-12-15T07:33:10.120410+00:00",
+  "credits_remaining": "389",
   "bout_count": 57,
   "bouts": [
     {
@@ -98,17 +98,17 @@
       "away": "Wildemar Santos",
       "best": {
         "Shealor Ladd": {
-          "odds": -300,
+          "odds": -250,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -300
+            "BetOnline.ag": -250
           }
         },
         "Wildemar Santos": {
-          "odds": 200,
+          "odds": 170,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 200
+            "BetOnline.ag": 170
           }
         }
       }
@@ -384,17 +384,17 @@
       "away": "Pawel Pawlak",
       "best": {
         "Piotr Kuberski": {
-          "odds": -130,
+          "odds": -135,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -130
+            "BetOnline.ag": -135
           }
         },
         "Pawel Pawlak": {
-          "odds": -110,
+          "odds": -105,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -110
+            "BetOnline.ag": -105
           }
         }
       }
