@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T15:26:58.446388+00:00",
-  "credits_remaining": "385",
+  "updated_at": "2026-12-15T17:12:38.184538+00:00",
+  "credits_remaining": "384",
   "bout_count": 57,
   "bouts": [
     {
@@ -340,17 +340,17 @@
       "away": "Patryk Kaczmarczyk",
       "best": {
         "Josef Stummer": {
-          "odds": 225,
+          "odds": 250,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 225
+            "BetOnline.ag": 250
           }
         },
         "Patryk Kaczmarczyk": {
-          "odds": -350,
+          "odds": -400,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -350
+            "BetOnline.ag": -400
           }
         }
       }
