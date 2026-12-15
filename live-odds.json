@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T01:07:54.901120+00:00",
-  "credits_remaining": "392",
+  "updated_at": "2026-12-15T03:27:10.356117+00:00",
+  "credits_remaining": "391",
   "bout_count": 48,
   "bouts": [
     {
@@ -76,17 +76,17 @@
       "away": "Mason Carzino-Hartshorn",
       "best": {
         "Davi Bittencourt": {
-          "odds": -300,
+          "odds": -225,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -300
+            "BetOnline.ag": -225
           }
         },
         "Mason Carzino-Hartshorn": {
-          "odds": 200,
+          "odds": 160,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 200
+            "BetOnline.ag": 160
           }
         }
       }
@@ -186,17 +186,17 @@
       "away": "Bryan Battle",
       "best": {
         "Boris Mbarga Atangana": {
-          "odds": -160,
+          "odds": -175,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -160
+            "BetOnline.ag": -175
           }
         },
         "Bryan Battle": {
-          "odds": 140,
+          "odds": 153,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 140
+            "BetOnline.ag": 153
           }
         }
       }
@@ -479,7 +479,8 @@
             "DraftKings": -155,
             "BetUS": -155,
             "BetRivers": -157,
-            "Bovada": -160
+            "Bovada": -160,
+            "FanDuel": -164
           }
         },
         "Sean Brady": {
@@ -490,7 +491,8 @@
             "DraftKings": 130,
             "BetUS": 130,
             "BetRivers": 120,
-            "Bovada": 130
+            "Bovada": 130,
+            "FanDuel": 128
           }
         }
       }
