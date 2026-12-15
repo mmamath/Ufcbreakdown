@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-15T03:27:10.356117+00:00",
-  "credits_remaining": "391",
-  "bout_count": 48,
+  "updated_at": "2026-12-15T05:28:52.863409+00:00",
+  "credits_remaining": "390",
+  "bout_count": 57,
   "bouts": [
     {
       "id": "ab53f684f620e0094dd584362b3c4f16",
@@ -136,6 +136,50 @@
       }
     },
     {
+      "id": "353de0c34dce7e940a91db61f0af7e51",
+      "commence_time": "2026-12-19T15:00:00Z",
+      "home": "Adam Niedzwiedz",
+      "away": "Dawid Kuczmarski",
+      "best": {
+        "Adam Niedzwiedz": {
+          "odds": 150,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 150
+          }
+        },
+        "Dawid Kuczmarski": {
+          "odds": -200,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -200
+          }
+        }
+      }
+    },
+    {
+      "id": "2bb3f65eca24789d5e364c2ad650de30",
+      "commence_time": "2026-12-19T15:00:00Z",
+      "home": "Hugo Deux",
+      "away": "Adam Soldaev",
+      "best": {
+        "Hugo Deux": {
+          "odds": 150,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 150
+          }
+        },
+        "Adam Soldaev": {
+          "odds": -200,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -200
+          }
+        }
+      }
+    },
+    {
       "id": "f8d29ade3d52ee1c0cf48810f2143ba7",
       "commence_time": "2026-12-19T15:00:00Z",
       "home": "Oualy Tandia",
@@ -153,6 +197,28 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "0da7456f9ea7eeb2bfda051d083571a4",
+      "commence_time": "2026-12-19T15:00:00Z",
+      "home": "Artur Szpilka",
+      "away": "Tefan Vojcak",
+      "best": {
+        "Artur Szpilka": {
+          "odds": 200,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 200
+          }
+        },
+        "Tefan Vojcak": {
+          "odds": -300,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -300
           }
         }
       }
@@ -268,6 +334,28 @@
       }
     },
     {
+      "id": "f2e60009d43c3aaf6da6c6ad46c42884",
+      "commence_time": "2026-12-19T15:00:00Z",
+      "home": "Josef Stummer",
+      "away": "Patryk Kaczmarczyk",
+      "best": {
+        "Josef Stummer": {
+          "odds": 225,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 225
+          }
+        },
+        "Patryk Kaczmarczyk": {
+          "odds": -350,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -350
+          }
+        }
+      }
+    },
+    {
       "id": "ae3369ddd1b2e37355bf2a72d4d17575",
       "commence_time": "2026-12-19T15:00:00Z",
       "home": "Lorenzo Parente",
@@ -285,6 +373,116 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 130
+          }
+        }
+      }
+    },
+    {
+      "id": "f0edce718a38a5e23ab9e75e59813189",
+      "commence_time": "2026-12-19T15:00:00Z",
+      "home": "Piotr Kuberski",
+      "away": "Pawel Pawlak",
+      "best": {
+        "Piotr Kuberski": {
+          "odds": -130,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -130
+          }
+        },
+        "Pawel Pawlak": {
+          "odds": -110,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -110
+          }
+        }
+      }
+    },
+    {
+      "id": "45c9d5c6e97b6408ef90d5ac2c199eaa",
+      "commence_time": "2026-12-20T00:00:00Z",
+      "home": "Aljamain Sterling",
+      "away": "Juan Archuleta",
+      "best": {
+        "Aljamain Sterling": {
+          "odds": -900,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -900
+          }
+        },
+        "Juan Archuleta": {
+          "odds": 500,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 500
+          }
+        }
+      }
+    },
+    {
+      "id": "50d2b349b01d9af066cf7db2e1c7db23",
+      "commence_time": "2026-12-20T00:00:00Z",
+      "home": "Bo Nickal",
+      "away": "Yoel Romero",
+      "best": {
+        "Bo Nickal": {
+          "odds": -1500,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -1500
+          }
+        },
+        "Yoel Romero": {
+          "odds": 600,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 600
+          }
+        }
+      }
+    },
+    {
+      "id": "5dd58ad65a87803297caaf8ff5ae5f45",
+      "commence_time": "2026-12-20T00:00:00Z",
+      "home": "Jimmie Rivera",
+      "away": "Raul Rosas Jr",
+      "best": {
+        "Jimmie Rivera": {
+          "odds": 350,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 350
+          }
+        },
+        "Raul Rosas Jr": {
+          "odds": -600,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -600
+          }
+        }
+      }
+    },
+    {
+      "id": "ba78439332f8a522e11013a1be178a55",
+      "commence_time": "2026-12-20T00:00:00Z",
+      "home": "Sean O'Malley",
+      "away": "Marlon Moraes",
+      "best": {
+        "Sean O'Malley": {
+          "odds": -165,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -165
+          }
+        },
+        "Marlon Moraes": {
+          "odds": 125,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 125
           }
         }
       }
