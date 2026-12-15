@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T07:33:10.120410+00:00",
-  "credits_remaining": "389",
+  "updated_at": "2026-12-15T09:48:47.442472+00:00",
+  "credits_remaining": "388",
   "bout_count": 57,
   "bouts": [
     {
@@ -384,17 +384,17 @@
       "away": "Pawel Pawlak",
       "best": {
         "Piotr Kuberski": {
-          "odds": -135,
+          "odds": -194,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -135
+            "BetOnline.ag": -194
           }
         },
         "Pawel Pawlak": {
-          "odds": -105,
+          "odds": 149,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -105
+            "BetOnline.ag": 149
           }
         }
       }
