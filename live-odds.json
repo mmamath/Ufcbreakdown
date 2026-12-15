@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T19:04:33.352950+00:00",
-  "credits_remaining": "383",
+  "updated_at": "2026-12-15T20:56:58.785310+00:00",
+  "credits_remaining": "382",
   "bout_count": 57,
   "bouts": [
     {
@@ -127,10 +127,10 @@
           }
         },
         "Andreeas Binder": {
-          "odds": 334,
+          "odds": 325,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 334
+            "BetOnline.ag": 325
           }
         }
       }
@@ -876,22 +876,22 @@
       "away": "Nassourdine Imavov",
       "best": {
         "Sean Strickland": {
-          "odds": -130,
-          "book": "DraftKings",
+          "odds": -134,
+          "book": "BetRivers",
           "all_books": {
-            "DraftKings": -130,
+            "DraftKings": -135,
             "BetRivers": -134,
-            "BetOnline.ag": -145,
+            "BetOnline.ag": -135,
             "Bovada": -140
           }
         },
         "Nassourdine Imavov": {
-          "odds": 125,
+          "odds": 115,
           "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": 110,
+            "DraftKings": 114,
             "BetRivers": 108,
-            "BetOnline.ag": 125,
+            "BetOnline.ag": 115,
             "Bovada": 115
           }
         }
