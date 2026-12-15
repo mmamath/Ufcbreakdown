@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T17:12:38.184538+00:00",
-  "credits_remaining": "384",
+  "updated_at": "2026-12-15T19:04:33.352950+00:00",
+  "credits_remaining": "383",
   "bout_count": 57,
   "bouts": [
     {
@@ -120,17 +120,17 @@
       "away": "Andreeas Binder",
       "best": {
         "Abdoul Abdouraguimov": {
-          "odds": -400,
+          "odds": -425,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -400
+            "BetOnline.ag": -425
           }
         },
         "Andreeas Binder": {
-          "odds": 300,
+          "odds": 334,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 300
+            "BetOnline.ag": 334
           }
         }
       }
@@ -318,17 +318,17 @@
       "away": "Ilian Bouafia",
       "best": {
         "Fabian Edwards": {
-          "odds": -200,
+          "odds": -225,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -200
+            "BetOnline.ag": -225
           }
         },
         "Ilian Bouafia": {
-          "odds": 174,
+          "odds": 189,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 174
+            "BetOnline.ag": 189
           }
         }
       }
