@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T14:40:33.574413+00:00",
-  "credits_remaining": "373",
+  "updated_at": "2026-12-16T16:24:21.808739+00:00",
+  "credits_remaining": "372",
   "bout_count": 58,
   "bouts": [
     {
@@ -10,17 +10,17 @@
       "away": "Damion Nelson",
       "best": {
         "Brahyan Zurcher": {
-          "odds": -190,
+          "odds": -200,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -190
+            "BetOnline.ag": -200
           }
         },
         "Damion Nelson": {
-          "odds": 165,
+          "odds": 174,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 165
+            "BetOnline.ag": 174
           }
         }
       }
@@ -32,17 +32,17 @@
       "away": "Luther Egerson",
       "best": {
         "Charlie Cleveland": {
-          "odds": -300,
+          "odds": -280,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -300
+            "BetOnline.ag": -280
           }
         },
         "Luther Egerson": {
-          "odds": 245,
+          "odds": 230,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 245
+            "BetOnline.ag": 230
           }
         }
       }
@@ -252,17 +252,17 @@
       "away": "Bryan Battle",
       "best": {
         "Boris Mbarga Atangana": {
-          "odds": -180,
+          "odds": -200,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -180
+            "BetOnline.ag": -200
           }
         },
         "Bryan Battle": {
-          "odds": 157,
+          "odds": 174,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 157
+            "BetOnline.ag": 174
           }
         }
       }
@@ -362,17 +362,17 @@
       "away": "Stiven Shehu",
       "best": {
         "Lorenzo Parente": {
-          "odds": -170,
+          "odds": -175,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -170
+            "BetOnline.ag": -175
           }
         },
         "Stiven Shehu": {
-          "odds": 149,
+          "odds": 153,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 149
+            "BetOnline.ag": 153
           }
         }
       }
