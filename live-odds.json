@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T12:36:54.538759+00:00",
-  "credits_remaining": "374",
+  "updated_at": "2026-12-16T14:40:33.574413+00:00",
+  "credits_remaining": "373",
   "bout_count": 58,
   "bouts": [
     {
@@ -274,17 +274,17 @@
       "away": "Bryce Meredith",
       "best": {
         "Dean Garnett": {
-          "odds": 177,
+          "odds": 198,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 177
+            "BetOnline.ag": 198
           }
         },
         "Bryce Meredith": {
-          "odds": -205,
+          "odds": -238,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -205
+            "BetOnline.ag": -238
           }
         }
       }
@@ -700,7 +700,8 @@
             "BetUS": -155,
             "BetRivers": -157,
             "Bovada": -155,
-            "FanDuel": -164
+            "FanDuel": -164,
+            "BetMGM": -165
           }
         },
         "Sean Brady": {
@@ -712,7 +713,8 @@
             "BetUS": 130,
             "BetRivers": 120,
             "Bovada": 125,
-            "FanDuel": 128
+            "FanDuel": 128,
+            "BetMGM": 125
           }
         }
       }
@@ -724,25 +726,23 @@
       "away": "Michael Morales",
       "best": {
         "Carlos Prates": {
-          "odds": -167,
-          "book": "BetRivers",
+          "odds": -177,
+          "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": -185,
+            "DraftKings": -192,
             "BetOnline.ag": -177,
-            "BetRivers": -167,
-            "FanDuel": -184,
-            "BetMGM": -185
+            "BetRivers": -182,
+            "FanDuel": -184
           }
         },
         "Michael Morales": {
-          "odds": 154,
+          "odds": 160,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": 154,
+            "DraftKings": 160,
             "BetOnline.ag": 150,
-            "BetRivers": 135,
-            "FanDuel": 142,
-            "BetMGM": 140
+            "BetRivers": 145,
+            "FanDuel": 142
           }
         }
       }
@@ -760,8 +760,7 @@
             "DraftKings": -135,
             "BetOnline.ag": -130,
             "BetRivers": -132,
-            "FanDuel": -138,
-            "BetMGM": -140
+            "FanDuel": -138
           }
         },
         "Manel Kape": {
@@ -771,8 +770,7 @@
             "DraftKings": 114,
             "BetOnline.ag": 111,
             "BetRivers": 107,
-            "FanDuel": 108,
-            "BetMGM": 105
+            "FanDuel": 108
           }
         }
       }
@@ -873,8 +871,8 @@
           "odds": 155,
           "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": 150,
-            "BetRivers": 138,
+            "DraftKings": 154,
+            "BetRivers": 150,
             "BetOnline.ag": 155,
             "Bovada": 140
           }
@@ -883,8 +881,8 @@
           "odds": -170,
           "book": "Bovada",
           "all_books": {
-            "DraftKings": -180,
-            "BetRivers": -175,
+            "DraftKings": -185,
+            "BetRivers": -190,
             "BetOnline.ag": -180,
             "Bovada": -170
           }
@@ -898,11 +896,11 @@
       "away": "Nassourdine Imavov",
       "best": {
         "Sean Strickland": {
-          "odds": -134,
-          "book": "BetRivers",
+          "odds": -135,
+          "book": "DraftKings",
           "all_books": {
             "DraftKings": -135,
-            "BetRivers": -134,
+            "BetRivers": -137,
             "BetOnline.ag": -135,
             "Bovada": -140
           }
@@ -912,7 +910,7 @@
           "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": 114,
-            "BetRivers": 108,
+            "BetRivers": 112,
             "BetOnline.ag": 115,
             "Bovada": 115
           }
