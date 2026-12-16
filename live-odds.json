@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T02:33:55.049412+00:00",
-  "credits_remaining": "379",
+  "updated_at": "2026-12-16T04:34:10.338324+00:00",
+  "credits_remaining": "378",
   "bout_count": 58,
   "bouts": [
     {
@@ -164,17 +164,17 @@
       "away": "Adam Soldaev",
       "best": {
         "Hugo Deux": {
-          "odds": 150,
+          "odds": 175,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 150
+            "BetOnline.ag": 175
           }
         },
         "Adam Soldaev": {
-          "odds": -200,
+          "odds": -260,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -200
+            "BetOnline.ag": -260
           }
         }
       }
@@ -230,17 +230,17 @@
       "away": "Jack Shore",
       "best": {
         "Baris Adiguzel": {
-          "odds": -110,
+          "odds": 102,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -110
+            "BetOnline.ag": 102
           }
         },
         "Jack Shore": {
-          "odds": -110,
+          "odds": -122,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -110
+            "BetOnline.ag": -122
           }
         }
       }
@@ -362,17 +362,17 @@
       "away": "Stiven Shehu",
       "best": {
         "Lorenzo Parente": {
-          "odds": -165,
+          "odds": -170,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -165
+            "BetOnline.ag": -170
           }
         },
         "Stiven Shehu": {
-          "odds": 145,
+          "odds": 149,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 145
+            "BetOnline.ag": 149
           }
         }
       }
