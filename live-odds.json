@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-15T23:00:11.189103+00:00",
-  "credits_remaining": "381",
-  "bout_count": 57,
+  "updated_at": "2026-12-16T00:53:12.511173+00:00",
+  "credits_remaining": "380",
+  "bout_count": 58,
   "bouts": [
     {
       "id": "ab53f684f620e0094dd584362b3c4f16",
@@ -186,17 +186,17 @@
       "away": "Alex Lohore",
       "best": {
         "Oualy Tandia": {
-          "odds": -240,
+          "odds": -205,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -240
+            "BetOnline.ag": -205
           }
         },
         "Alex Lohore": {
-          "odds": 200,
+          "odds": 177,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 200
+            "BetOnline.ag": 177
           }
         }
       }
@@ -252,17 +252,17 @@
       "away": "Bryan Battle",
       "best": {
         "Boris Mbarga Atangana": {
-          "odds": -175,
+          "odds": -180,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -175
+            "BetOnline.ag": -180
           }
         },
         "Bryan Battle": {
-          "odds": 153,
+          "odds": 157,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 153
+            "BetOnline.ag": 157
           }
         }
       }
@@ -659,6 +659,28 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 165
+          }
+        }
+      }
+    },
+    {
+      "id": "086f668a953e33488ccbe3902b5d3abb",
+      "commence_time": "2027-01-16T22:00:00Z",
+      "home": "Yair Rodriguez",
+      "away": "Steve Garcia Jr.",
+      "best": {
+        "Yair Rodriguez": {
+          "odds": -115,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": -115
+          }
+        },
+        "Steve Garcia Jr.": {
+          "odds": -105,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": -105
           }
         }
       }
