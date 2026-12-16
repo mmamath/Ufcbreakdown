@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T04:34:10.338324+00:00",
-  "credits_remaining": "378",
+  "updated_at": "2026-12-16T06:35:33.506617+00:00",
+  "credits_remaining": "377",
   "bout_count": 58,
   "bouts": [
     {
@@ -76,17 +76,17 @@
       "away": "Mason Carzino-Hartshorn",
       "best": {
         "Davi Bittencourt": {
-          "odds": -225,
+          "odds": -195,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -225
+            "BetOnline.ag": -195
           }
         },
         "Mason Carzino-Hartshorn": {
-          "odds": 189,
+          "odds": 170,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 189
+            "BetOnline.ag": 170
           }
         }
       }
