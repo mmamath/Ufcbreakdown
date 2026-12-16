@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T08:44:02.011587+00:00",
-  "credits_remaining": "376",
+  "updated_at": "2026-12-16T10:38:54.324430+00:00",
+  "credits_remaining": "375",
   "bout_count": 58,
   "bouts": [
     {
@@ -296,17 +296,17 @@
       "away": "Gocha Shainidze",
       "best": {
         "Ciaran Clarke": {
-          "odds": 130,
+          "odds": 137,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 130
+            "BetOnline.ag": 137
           }
         },
         "Gocha Shainidze": {
-          "odds": -150,
+          "odds": -157,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -150
+            "BetOnline.ag": -157
           }
         }
       }
