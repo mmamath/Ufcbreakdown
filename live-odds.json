@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T20:25:55.012350+00:00",
-  "credits_remaining": "370",
+  "updated_at": "2026-12-16T22:24:08.599769+00:00",
+  "credits_remaining": "369",
   "bout_count": 58,
   "bouts": [
     {
@@ -696,17 +696,17 @@
       "away": "Steve Garcia Jr.",
       "best": {
         "Yair Rodriguez": {
-          "odds": 100,
+          "odds": 105,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": 100
+            "DraftKings": 105
           }
         },
         "Steve Garcia Jr.": {
-          "odds": -120,
+          "odds": -125,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": -120
+            "DraftKings": -125
           }
         }
       }
