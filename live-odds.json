@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T00:53:12.511173+00:00",
-  "credits_remaining": "380",
+  "updated_at": "2026-12-16T02:33:55.049412+00:00",
+  "credits_remaining": "379",
   "bout_count": 58,
   "bouts": [
     {
@@ -296,17 +296,17 @@
       "away": "Gocha Shainidze",
       "best": {
         "Ciaran Clarke": {
-          "odds": 135,
+          "odds": 120,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 135
+            "BetOnline.ag": 120
           }
         },
         "Gocha Shainidze": {
-          "odds": -155,
+          "odds": -140,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -155
+            "BetOnline.ag": -140
           }
         }
       }
@@ -318,17 +318,17 @@
       "away": "Ilian Bouafia",
       "best": {
         "Fabian Edwards": {
-          "odds": -225,
+          "odds": -255,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -225
+            "BetOnline.ag": -255
           }
         },
         "Ilian Bouafia": {
-          "odds": 189,
+          "odds": 211,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 189
+            "BetOnline.ag": 211
           }
         }
       }
@@ -362,17 +362,17 @@
       "away": "Stiven Shehu",
       "best": {
         "Lorenzo Parente": {
-          "odds": -150,
+          "odds": -165,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -150
+            "BetOnline.ag": -165
           }
         },
         "Stiven Shehu": {
-          "odds": 130,
+          "odds": 145,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 130
+            "BetOnline.ag": 145
           }
         }
       }
@@ -472,17 +472,17 @@
       "away": "Marlon Moraes",
       "best": {
         "Sean O'Malley": {
-          "odds": -190,
+          "odds": -300,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -190
+            "BetOnline.ag": -300
           }
         },
         "Marlon Moraes": {
-          "odds": 145,
+          "odds": 200,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 145
+            "BetOnline.ag": 200
           }
         }
       }
@@ -670,17 +670,17 @@
       "away": "Steve Garcia Jr.",
       "best": {
         "Yair Rodriguez": {
-          "odds": -115,
-          "book": "DraftKings",
-          "all_books": {
-            "DraftKings": -115
-          }
-        },
-        "Steve Garcia Jr.": {
           "odds": -105,
           "book": "DraftKings",
           "all_books": {
             "DraftKings": -105
+          }
+        },
+        "Steve Garcia Jr.": {
+          "odds": -115,
+          "book": "DraftKings",
+          "all_books": {
+            "DraftKings": -115
           }
         }
       }
