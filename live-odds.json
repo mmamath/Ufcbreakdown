@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T06:35:33.506617+00:00",
-  "credits_remaining": "377",
+  "updated_at": "2026-12-16T08:44:02.011587+00:00",
+  "credits_remaining": "376",
   "bout_count": 58,
   "bouts": [
     {
@@ -186,17 +186,17 @@
       "away": "Alex Lohore",
       "best": {
         "Oualy Tandia": {
-          "odds": -205,
+          "odds": -220,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -205
+            "BetOnline.ag": -220
           }
         },
         "Alex Lohore": {
-          "odds": 177,
+          "odds": 186,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 177
+            "BetOnline.ag": 186
           }
         }
       }
@@ -296,17 +296,17 @@
       "away": "Gocha Shainidze",
       "best": {
         "Ciaran Clarke": {
-          "odds": 120,
+          "odds": 130,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 120
+            "BetOnline.ag": 130
           }
         },
         "Gocha Shainidze": {
-          "odds": -140,
+          "odds": -150,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -140
+            "BetOnline.ag": -150
           }
         }
       }
