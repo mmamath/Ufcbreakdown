@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T18:28:09.984177+00:00",
-  "credits_remaining": "371",
+  "updated_at": "2026-12-16T20:25:55.012350+00:00",
+  "credits_remaining": "370",
   "bout_count": 58,
   "bouts": [
     {
@@ -120,11 +120,12 @@
       "away": "Andreeas Binder",
       "best": {
         "Abdoul Abdouraguimov": {
-          "odds": -425,
-          "book": "BetOnline.ag",
+          "odds": -400,
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": -425,
-            "FanDuel": -430
+            "FanDuel": -430,
+            "BetMGM": -400
           }
         },
         "Andreeas Binder": {
@@ -132,7 +133,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 325,
-            "FanDuel": 300
+            "FanDuel": 300,
+            "BetMGM": 310
           }
         }
       }
@@ -192,7 +194,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -220,
-            "FanDuel": -250
+            "FanDuel": -250,
+            "BetMGM": -225
           }
         },
         "Alex Lohore": {
@@ -200,7 +203,8 @@
           "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": 186,
-            "FanDuel": 190
+            "FanDuel": 190,
+            "BetMGM": 185
           }
         }
       }
@@ -260,15 +264,15 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -215,
-            "FanDuel": -235
+            "FanDuel": -250
           }
         },
         "Bryan Battle": {
-          "odds": 183,
-          "book": "BetOnline.ag",
+          "odds": 190,
+          "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": 183,
-            "FanDuel": 180
+            "FanDuel": 190
           }
         }
       }
@@ -284,7 +288,8 @@
           "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": 198,
-            "FanDuel": 200
+            "FanDuel": 200,
+            "BetMGM": 200
           }
         },
         "Bryce Meredith": {
@@ -292,7 +297,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -238,
-            "FanDuel": -265
+            "FanDuel": -265,
+            "BetMGM": -250
           }
         }
       }
@@ -308,7 +314,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 137,
-            "FanDuel": 132
+            "FanDuel": 132,
+            "BetMGM": 135
           }
         },
         "Gocha Shainidze": {
@@ -316,7 +323,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -157,
-            "FanDuel": -170
+            "FanDuel": -170,
+            "BetMGM": -165
           }
         }
       }
@@ -332,7 +340,8 @@
           "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": -255,
-            "FanDuel": -245
+            "FanDuel": -245,
+            "BetMGM": -250
           }
         },
         "Ilian Bouafia": {
@@ -340,7 +349,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 211,
-            "FanDuel": 186
+            "FanDuel": 186,
+            "BetMGM": 200
           }
         }
       }
@@ -378,7 +388,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -175,
-            "FanDuel": -188
+            "FanDuel": -188,
+            "BetMGM": -185
           }
         },
         "Stiven Shehu": {
@@ -386,7 +397,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 153,
-            "FanDuel": 146
+            "FanDuel": 146,
+            "BetMGM": 150
           }
         }
       }
@@ -684,17 +696,17 @@
       "away": "Steve Garcia Jr.",
       "best": {
         "Yair Rodriguez": {
-          "odds": -105,
+          "odds": 100,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": -105
+            "DraftKings": 100
           }
         },
         "Steve Garcia Jr.": {
-          "odds": -115,
+          "odds": -120,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": -115
+            "DraftKings": -120
           }
         }
       }
@@ -714,8 +726,7 @@
             "BetUS": -155,
             "BetRivers": -157,
             "Bovada": -155,
-            "FanDuel": -164,
-            "BetMGM": -165
+            "FanDuel": -164
           }
         },
         "Sean Brady": {
@@ -727,8 +738,7 @@
             "BetUS": 130,
             "BetRivers": 120,
             "Bovada": 125,
-            "FanDuel": 128,
-            "BetMGM": 125
+            "FanDuel": 128
           }
         }
       }
