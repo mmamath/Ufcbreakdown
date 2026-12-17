@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T08:39:40.039730+00:00",
-  "credits_remaining": "364",
+  "updated_at": "2026-12-17T10:30:44.884554+00:00",
+  "credits_remaining": "363",
   "bout_count": 58,
   "bouts": [
     {
@@ -238,17 +238,17 @@
       "away": "Jack Shore",
       "best": {
         "Baris Adiguzel": {
-          "odds": -117,
+          "odds": -130,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -117
+            "BetOnline.ag": -130
           }
         },
         "Jack Shore": {
-          "odds": -103,
+          "odds": 110,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -103
+            "BetOnline.ag": 110
           }
         }
       }
@@ -285,10 +285,10 @@
       "best": {
         "Dean Garnett": {
           "odds": 200,
-          "book": "FanDuel",
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 186,
-            "FanDuel": 200,
+            "FanDuel": 180,
             "BetMGM": 200
           }
         },
@@ -297,7 +297,7 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -220,
-            "FanDuel": -265,
+            "FanDuel": -235,
             "BetMGM": -250
           }
         }
@@ -410,17 +410,17 @@
       "away": "Pawel Pawlak",
       "best": {
         "Piotr Kuberski": {
-          "odds": -194,
+          "odds": -182,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -194
+            "BetOnline.ag": -182
           }
         },
         "Pawel Pawlak": {
-          "odds": 149,
+          "odds": 142,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 149
+            "BetOnline.ag": 142
           }
         }
       }
@@ -498,17 +498,17 @@
       "away": "Marlon Moraes",
       "best": {
         "Sean O'Malley": {
-          "odds": -300,
+          "odds": -290,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -300
+            "BetOnline.ag": -290
           }
         },
         "Marlon Moraes": {
-          "odds": 200,
+          "odds": 190,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 200
+            "BetOnline.ag": 190
           }
         }
       }
