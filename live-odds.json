@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16T22:24:08.599769+00:00",
-  "credits_remaining": "369",
+  "updated_at": "2026-12-17T00:33:09.984563+00:00",
+  "credits_remaining": "368",
   "bout_count": 58,
   "bouts": [
     {
@@ -120,12 +120,12 @@
       "away": "Andreeas Binder",
       "best": {
         "Abdoul Abdouraguimov": {
-          "odds": -400,
-          "book": "BetMGM",
+          "odds": -425,
+          "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -425,
             "FanDuel": -430,
-            "BetMGM": -400
+            "BetMGM": -425
           }
         },
         "Andreeas Binder": {
@@ -260,10 +260,10 @@
       "away": "Bryan Battle",
       "best": {
         "Boris Mbarga Atangana": {
-          "odds": -215,
+          "odds": -200,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -215,
+            "BetOnline.ag": -200,
             "FanDuel": -250
           }
         },
@@ -271,7 +271,7 @@
           "odds": 190,
           "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": 183,
+            "BetOnline.ag": 174,
             "FanDuel": 190
           }
         }
@@ -310,12 +310,12 @@
       "away": "Gocha Shainidze",
       "best": {
         "Ciaran Clarke": {
-          "odds": 137,
-          "book": "BetOnline.ag",
+          "odds": 140,
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 137,
             "FanDuel": 132,
-            "BetMGM": 135
+            "BetMGM": 140
           }
         },
         "Gocha Shainidze": {
@@ -324,7 +324,7 @@
           "all_books": {
             "BetOnline.ag": -157,
             "FanDuel": -170,
-            "BetMGM": -165
+            "BetMGM": -170
           }
         }
       }
