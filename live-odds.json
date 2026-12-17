@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T18:26:53.274130+00:00",
-  "credits_remaining": "359",
+  "updated_at": "2026-12-17T20:26:09.395686+00:00",
+  "credits_remaining": "358",
   "bout_count": 60,
   "bouts": [
     {
@@ -195,16 +195,16 @@
           "all_books": {
             "BetOnline.ag": 137,
             "FanDuel": 134,
-            "BetMGM": 135
+            "BetMGM": 125
           }
         },
         "Gocha Shainidze": {
-          "odds": -157,
-          "book": "BetOnline.ag",
+          "odds": -150,
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": -157,
             "FanDuel": -164,
-            "BetMGM": -165
+            "BetMGM": -150
           }
         }
       }
@@ -322,12 +322,12 @@
       "away": "Ilian Bouafia",
       "best": {
         "Fabian Edwards": {
-          "odds": -240,
-          "book": "BetOnline.ag",
+          "odds": -230,
+          "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": -240,
-            "FanDuel": -245,
-            "BetMGM": -250
+            "FanDuel": -230,
+            "BetMGM": -235
           }
         },
         "Ilian Bouafia": {
@@ -335,8 +335,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 200,
-            "FanDuel": 186,
-            "BetMGM": 200
+            "FanDuel": 184,
+            "BetMGM": 190
           }
         }
       }
@@ -375,16 +375,16 @@
           "all_books": {
             "BetOnline.ag": -220,
             "FanDuel": -250,
-            "BetMGM": -235
+            "BetMGM": -250
           }
         },
         "Alex Lohore": {
-          "odds": 190,
-          "book": "FanDuel",
+          "odds": 200,
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 186,
             "FanDuel": 190,
-            "BetMGM": 190
+            "BetMGM": 200
           }
         }
       }
@@ -396,21 +396,21 @@
       "away": "Andreeas Binder",
       "best": {
         "Abdoul Abdouraguimov": {
-          "odds": -390,
+          "odds": -315,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -390,
-            "FanDuel": -430,
-            "BetMGM": -425
+            "BetOnline.ag": -315,
+            "FanDuel": -330,
+            "BetMGM": -325
           }
         },
         "Andreeas Binder": {
-          "odds": 310,
-          "book": "BetOnline.ag",
+          "odds": 260,
+          "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": 310,
-            "FanDuel": 300,
-            "BetMGM": 310
+            "BetOnline.ag": 256,
+            "FanDuel": 240,
+            "BetMGM": 260
           }
         }
       }
@@ -710,17 +710,17 @@
       "away": "Steve Garcia Jr.",
       "best": {
         "Yair Rodriguez": {
-          "odds": 105,
+          "odds": 114,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": 105
+            "DraftKings": 114
           }
         },
         "Steve Garcia Jr.": {
-          "odds": -125,
+          "odds": -135,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": -125
+            "DraftKings": -135
           }
         }
       }
