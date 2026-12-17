@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T02:34:45.837572+00:00",
-  "credits_remaining": "367",
+  "updated_at": "2026-12-17T04:32:57.313023+00:00",
+  "credits_remaining": "366",
   "bout_count": 58,
   "bouts": [
     {
@@ -238,17 +238,17 @@
       "away": "Jack Shore",
       "best": {
         "Baris Adiguzel": {
-          "odds": 102,
+          "odds": 100,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 102
+            "BetOnline.ag": 100
           }
         },
         "Jack Shore": {
-          "odds": -122,
+          "odds": -120,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -122
+            "BetOnline.ag": -120
           }
         }
       }
