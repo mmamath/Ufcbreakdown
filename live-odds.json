@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T04:32:57.313023+00:00",
-  "credits_remaining": "366",
+  "updated_at": "2026-12-17T06:37:10.056140+00:00",
+  "credits_remaining": "365",
   "bout_count": 58,
   "bouts": [
     {
@@ -10,17 +10,17 @@
       "away": "Damion Nelson",
       "best": {
         "Brahyan Zurcher": {
-          "odds": -200,
+          "odds": -190,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -200
+            "BetOnline.ag": -190
           }
         },
         "Damion Nelson": {
-          "odds": 174,
+          "odds": 165,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 174
+            "BetOnline.ag": 165
           }
         }
       }
@@ -238,17 +238,17 @@
       "away": "Jack Shore",
       "best": {
         "Baris Adiguzel": {
-          "odds": 100,
+          "odds": -110,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 100
+            "BetOnline.ag": -110
           }
         },
         "Jack Shore": {
-          "odds": -120,
+          "odds": -110,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -120
+            "BetOnline.ag": -110
           }
         }
       }
