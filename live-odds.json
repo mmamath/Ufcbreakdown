@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T00:33:09.984563+00:00",
-  "credits_remaining": "368",
+  "updated_at": "2026-12-17T02:34:45.837572+00:00",
+  "credits_remaining": "367",
   "bout_count": 58,
   "bouts": [
     {
@@ -76,17 +76,17 @@
       "away": "Mason Carzino-Hartshorn",
       "best": {
         "Davi Bittencourt": {
-          "odds": -195,
+          "odds": -180,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -195
+            "BetOnline.ag": -180
           }
         },
         "Mason Carzino-Hartshorn": {
-          "odds": 170,
+          "odds": 157,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 170
+            "BetOnline.ag": 157
           }
         }
       }
@@ -336,19 +336,19 @@
       "away": "Ilian Bouafia",
       "best": {
         "Fabian Edwards": {
-          "odds": -245,
-          "book": "FanDuel",
+          "odds": -240,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -255,
+            "BetOnline.ag": -240,
             "FanDuel": -245,
             "BetMGM": -250
           }
         },
         "Ilian Bouafia": {
-          "odds": 211,
+          "odds": 200,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 211,
+            "BetOnline.ag": 200,
             "FanDuel": 186,
             "BetMGM": 200
           }
@@ -814,7 +814,7 @@
             "DraftKings": 120,
             "FanDuel": 118,
             "BetRivers": 120,
-            "Bovada": 120
+            "Bovada": 115
           }
         },
         "Robert Whittaker": {
@@ -926,7 +926,7 @@
             "DraftKings": -135,
             "BetRivers": -137,
             "BetOnline.ag": -135,
-            "Bovada": -140
+            "Bovada": -145
           }
         },
         "Nassourdine Imavov": {
