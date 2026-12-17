@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-17T14:38:00.615758+00:00",
-  "credits_remaining": "361",
-  "bout_count": 58,
+  "updated_at": "2026-12-17T16:29:19.108002+00:00",
+  "credits_remaining": "360",
+  "bout_count": 60,
   "bouts": [
     {
       "id": "ab53f684f620e0094dd584362b3c4f16",
@@ -10,17 +10,17 @@
       "away": "Damion Nelson",
       "best": {
         "Brahyan Zurcher": {
-          "odds": -200,
+          "odds": -195,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -200
+            "BetOnline.ag": -195
           }
         },
         "Damion Nelson": {
-          "odds": 174,
+          "odds": 170,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 174
+            "BetOnline.ag": 170
           }
         }
       }
@@ -388,7 +388,7 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -175,
-            "FanDuel": -188,
+            "FanDuel": -184,
             "BetMGM": -190
           }
         },
@@ -397,7 +397,7 @@
           "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 153,
-            "FanDuel": 146,
+            "FanDuel": 148,
             "BetMGM": 155
           }
         }
@@ -424,6 +424,20 @@
           }
         }
       }
+    },
+    {
+      "id": "a21aaebba9633ac4bf1bdd1c8d5ca4cb",
+      "commence_time": "2026-12-19T18:00:00Z",
+      "home": "Dawid Kuczmarski",
+      "away": "Adam Nied\u017awied\u017a",
+      "best": {}
+    },
+    {
+      "id": "6f9a65e9f2ee3d14c581df8219ffff11",
+      "commence_time": "2026-12-19T19:00:00Z",
+      "home": "Rafa\u0142 Haratyk",
+      "away": "Andi Vrtacic",
+      "best": {}
     },
     {
       "id": "45c9d5c6e97b6408ef90d5ac2c199eaa",
