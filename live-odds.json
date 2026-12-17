@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T12:32:28.747146+00:00",
-  "credits_remaining": "362",
+  "updated_at": "2026-12-17T14:38:00.615758+00:00",
+  "credits_remaining": "361",
   "bout_count": 58,
   "bouts": [
     {
@@ -195,7 +195,7 @@
           "all_books": {
             "BetOnline.ag": -220,
             "FanDuel": -250,
-            "BetMGM": -225
+            "BetMGM": -235
           }
         },
         "Alex Lohore": {
@@ -204,7 +204,7 @@
           "all_books": {
             "BetOnline.ag": 186,
             "FanDuel": 190,
-            "BetMGM": 185
+            "BetMGM": 190
           }
         }
       }
@@ -310,12 +310,12 @@
       "away": "Gocha Shainidze",
       "best": {
         "Ciaran Clarke": {
-          "odds": 140,
-          "book": "BetMGM",
+          "odds": 137,
+          "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 137,
             "FanDuel": 132,
-            "BetMGM": 140
+            "BetMGM": 135
           }
         },
         "Gocha Shainidze": {
@@ -324,7 +324,7 @@
           "all_books": {
             "BetOnline.ag": -157,
             "FanDuel": -170,
-            "BetMGM": -170
+            "BetMGM": -165
           }
         }
       }
@@ -389,16 +389,16 @@
           "all_books": {
             "BetOnline.ag": -175,
             "FanDuel": -188,
-            "BetMGM": -185
+            "BetMGM": -190
           }
         },
         "Stiven Shehu": {
-          "odds": 153,
-          "book": "BetOnline.ag",
+          "odds": 155,
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 153,
             "FanDuel": 146,
-            "BetMGM": 150
+            "BetMGM": 155
           }
         }
       }
@@ -898,17 +898,17 @@
             "DraftKings": 154,
             "BetRivers": 150,
             "BetOnline.ag": 155,
-            "Bovada": 140
+            "Bovada": 150
           }
         },
         "Mike Perry": {
-          "odds": -170,
+          "odds": -175,
           "book": "Bovada",
           "all_books": {
             "DraftKings": -185,
             "BetRivers": -190,
             "BetOnline.ag": -180,
-            "Bovada": -170
+            "Bovada": -175
           }
         }
       }
