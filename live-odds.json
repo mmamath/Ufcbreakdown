@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T06:37:10.056140+00:00",
-  "credits_remaining": "365",
+  "updated_at": "2026-12-17T08:39:40.039730+00:00",
+  "credits_remaining": "364",
   "bout_count": 58,
   "bouts": [
     {
@@ -10,17 +10,17 @@
       "away": "Damion Nelson",
       "best": {
         "Brahyan Zurcher": {
-          "odds": -190,
+          "odds": -220,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -190
+            "BetOnline.ag": -220
           }
         },
         "Damion Nelson": {
-          "odds": 165,
+          "odds": 186,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 165
+            "BetOnline.ag": 186
           }
         }
       }
@@ -54,17 +54,17 @@
       "away": "Chris Mecate",
       "best": {
         "Roberto Hernandez": {
-          "odds": 383,
+          "odds": 334,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 383
+            "BetOnline.ag": 334
           }
         },
         "Chris Mecate": {
-          "odds": -500,
+          "odds": -425,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -500
+            "BetOnline.ag": -425
           }
         }
       }
@@ -98,17 +98,17 @@
       "away": "Wildemar Santos",
       "best": {
         "Shealor Ladd": {
-          "odds": -250,
+          "odds": -215,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -250
+            "BetOnline.ag": -215
           }
         },
         "Wildemar Santos": {
-          "odds": 207,
+          "odds": 183,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 207
+            "BetOnline.ag": 183
           }
         }
       }
@@ -238,17 +238,17 @@
       "away": "Jack Shore",
       "best": {
         "Baris Adiguzel": {
-          "odds": -110,
+          "odds": -117,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -110
+            "BetOnline.ag": -117
           }
         },
         "Jack Shore": {
-          "odds": -110,
+          "odds": -103,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -110
+            "BetOnline.ag": -103
           }
         }
       }
@@ -287,16 +287,16 @@
           "odds": 200,
           "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": 198,
+            "BetOnline.ag": 186,
             "FanDuel": 200,
             "BetMGM": 200
           }
         },
         "Bryce Meredith": {
-          "odds": -238,
+          "odds": -220,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -238,
+            "BetOnline.ag": -220,
             "FanDuel": -265,
             "BetMGM": -250
           }
