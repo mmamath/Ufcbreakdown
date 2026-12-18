@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T02:34:33.618414+00:00",
-  "credits_remaining": "355",
+  "updated_at": "2026-12-18T04:35:34.001079+00:00",
+  "credits_remaining": "354",
   "bout_count": 60,
   "bouts": [
     {
@@ -10,17 +10,17 @@
       "away": "Luther Egerson",
       "best": {
         "Charlie Cleveland": {
-          "odds": -280,
+          "odds": -290,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -280
+            "BetOnline.ag": -290
           }
         },
         "Luther Egerson": {
-          "odds": 230,
+          "odds": 237,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 230
+            "BetOnline.ag": 237
           }
         }
       }
@@ -76,17 +76,17 @@
       "away": "Wildemar Santos",
       "best": {
         "Shealor Ladd": {
-          "odds": -195,
+          "odds": -190,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -195
+            "BetOnline.ag": -190
           }
         },
         "Wildemar Santos": {
-          "odds": 170,
+          "odds": 165,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 170
+            "BetOnline.ag": 165
           }
         }
       }
@@ -410,10 +410,10 @@
       "away": "Bryan Battle",
       "best": {
         "Boris Mbarga Atangana": {
-          "odds": -200,
+          "odds": -230,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -200,
+            "BetOnline.ag": -230,
             "FanDuel": -245
           }
         },
@@ -421,7 +421,7 @@
           "odds": 194,
           "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": 174,
+            "BetOnline.ag": 192,
             "FanDuel": 194
           }
         }
