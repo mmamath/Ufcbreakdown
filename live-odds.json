@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T10:31:04.256079+00:00",
-  "credits_remaining": "351",
+  "updated_at": "2026-12-18T12:33:35.183246+00:00",
+  "credits_remaining": "350",
   "bout_count": 60,
   "bouts": [
     {
@@ -76,17 +76,17 @@
       "away": "Wildemar Santos",
       "best": {
         "Shealor Ladd": {
-          "odds": -190,
+          "odds": -180,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -190
+            "BetOnline.ag": -180
           }
         },
         "Wildemar Santos": {
-          "odds": 165,
+          "odds": 157,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 165
+            "BetOnline.ag": 157
           }
         }
       }
@@ -142,17 +142,17 @@
       "away": "Jack Shore",
       "best": {
         "Baris Adiguzel": {
-          "odds": -116,
+          "odds": -125,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -116
+            "BetOnline.ag": -125
           }
         },
         "Jack Shore": {
-          "odds": -104,
+          "odds": 105,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -104
+            "BetOnline.ag": 105
           }
         }
       }
@@ -164,11 +164,12 @@
       "away": "Bryce Meredith",
       "best": {
         "Dean Garnett": {
-          "odds": 186,
-          "book": "BetOnline.ag",
+          "odds": 200,
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 186,
-            "FanDuel": 180
+            "FanDuel": 180,
+            "BetMGM": 200
           }
         },
         "Bryce Meredith": {
@@ -176,7 +177,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -220,
-            "FanDuel": -225
+            "FanDuel": -225,
+            "BetMGM": -250
           }
         }
       }
@@ -188,11 +190,12 @@
       "away": "Gocha Shainidze",
       "best": {
         "Ciaran Clarke": {
-          "odds": 122,
-          "book": "BetOnline.ag",
+          "odds": 135,
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 122,
-            "FanDuel": 118
+            "FanDuel": 118,
+            "BetMGM": 135
           }
         },
         "Gocha Shainidze": {
@@ -200,7 +203,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -142,
-            "FanDuel": -144
+            "FanDuel": -144,
+            "BetMGM": -165
           }
         }
       }
@@ -212,11 +216,12 @@
       "away": "Stiven Shehu",
       "best": {
         "Lorenzo Parente": {
-          "odds": -202,
-          "book": "BetOnline.ag",
+          "odds": -190,
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": -202,
-            "FanDuel": -210
+            "FanDuel": -210,
+            "BetMGM": -190
           }
         },
         "Stiven Shehu": {
@@ -224,7 +229,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 175,
-            "FanDuel": 168
+            "FanDuel": 168,
+            "BetMGM": 155
           }
         }
       }
@@ -320,7 +326,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -230,
-            "FanDuel": -230
+            "FanDuel": -230,
+            "BetMGM": -235
           }
         },
         "Ilian Bouafia": {
@@ -328,7 +335,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 192,
-            "FanDuel": 184
+            "FanDuel": 184,
+            "BetMGM": 190
           }
         }
       }
@@ -362,19 +370,21 @@
       "away": "Alex Lohore",
       "best": {
         "Oualy Tandia": {
-          "odds": -245,
-          "book": "FanDuel",
+          "odds": -240,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -260,
-            "FanDuel": -245
+            "BetOnline.ag": -240,
+            "FanDuel": -245,
+            "BetMGM": -250
           }
         },
         "Alex Lohore": {
-          "odds": 215,
+          "odds": 200,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 215,
-            "FanDuel": 194
+            "BetOnline.ag": 200,
+            "FanDuel": 194,
+            "BetMGM": 200
           }
         }
       }
@@ -390,7 +400,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -300,
-            "FanDuel": -310
+            "FanDuel": -310,
+            "BetMGM": -300
           }
         },
         "Andreeas Binder": {
@@ -398,7 +409,8 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 245,
-            "FanDuel": 240
+            "FanDuel": 240,
+            "BetMGM": 240
           }
         }
       }
@@ -410,18 +422,18 @@
       "away": "Bryan Battle",
       "best": {
         "Boris Mbarga Atangana": {
-          "odds": -240,
+          "odds": -230,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -240,
+            "BetOnline.ag": -230,
             "FanDuel": -245
           }
         },
         "Bryan Battle": {
-          "odds": 200,
-          "book": "BetOnline.ag",
+          "odds": 194,
+          "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": 200,
+            "BetOnline.ag": 192,
             "FanDuel": 194
           }
         }
