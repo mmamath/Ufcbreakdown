@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T20:24:33.774847+00:00",
-  "credits_remaining": "346",
+  "updated_at": "2026-12-18T22:22:37.722148+00:00",
+  "credits_remaining": "345",
   "bout_count": 65,
   "bouts": [
     {
@@ -104,18 +104,18 @@
       "away": "Mason Carzino-Hartshorn",
       "best": {
         "Davi Bittencourt": {
-          "odds": -170,
+          "odds": -175,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -170,
+            "BetOnline.ag": -175,
             "Bovada": -190
           }
         },
         "Mason Carzino-Hartshorn": {
-          "odds": 149,
+          "odds": 153,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 149,
+            "BetOnline.ag": 153,
             "Bovada": 145
           }
         }
@@ -156,15 +156,15 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 415,
-            "Bovada": 340
+            "Bovada": 375
           }
         },
         "Yusuf Esembaev": {
-          "odds": -525,
-          "book": "Bovada",
+          "odds": -550,
+          "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -550,
-            "Bovada": -525
+            "Bovada": -600
           }
         }
       }
@@ -176,10 +176,10 @@
       "away": "Dawid Kuczmarski",
       "best": {
         "Adam Niedzwiedz": {
-          "odds": 150,
+          "odds": 174,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 150
+            "BetOnline.ag": 174
           }
         },
         "Dawid Kuczmarski": {
@@ -198,10 +198,10 @@
       "away": "Adam Soldaev",
       "best": {
         "Hugo Deux": {
-          "odds": 175,
+          "odds": 215,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 175
+            "BetOnline.ag": 215
           }
         },
         "Adam Soldaev": {
@@ -349,10 +349,10 @@
           }
         },
         "Artur Szpilka": {
-          "odds": 200,
+          "odds": 245,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 200
+            "BetOnline.ag": 245
           }
         }
       }
@@ -364,17 +364,17 @@
       "away": "Josef Stummer",
       "best": {
         "Patryk Kaczmarczyk": {
-          "odds": -400,
+          "odds": -425,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -400
+            "BetOnline.ag": -425
           }
         },
         "Josef Stummer": {
-          "odds": 250,
+          "odds": 325,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 250
+            "BetOnline.ag": 325
           }
         }
       }
@@ -410,10 +410,10 @@
       "away": "Piotr Kuberski",
       "best": {
         "Pawel Pawlak": {
-          "odds": 142,
+          "odds": 159,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 142
+            "BetOnline.ag": 159
           }
         },
         "Piotr Kuberski": {
@@ -432,11 +432,11 @@
       "away": "Alex Lohore",
       "best": {
         "Oualy Tandia": {
-          "odds": -240,
-          "book": "BetOnline.ag",
+          "odds": -235,
+          "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": -240,
-            "FanDuel": -245
+            "FanDuel": -235
           }
         },
         "Alex Lohore": {
@@ -460,7 +460,7 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -300,
-            "FanDuel": -310
+            "FanDuel": -300
           }
         },
         "Andreeas Binder": {
@@ -468,7 +468,7 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 245,
-            "FanDuel": 240
+            "FanDuel": 245
           }
         }
       }
@@ -484,7 +484,7 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -230,
-            "FanDuel": -250
+            "FanDuel": -240
           }
         },
         "Bryan Battle": {
@@ -508,15 +508,15 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -238,
-            "FanDuel": -250
+            "FanDuel": -245
           }
         },
         "Mitchell McKee": {
-          "odds": 198,
-          "book": "BetOnline.ag",
+          "odds": 200,
+          "book": "FanDuel",
           "all_books": {
             "BetOnline.ag": 198,
-            "FanDuel": 198
+            "FanDuel": 200
           }
         }
       }
@@ -528,17 +528,17 @@
       "away": "Juan Archuleta",
       "best": {
         "Aljamain Sterling": {
-          "odds": -1000,
+          "odds": -1100,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -1000
+            "BetOnline.ag": -1100
           }
         },
         "Juan Archuleta": {
-          "odds": 550,
+          "odds": 709,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 550
+            "BetOnline.ag": 709
           }
         }
       }
@@ -557,10 +557,10 @@
           }
         },
         "Yoel Romero": {
-          "odds": 600,
+          "odds": 874,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 600
+            "BetOnline.ag": 874
           }
         }
       }
@@ -572,10 +572,10 @@
       "away": "Raul Rosas Jr",
       "best": {
         "Jimmie Rivera": {
-          "odds": 400,
+          "odds": 500,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 400
+            "BetOnline.ag": 500
           }
         },
         "Raul Rosas Jr": {
@@ -594,17 +594,17 @@
       "away": "Marlon Moraes",
       "best": {
         "Sean O'Malley": {
-          "odds": -275,
+          "odds": -270,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -275
+            "BetOnline.ag": -270
           }
         },
         "Marlon Moraes": {
-          "odds": 185,
+          "odds": 222,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 185
+            "BetOnline.ag": 222
           }
         }
       }
