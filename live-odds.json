@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17T22:23:13.787180+00:00",
-  "credits_remaining": "357",
+  "updated_at": "2026-12-18T00:31:56.271705+00:00",
+  "credits_remaining": "356",
   "bout_count": 60,
   "bouts": [
     {
@@ -76,17 +76,17 @@
       "away": "Wildemar Santos",
       "best": {
         "Shealor Ladd": {
-          "odds": -215,
+          "odds": -195,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -215
+            "BetOnline.ag": -195
           }
         },
         "Wildemar Santos": {
-          "odds": 183,
+          "odds": 170,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 183
+            "BetOnline.ag": 170
           }
         }
       }
@@ -142,17 +142,17 @@
       "away": "Jack Shore",
       "best": {
         "Baris Adiguzel": {
-          "odds": -130,
+          "odds": -116,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -130
+            "BetOnline.ag": -116
           }
         },
         "Jack Shore": {
-          "odds": 110,
+          "odds": -104,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 110
+            "BetOnline.ag": -104
           }
         }
       }
@@ -188,18 +188,18 @@
       "away": "Gocha Shainidze",
       "best": {
         "Ciaran Clarke": {
-          "odds": 142,
-          "book": "BetOnline.ag",
+          "odds": 134,
+          "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": 142,
+            "BetOnline.ag": 132,
             "FanDuel": 134
           }
         },
         "Gocha Shainidze": {
-          "odds": -162,
+          "odds": -152,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -162,
+            "BetOnline.ag": -152,
             "FanDuel": -164
           }
         }
@@ -386,18 +386,18 @@
       "away": "Andreeas Binder",
       "best": {
         "Abdoul Abdouraguimov": {
-          "odds": -310,
-          "book": "FanDuel",
+          "odds": -300,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -315,
+            "BetOnline.ag": -300,
             "FanDuel": -310
           }
         },
         "Andreeas Binder": {
-          "odds": 256,
+          "odds": 245,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 256,
+            "BetOnline.ag": 245,
             "FanDuel": 240
           }
         }
@@ -500,17 +500,17 @@
       "away": "Marlon Moraes",
       "best": {
         "Sean O'Malley": {
-          "odds": -260,
+          "odds": -300,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -260
+            "BetOnline.ag": -300
           }
         },
         "Marlon Moraes": {
-          "odds": 175,
+          "odds": 200,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 175
+            "BetOnline.ag": 200
           }
         }
       }
