@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T00:31:56.271705+00:00",
-  "credits_remaining": "356",
+  "updated_at": "2026-12-18T02:34:33.618414+00:00",
+  "credits_remaining": "355",
   "bout_count": 60,
   "bouts": [
     {
@@ -188,19 +188,19 @@
       "away": "Gocha Shainidze",
       "best": {
         "Ciaran Clarke": {
-          "odds": 134,
-          "book": "FanDuel",
+          "odds": 122,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 132,
-            "FanDuel": 134
+            "BetOnline.ag": 122,
+            "FanDuel": 118
           }
         },
         "Gocha Shainidze": {
-          "odds": -152,
+          "odds": -142,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -152,
-            "FanDuel": -164
+            "BetOnline.ag": -142,
+            "FanDuel": -144
           }
         }
       }
@@ -727,7 +727,6 @@
             "DraftKings": -155,
             "BetUS": -155,
             "BetRivers": -157,
-            "Bovada": -155,
             "FanDuel": -164
           }
         },
@@ -739,7 +738,6 @@
             "DraftKings": 130,
             "BetUS": 130,
             "BetRivers": 120,
-            "Bovada": 125,
             "FanDuel": 128
           }
         }
@@ -815,8 +813,7 @@
             "BetUS": 118,
             "DraftKings": 120,
             "FanDuel": 118,
-            "BetRivers": 120,
-            "Bovada": 115
+            "BetRivers": 120
           }
         },
         "Robert Whittaker": {
@@ -827,8 +824,7 @@
             "BetUS": -140,
             "DraftKings": -142,
             "FanDuel": -150,
-            "BetRivers": -150,
-            "Bovada": -145
+            "BetRivers": -150
           }
         }
       }
@@ -847,8 +843,7 @@
             "BetUS": -350,
             "DraftKings": -345,
             "FanDuel": -280,
-            "BetRivers": -345,
-            "Bovada": -300
+            "BetRivers": -345
           }
         },
         "Benoit Saint-Denis": {
@@ -859,8 +854,7 @@
             "BetUS": 279,
             "DraftKings": 275,
             "FanDuel": 210,
-            "BetRivers": 255,
-            "Bovada": 240
+            "BetRivers": 255
           }
         }
       }
@@ -899,18 +893,16 @@
           "all_books": {
             "DraftKings": 154,
             "BetRivers": 150,
-            "BetOnline.ag": 155,
-            "Bovada": 150
+            "BetOnline.ag": 155
           }
         },
         "Mike Perry": {
-          "odds": -175,
-          "book": "Bovada",
+          "odds": -180,
+          "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": -185,
             "BetRivers": -190,
-            "BetOnline.ag": -180,
-            "Bovada": -175
+            "BetOnline.ag": -180
           }
         }
       }
@@ -927,8 +919,7 @@
           "all_books": {
             "DraftKings": -135,
             "BetRivers": -137,
-            "BetOnline.ag": -135,
-            "Bovada": -145
+            "BetOnline.ag": -135
           }
         },
         "Nassourdine Imavov": {
@@ -937,8 +928,7 @@
           "all_books": {
             "DraftKings": 114,
             "BetRivers": 112,
-            "BetOnline.ag": 115,
-            "Bovada": 115
+            "BetOnline.ag": 115
           }
         }
       }
