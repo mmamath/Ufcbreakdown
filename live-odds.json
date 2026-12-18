@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T04:35:34.001079+00:00",
-  "credits_remaining": "354",
+  "updated_at": "2026-12-18T06:33:08.365196+00:00",
+  "credits_remaining": "353",
   "bout_count": 60,
   "bouts": [
     {
@@ -10,17 +10,17 @@
       "away": "Luther Egerson",
       "best": {
         "Charlie Cleveland": {
-          "odds": -290,
+          "odds": -310,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -290
+            "BetOnline.ag": -310
           }
         },
         "Luther Egerson": {
-          "odds": 237,
+          "odds": 252,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 237
+            "BetOnline.ag": 252
           }
         }
       }
@@ -54,17 +54,17 @@
       "away": "Mason Carzino-Hartshorn",
       "best": {
         "Davi Bittencourt": {
-          "odds": -175,
+          "odds": -178,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -175
+            "BetOnline.ag": -178
           }
         },
         "Mason Carzino-Hartshorn": {
-          "odds": 153,
+          "odds": 156,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 153
+            "BetOnline.ag": 156
           }
         }
       }
@@ -98,17 +98,17 @@
       "away": "Damion Nelson",
       "best": {
         "Brahyan Zurcher": {
-          "odds": -195,
+          "odds": -200,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -195
+            "BetOnline.ag": -200
           }
         },
         "Damion Nelson": {
-          "odds": 170,
+          "odds": 174,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 170
+            "BetOnline.ag": 174
           }
         }
       }
