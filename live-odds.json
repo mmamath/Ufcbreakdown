@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T06:33:08.365196+00:00",
-  "credits_remaining": "353",
+  "updated_at": "2026-12-18T08:38:54.092892+00:00",
+  "credits_remaining": "352",
   "bout_count": 60,
   "bouts": [
     {
@@ -410,18 +410,18 @@
       "away": "Bryan Battle",
       "best": {
         "Boris Mbarga Atangana": {
-          "odds": -230,
+          "odds": -240,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -230,
+            "BetOnline.ag": -240,
             "FanDuel": -245
           }
         },
         "Bryan Battle": {
-          "odds": 194,
-          "book": "FanDuel",
+          "odds": 200,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 192,
+            "BetOnline.ag": 200,
             "FanDuel": 194
           }
         }
