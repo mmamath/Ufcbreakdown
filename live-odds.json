@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T08:38:54.092892+00:00",
-  "credits_remaining": "352",
+  "updated_at": "2026-12-18T10:31:04.256079+00:00",
+  "credits_remaining": "351",
   "bout_count": 60,
   "bouts": [
     {
@@ -500,17 +500,17 @@
       "away": "Marlon Moraes",
       "best": {
         "Sean O'Malley": {
-          "odds": -300,
+          "odds": -275,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -300
+            "BetOnline.ag": -275
           }
         },
         "Marlon Moraes": {
-          "odds": 200,
+          "odds": 185,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 200
+            "BetOnline.ag": 185
           }
         }
       }
