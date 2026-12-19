@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T10:21:16.687180+00:00",
-  "credits_remaining": "339",
+  "updated_at": "2026-12-19T12:27:12.423423+00:00",
+  "credits_remaining": "338",
   "bout_count": 65,
   "bouts": [
     {
@@ -108,19 +108,19 @@
       "away": "Shelda Chipito",
       "best": {
         "Mathilde Aschenbrenner": {
-          "odds": -215,
-          "book": "BetOnline.ag",
+          "odds": -220,
+          "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": -215,
+            "BetOnline.ag": -222,
             "FanDuel": -220,
             "BetMGM": -225
           }
         },
         "Shelda Chipito": {
-          "odds": 185,
-          "book": "BetMGM",
+          "odds": 187,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 183,
+            "BetOnline.ag": 187,
             "FanDuel": 180,
             "BetMGM": 185
           }
@@ -286,18 +286,18 @@
       "away": "Jakub Cichowicz",
       "best": {
         "Grzegorz Kowalski": {
-          "odds": -750,
+          "odds": -700,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -750,
+            "BetOnline.ag": -700,
             "Bovada": -750
           }
         },
         "Jakub Cichowicz": {
-          "odds": 534,
+          "odds": 505,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 534,
+            "BetOnline.ag": 505,
             "Bovada": 450
           }
         }
@@ -390,19 +390,19 @@
       "away": "Artur Szpilka",
       "best": {
         "Tefan Vojcak": {
-          "odds": -350,
-          "book": "Bovada",
+          "odds": -300,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -400,
-            "Bovada": -350
+            "BetOnline.ag": -300,
+            "Bovada": -325
           }
         },
         "Artur Szpilka": {
-          "odds": 316,
+          "odds": 245,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 316,
-            "Bovada": 250
+            "BetOnline.ag": 245,
+            "Bovada": 230
           }
         }
       }
@@ -417,15 +417,15 @@
           "odds": -485,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": -550,
+            "BetOnline.ag": -500,
             "Bovada": -485
           }
         },
         "Josef Stummer": {
-          "odds": 415,
+          "odds": 383,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 415,
+            "BetOnline.ag": 383,
             "Bovada": 320
           }
         }
@@ -464,19 +464,19 @@
       "away": "Piotr Kuberski",
       "best": {
         "Pawel Pawlak": {
-          "odds": 234,
+          "odds": 174,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 234,
-            "Bovada": 165
+            "BetOnline.ag": 174,
+            "Bovada": 150
           }
         },
         "Piotr Kuberski": {
-          "odds": -220,
-          "book": "Bovada",
+          "odds": -200,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -285,
-            "Bovada": -220
+            "BetOnline.ag": -200,
+            "Bovada": -200
           }
         }
       }
@@ -491,16 +491,16 @@
           "odds": -235,
           "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": -240,
+            "BetOnline.ag": -245,
             "FanDuel": -235,
             "BetMGM": -250
           }
         },
         "Alex Lohore": {
-          "odds": 200,
+          "odds": 203,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 200,
+            "BetOnline.ag": 203,
             "FanDuel": 194,
             "BetMGM": 200
           }
