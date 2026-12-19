@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T08:28:29.415179+00:00",
-  "credits_remaining": "340",
+  "updated_at": "2026-12-19T10:21:16.687180+00:00",
+  "credits_remaining": "339",
   "bout_count": 65,
   "bouts": [
     {
@@ -163,7 +163,7 @@
           "odds": -340,
           "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": -355,
+            "BetOnline.ag": -365,
             "FanDuel": -340,
             "BetMGM": -375
           }
@@ -172,7 +172,7 @@
           "odds": 300,
           "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": 285,
+            "BetOnline.ag": 292,
             "FanDuel": 275,
             "BetMGM": 300
           }
@@ -417,15 +417,15 @@
           "odds": -485,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": -500,
+            "BetOnline.ag": -550,
             "Bovada": -485
           }
         },
         "Josef Stummer": {
-          "odds": 383,
+          "odds": 415,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 383,
+            "BetOnline.ag": 415,
             "Bovada": 320
           }
         }
@@ -438,20 +438,20 @@
       "away": "Ilian Bouafia",
       "best": {
         "Fabian Edwards": {
-          "odds": -227,
+          "odds": -220,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -227,
+            "BetOnline.ag": -220,
             "FanDuel": -230,
             "BetMGM": -235
           }
         },
         "Ilian Bouafia": {
           "odds": 190,
-          "book": "BetOnline.ag",
+          "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": 190,
-            "FanDuel": 190,
+            "BetOnline.ag": 186,
+            "FanDuel": 188,
             "BetMGM": 190
           }
         }
@@ -464,19 +464,19 @@
       "away": "Piotr Kuberski",
       "best": {
         "Pawel Pawlak": {
-          "odds": 189,
+          "odds": 234,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 189,
-            "Bovada": 150
+            "BetOnline.ag": 234,
+            "Bovada": 165
           }
         },
         "Piotr Kuberski": {
-          "odds": -200,
+          "odds": -220,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": -225,
-            "Bovada": -200
+            "BetOnline.ag": -285,
+            "Bovada": -220
           }
         }
       }
@@ -656,17 +656,17 @@
       "away": "Marlon Moraes",
       "best": {
         "Sean O'Malley": {
-          "odds": -250,
+          "odds": -235,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -250
+            "BetOnline.ag": -235
           }
         },
         "Marlon Moraes": {
-          "odds": 207,
+          "odds": 195,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 207
+            "BetOnline.ag": 195
           }
         }
       }
