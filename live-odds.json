@@ -1,27 +1,53 @@
 {
-  "updated_at": "2026-12-19T14:19:55.967336+00:00",
-  "credits_remaining": "337",
-  "bout_count": 65,
+  "updated_at": "2026-12-19T16:24:06.612745+00:00",
+  "credits_remaining": "336",
+  "bout_count": 64,
   "bouts": [
     {
+      "id": "ae3369ddd1b2e37355bf2a72d4d17575",
+      "commence_time": "2026-12-19T16:25:00Z",
+      "home": "Lorenzo Parente",
+      "away": "Stiven Shehu",
+      "best": {
+        "Lorenzo Parente": {
+          "odds": -205,
+          "book": "FanDuel",
+          "all_books": {
+            "BetOnline.ag": -235,
+            "FanDuel": -205,
+            "BetMGM": -210
+          }
+        },
+        "Stiven Shehu": {
+          "odds": 195,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 195,
+            "FanDuel": 172,
+            "BetMGM": 160
+          }
+        }
+      }
+    },
+    {
       "id": "353de0c34dce7e940a91db61f0af7e51",
-      "commence_time": "2026-12-19T15:00:00Z",
+      "commence_time": "2026-12-19T17:00:00Z",
       "home": "Adam Niedzwiedz",
       "away": "Dawid Kuczmarski",
       "best": {
         "Adam Niedzwiedz": {
-          "odds": 183,
+          "odds": 174,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 183,
+            "BetOnline.ag": 174,
             "Bovada": 150
           }
         },
         "Dawid Kuczmarski": {
           "odds": -200,
-          "book": "Bovada",
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -215,
+            "BetOnline.ag": -200,
             "Bovada": -200
           }
         }
@@ -29,7 +55,7 @@
     },
     {
       "id": "2bb3f65eca24789d5e364c2ad650de30",
-      "commence_time": "2026-12-19T15:00:00Z",
+      "commence_time": "2026-12-19T17:00:00Z",
       "home": "Hugo Deux",
       "away": "Adam Soldaev",
       "best": {
@@ -45,236 +71,6 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -260
-          }
-        }
-      }
-    },
-    {
-      "id": "34be0f0b95d4da4c4b871152dfab7dd3",
-      "commence_time": "2026-12-19T15:00:00Z",
-      "home": "Zakaria Hamou",
-      "away": "Amin Bouazza",
-      "best": {
-        "Zakaria Hamou": {
-          "odds": -200,
-          "book": "BetMGM",
-          "all_books": {
-            "BetOnline.ag": -215,
-            "FanDuel": -215,
-            "BetMGM": -200
-          }
-        },
-        "Amin Bouazza": {
-          "odds": 183,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 183,
-            "FanDuel": 180,
-            "BetMGM": 165
-          }
-        }
-      }
-    },
-    {
-      "id": "ae3369ddd1b2e37355bf2a72d4d17575",
-      "commence_time": "2026-12-19T15:00:00Z",
-      "home": "Lorenzo Parente",
-      "away": "Stiven Shehu",
-      "best": {
-        "Lorenzo Parente": {
-          "odds": -200,
-          "book": "BetMGM",
-          "all_books": {
-            "BetOnline.ag": -208,
-            "FanDuel": -205,
-            "BetMGM": -200
-          }
-        },
-        "Stiven Shehu": {
-          "odds": 179,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 179,
-            "FanDuel": 172,
-            "BetMGM": 165
-          }
-        }
-      }
-    },
-    {
-      "id": "dee9b498539dd4fb2088596da4e4d134",
-      "commence_time": "2026-12-19T15:00:00Z",
-      "home": "Mathilde Aschenbrenner",
-      "away": "Shelda Chipito",
-      "best": {
-        "Mathilde Aschenbrenner": {
-          "odds": -225,
-          "book": "BetMGM",
-          "all_books": {
-            "BetOnline.ag": -240,
-            "FanDuel": -240,
-            "BetMGM": -225
-          }
-        },
-        "Shelda Chipito": {
-          "odds": 200,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 200,
-            "FanDuel": 198,
-            "BetMGM": 185
-          }
-        }
-      }
-    },
-    {
-      "id": "89ae6edf8912ca62ccb2181817eb96a1",
-      "commence_time": "2026-12-19T16:00:00Z",
-      "home": "Brandon Brachet",
-      "away": "Adam Meskini",
-      "best": {
-        "Brandon Brachet": {
-          "odds": -160,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -160,
-            "FanDuel": -168,
-            "BetMGM": -170
-          }
-        },
-        "Adam Meskini": {
-          "odds": 140,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 140,
-            "FanDuel": 140,
-            "BetMGM": 140
-          }
-        }
-      }
-    },
-    {
-      "id": "4c7d028ff92b29d1fde4ffe475ffbf75",
-      "commence_time": "2026-12-19T16:00:00Z",
-      "home": "Bafode Gassama",
-      "away": "Coby Bradford",
-      "best": {
-        "Bafode Gassama": {
-          "odds": -360,
-          "book": "FanDuel",
-          "all_books": {
-            "BetOnline.ag": -370,
-            "FanDuel": -360,
-            "BetMGM": -375
-          }
-        },
-        "Coby Bradford": {
-          "odds": 300,
-          "book": "BetMGM",
-          "all_books": {
-            "BetOnline.ag": 296,
-            "FanDuel": 290,
-            "BetMGM": 300
-          }
-        }
-      }
-    },
-    {
-      "id": "760ab3e83638664c01db29d8c585f7cc",
-      "commence_time": "2026-12-19T16:00:00Z",
-      "home": "Baris Adiguzel",
-      "away": "Jack Shore",
-      "best": {
-        "Baris Adiguzel": {
-          "odds": -135,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -135
-          }
-        },
-        "Jack Shore": {
-          "odds": 115,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 115
-          }
-        }
-      }
-    },
-    {
-      "id": "257113198ad1d25b323e47137c92116c",
-      "commence_time": "2026-12-19T16:00:00Z",
-      "home": "Dean Garnett",
-      "away": "Bryce Meredith",
-      "best": {
-        "Dean Garnett": {
-          "odds": 222,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 222,
-            "FanDuel": 215,
-            "BetMGM": 200
-          }
-        },
-        "Bryce Meredith": {
-          "odds": -250,
-          "book": "BetMGM",
-          "all_books": {
-            "BetOnline.ag": -270,
-            "FanDuel": -260,
-            "BetMGM": -250
-          }
-        }
-      }
-    },
-    {
-      "id": "33f7cab9c5e0aa576f3f5438db88b29a",
-      "commence_time": "2026-12-19T16:00:00Z",
-      "home": "Ciaran Clarke",
-      "away": "Gocha Shainidze",
-      "best": {
-        "Ciaran Clarke": {
-          "odds": 125,
-          "book": "BetMGM",
-          "all_books": {
-            "BetOnline.ag": 122,
-            "FanDuel": 120,
-            "BetMGM": 125
-          }
-        },
-        "Gocha Shainidze": {
-          "odds": -142,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -142,
-            "FanDuel": -142,
-            "BetMGM": -150
-          }
-        }
-      }
-    },
-    {
-      "id": "07efc83b050c61d2a2ceb13d2b19ae3c",
-      "commence_time": "2026-12-19T16:00:00Z",
-      "home": "Mauricio Partida",
-      "away": "Luciano Pereira",
-      "best": {
-        "Mauricio Partida": {
-          "odds": 138,
-          "book": "FanDuel",
-          "all_books": {
-            "BetOnline.ag": 135,
-            "FanDuel": 138,
-            "BetMGM": 125
-          }
-        },
-        "Luciano Pereira": {
-          "odds": -155,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -155,
-            "FanDuel": -164,
-            "BetMGM": -155
           }
         }
       }
@@ -297,6 +93,32 @@
           "book": "Bovada",
           "all_books": {
             "Bovada": -130
+          }
+        }
+      }
+    },
+    {
+      "id": "34be0f0b95d4da4c4b871152dfab7dd3",
+      "commence_time": "2026-12-19T17:00:00Z",
+      "home": "Zakaria Hamou",
+      "away": "Amin Bouazza",
+      "best": {
+        "Zakaria Hamou": {
+          "odds": -200,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -200,
+            "FanDuel": -215,
+            "BetMGM": -200
+          }
+        },
+        "Amin Bouazza": {
+          "odds": 180,
+          "book": "FanDuel",
+          "all_books": {
+            "BetOnline.ag": 174,
+            "FanDuel": 180,
+            "BetMGM": 165
           }
         }
       }
@@ -348,6 +170,58 @@
       }
     },
     {
+      "id": "33f7cab9c5e0aa576f3f5438db88b29a",
+      "commence_time": "2026-12-19T17:25:00Z",
+      "home": "Ciaran Clarke",
+      "away": "Gocha Shainidze",
+      "best": {
+        "Ciaran Clarke": {
+          "odds": 125,
+          "book": "BetMGM",
+          "all_books": {
+            "BetOnline.ag": 123,
+            "FanDuel": 120,
+            "BetMGM": 125
+          }
+        },
+        "Gocha Shainidze": {
+          "odds": -142,
+          "book": "FanDuel",
+          "all_books": {
+            "BetOnline.ag": -143,
+            "FanDuel": -142,
+            "BetMGM": -150
+          }
+        }
+      }
+    },
+    {
+      "id": "89ae6edf8912ca62ccb2181817eb96a1",
+      "commence_time": "2026-12-19T17:50:00Z",
+      "home": "Brandon Brachet",
+      "away": "Adam Meskini",
+      "best": {
+        "Brandon Brachet": {
+          "odds": -140,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -140,
+            "FanDuel": -158,
+            "BetMGM": -165
+          }
+        },
+        "Adam Meskini": {
+          "odds": 135,
+          "book": "BetMGM",
+          "all_books": {
+            "BetOnline.ag": 120,
+            "FanDuel": 134,
+            "BetMGM": 135
+          }
+        }
+      }
+    },
+    {
       "id": "a21aaebba9633ac4bf1bdd1c8d5ca4cb",
       "commence_time": "2026-12-19T18:00:00Z",
       "home": "Dawid Kuczmarski",
@@ -377,11 +251,89 @@
       }
     },
     {
+      "id": "07efc83b050c61d2a2ceb13d2b19ae3c",
+      "commence_time": "2026-12-19T18:15:00Z",
+      "home": "Mauricio Partida",
+      "away": "Luciano Pereira",
+      "best": {
+        "Mauricio Partida": {
+          "odds": 138,
+          "book": "FanDuel",
+          "all_books": {
+            "BetOnline.ag": 135,
+            "FanDuel": 138,
+            "BetMGM": 125
+          }
+        },
+        "Luciano Pereira": {
+          "odds": -155,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -155,
+            "FanDuel": -164,
+            "BetMGM": -155
+          }
+        }
+      }
+    },
+    {
+      "id": "257113198ad1d25b323e47137c92116c",
+      "commence_time": "2026-12-19T18:40:00Z",
+      "home": "Dean Garnett",
+      "away": "Bryce Meredith",
+      "best": {
+        "Dean Garnett": {
+          "odds": 280,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 280,
+            "FanDuel": 245,
+            "BetMGM": 240
+          }
+        },
+        "Bryce Meredith": {
+          "odds": -300,
+          "book": "FanDuel",
+          "all_books": {
+            "BetOnline.ag": -350,
+            "FanDuel": -300,
+            "BetMGM": -300
+          }
+        }
+      }
+    },
+    {
       "id": "6f9a65e9f2ee3d14c581df8219ffff11",
       "commence_time": "2026-12-19T19:00:00Z",
       "home": "Rafa\u0142 Haratyk",
       "away": "Andi Vrtacic",
       "best": {}
+    },
+    {
+      "id": "4c7d028ff92b29d1fde4ffe475ffbf75",
+      "commence_time": "2026-12-19T19:05:00Z",
+      "home": "Bafode Gassama",
+      "away": "Coby Bradford",
+      "best": {
+        "Bafode Gassama": {
+          "odds": -360,
+          "book": "FanDuel",
+          "all_books": {
+            "BetOnline.ag": -400,
+            "FanDuel": -360,
+            "BetMGM": -400
+          }
+        },
+        "Coby Bradford": {
+          "odds": 316,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 316,
+            "FanDuel": 290,
+            "BetMGM": 310
+          }
+        }
+      }
     },
     {
       "id": "0da7456f9ea7eeb2bfda051d083571a4",
@@ -390,19 +342,39 @@
       "away": "Artur Szpilka",
       "best": {
         "Tefan Vojcak": {
-          "odds": -275,
+          "odds": -260,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -275,
-            "Bovada": -310
+            "BetOnline.ag": -260
           }
         },
         "Artur Szpilka": {
-          "odds": 226,
+          "odds": 215,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 226,
-            "Bovada": 225
+            "BetOnline.ag": 215
+          }
+        }
+      }
+    },
+    {
+      "id": "760ab3e83638664c01db29d8c585f7cc",
+      "commence_time": "2026-12-19T19:30:00Z",
+      "home": "Baris Adiguzel",
+      "away": "Jack Shore",
+      "best": {
+        "Baris Adiguzel": {
+          "odds": -145,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -145
+          }
+        },
+        "Jack Shore": {
+          "odds": 125,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 125
           }
         }
       }
@@ -417,15 +389,15 @@
           "odds": -485,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": -500,
+            "BetOnline.ag": -550,
             "Bovada": -485
           }
         },
         "Josef Stummer": {
-          "odds": 383,
+          "odds": 415,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 383,
+            "BetOnline.ag": 415,
             "Bovada": 320
           }
         }
@@ -438,10 +410,10 @@
       "away": "Ilian Bouafia",
       "best": {
         "Fabian Edwards": {
-          "odds": -220,
+          "odds": -200,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -220,
+            "BetOnline.ag": -200,
             "FanDuel": -230,
             "BetMGM": -235
           }
@@ -450,7 +422,7 @@
           "odds": 190,
           "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": 186,
+            "BetOnline.ag": 174,
             "FanDuel": 188,
             "BetMGM": 190
           }
@@ -464,18 +436,18 @@
       "away": "Piotr Kuberski",
       "best": {
         "Pawel Pawlak": {
-          "odds": 174,
+          "odds": 165,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 174,
+            "BetOnline.ag": 165,
             "Bovada": 150
           }
         },
         "Piotr Kuberski": {
-          "odds": -200,
+          "odds": -190,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -200,
+            "BetOnline.ag": -190,
             "Bovada": -200
           }
         }
@@ -488,21 +460,21 @@
       "away": "Alex Lohore",
       "best": {
         "Oualy Tandia": {
-          "odds": -235,
-          "book": "FanDuel",
+          "odds": -260,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -245,
-            "FanDuel": -235,
-            "BetMGM": -250
+            "BetOnline.ag": -260,
+            "FanDuel": -290,
+            "BetMGM": -275
           }
         },
         "Alex Lohore": {
-          "odds": 203,
-          "book": "BetOnline.ag",
+          "odds": 235,
+          "book": "FanDuel",
           "all_books": {
-            "BetOnline.ag": 203,
-            "FanDuel": 194,
-            "BetMGM": 200
+            "BetOnline.ag": 215,
+            "FanDuel": 235,
+            "BetMGM": 220
           }
         }
       }
@@ -519,16 +491,16 @@
           "all_books": {
             "BetOnline.ag": -300,
             "FanDuel": -300,
-            "BetMGM": -300
+            "BetMGM": -325
           }
         },
         "Andreeas Binder": {
-          "odds": 245,
-          "book": "BetOnline.ag",
+          "odds": 260,
+          "book": "BetMGM",
           "all_books": {
             "BetOnline.ag": 245,
             "FanDuel": 245,
-            "BetMGM": 240
+            "BetMGM": 260
           }
         }
       }
@@ -656,17 +628,17 @@
       "away": "Marlon Moraes",
       "best": {
         "Sean O'Malley": {
-          "odds": -220,
+          "odds": -210,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -220
+            "BetOnline.ag": -210
           }
         },
         "Marlon Moraes": {
-          "odds": 186,
+          "odds": 180,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 186
+            "BetOnline.ag": 180
           }
         }
       }
