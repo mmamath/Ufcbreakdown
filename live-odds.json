@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-20T08:31:36.440003+00:00",
-  "credits_remaining": "328",
+  "updated_at": "2026-12-20T10:22:41.698235+00:00",
+  "credits_remaining": "327",
   "bout_count": 36,
   "bouts": [
     {
@@ -245,17 +245,17 @@
           "odds": -172,
           "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": -192,
+            "DraftKings": -185,
             "BetOnline.ag": -172,
             "BetRivers": -182,
             "FanDuel": -184
           }
         },
         "Michael Morales": {
-          "odds": 160,
+          "odds": 154,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": 160,
+            "DraftKings": 154,
             "BetOnline.ag": 146,
             "BetRivers": 145,
             "FanDuel": 142
