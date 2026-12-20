@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T22:18:44.874790+00:00",
-  "credits_remaining": "333",
+  "updated_at": "2026-12-20T00:22:03.409750+00:00",
+  "credits_remaining": "332",
   "bout_count": 40,
   "bouts": [
     {
@@ -10,17 +10,17 @@
       "away": "Juan Archuleta",
       "best": {
         "Aljamain Sterling": {
-          "odds": -1800,
+          "odds": -1000,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -1800
+            "BetOnline.ag": -1000
           }
         },
         "Juan Archuleta": {
-          "odds": 900,
+          "odds": 661,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 900
+            "BetOnline.ag": 661
           }
         }
       }
@@ -32,17 +32,17 @@
       "away": "Yoel Romero",
       "best": {
         "Bo Nickal": {
-          "odds": -2500,
+          "odds": -3100,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -2500
+            "BetOnline.ag": -3100
           }
         },
         "Yoel Romero": {
-          "odds": 1156,
+          "odds": 1276,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 1156
+            "BetOnline.ag": 1276
           }
         }
       }
@@ -54,17 +54,17 @@
       "away": "Raul Rosas Jr",
       "best": {
         "Jimmie Rivera": {
-          "odds": 505,
+          "odds": 874,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 505
+            "BetOnline.ag": 874
           }
         },
         "Raul Rosas Jr": {
-          "odds": -700,
+          "odds": -1500,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -700
+            "BetOnline.ag": -1500
           }
         }
       }
