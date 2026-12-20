@@ -1,96 +1,8 @@
 {
-  "updated_at": "2026-12-20T00:22:03.409750+00:00",
-  "credits_remaining": "332",
-  "bout_count": 40,
+  "updated_at": "2026-12-20T02:26:22.688885+00:00",
+  "credits_remaining": "331",
+  "bout_count": 36,
   "bouts": [
-    {
-      "id": "45c9d5c6e97b6408ef90d5ac2c199eaa",
-      "commence_time": "2026-12-20T01:00:00Z",
-      "home": "Aljamain Sterling",
-      "away": "Juan Archuleta",
-      "best": {
-        "Aljamain Sterling": {
-          "odds": -1000,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -1000
-          }
-        },
-        "Juan Archuleta": {
-          "odds": 661,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 661
-          }
-        }
-      }
-    },
-    {
-      "id": "50d2b349b01d9af066cf7db2e1c7db23",
-      "commence_time": "2026-12-20T01:00:00Z",
-      "home": "Bo Nickal",
-      "away": "Yoel Romero",
-      "best": {
-        "Bo Nickal": {
-          "odds": -3100,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -3100
-          }
-        },
-        "Yoel Romero": {
-          "odds": 1276,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 1276
-          }
-        }
-      }
-    },
-    {
-      "id": "5dd58ad65a87803297caaf8ff5ae5f45",
-      "commence_time": "2026-12-20T01:00:00Z",
-      "home": "Jimmie Rivera",
-      "away": "Raul Rosas Jr",
-      "best": {
-        "Jimmie Rivera": {
-          "odds": 874,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 874
-          }
-        },
-        "Raul Rosas Jr": {
-          "odds": -1500,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -1500
-          }
-        }
-      }
-    },
-    {
-      "id": "ba78439332f8a522e11013a1be178a55",
-      "commence_time": "2026-12-20T01:00:00Z",
-      "home": "Sean O'Malley",
-      "away": "Marlon Moraes",
-      "best": {
-        "Sean O'Malley": {
-          "odds": -165,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -165
-          }
-        },
-        "Marlon Moraes": {
-          "odds": 145,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 145
-          }
-        }
-      }
-    },
     {
       "id": "c0d24eeb24d69c7f938f38f857924c72",
       "commence_time": "2026-12-31T05:00:00Z",
@@ -358,21 +270,21 @@
       "away": "Manel Kape",
       "best": {
         "Joshua Van": {
-          "odds": -130,
+          "odds": -120,
           "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": -135,
-            "BetOnline.ag": -130,
+            "DraftKings": -130,
+            "BetOnline.ag": -120,
             "BetRivers": -132,
             "FanDuel": -138
           }
         },
         "Manel Kape": {
-          "odds": 114,
+          "odds": 110,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": 114,
-            "BetOnline.ag": 111,
+            "DraftKings": 110,
+            "BetOnline.ag": 103,
             "BetRivers": 107,
             "FanDuel": 108
           }
