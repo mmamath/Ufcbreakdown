@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T00:40:40.183983+00:00",
-  "credits_remaining": "320",
+  "updated_at": "2026-12-21T02:45:09.365297+00:00",
+  "credits_remaining": "319",
   "bout_count": 36,
   "bouts": [
     {
@@ -270,21 +270,21 @@
       "away": "Manel Kape",
       "best": {
         "Joshua Van": {
-          "odds": -120,
+          "odds": -130,
           "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": -130,
-            "BetOnline.ag": -120,
+            "DraftKings": -135,
+            "BetOnline.ag": -130,
             "BetRivers": -132,
             "FanDuel": -138
           }
         },
         "Manel Kape": {
-          "odds": 110,
+          "odds": 114,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": 110,
-            "BetOnline.ag": 103,
+            "DraftKings": 114,
+            "BetOnline.ag": 111,
             "BetRivers": 107,
             "FanDuel": 108
           }
