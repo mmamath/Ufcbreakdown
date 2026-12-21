@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T06:56:57.107536+00:00",
-  "credits_remaining": "317",
+  "updated_at": "2026-12-21T08:48:18.064575+00:00",
+  "credits_remaining": "316",
   "bout_count": 36,
   "bouts": [
     {
@@ -358,17 +358,17 @@
       "away": "Cris Cyborg",
       "best": {
         "Julianna Pena": {
-          "odds": 200,
+          "odds": 170,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 200
+            "BetOnline.ag": 170
           }
         },
         "Cris Cyborg": {
-          "odds": -300,
+          "odds": -250,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -300
+            "BetOnline.ag": -250
           }
         }
       }
