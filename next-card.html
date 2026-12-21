@@ -101,6 +101,18 @@
   </style>
 </head>
 <body class="bg-[#100D19] text-[#F5F3F8] min-h-screen flex flex-col">
+<!-- Auto-Retiring Seasonal Holiday Ribbon (Retires 2027-01-02T07:59:59Z) -->
+<div id="seasonal-holiday-ribbon" class="hidden bg-gradient-to-r from-[#1A122B] via-[#22163A] to-[#132225] border-b border-amber-400/25 text-[11px] sm:text-xs text-[#F5F3F8] py-1.5 px-3 text-center">
+  <span class="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
+    <span class="px-1.5 py-0.5 rounded bg-amber-400/15 border border-amber-400/35 text-amber-300 font-mono text-[10px] font-bold">2026 WRAPPED</span>
+    <span>Happy Holidays! 2026 Closed at <strong class="text-emerald-400 font-mono">29-11 (72.5%)</strong> &middot; <strong class="text-emerald-400 font-mono">+46.80u</strong> Unified.</span>
+    <a href="track-record.html#wrapped-2026" class="underline decoration-amber-400/60 underline-offset-2 text-amber-200 hover:text-amber-100 font-semibold">2026 Receipt &rarr;</a>
+    <span class="text-[#7041B8]">&middot;</span>
+    <a href="next-card.html#dallas-early-preview" class="underline decoration-emerald-400/60 underline-offset-2 text-emerald-300 hover:text-emerald-200 font-semibold">UFC Dallas Jan 16 Preview &rarr;</a>
+  </span>
+</div>
+
+
 
 <div class="bg-[#171321] border-b border-[#332941] text-xs text-[#AAA3B5] px-4 py-2 text-center break-words">
   <span class="font-semibold text-[#A78BFA]">Final Graded:</span>
@@ -650,6 +662,151 @@
       </div>
     </div>
   </section>
+
+  <!-- Decoupled UFC Dallas Jan 16 Early Preview (Read-Only, Pure-Stats Baseline, Zero Live Bet Buttons) -->
+  <section id="dallas-early-preview" class="bg-[#171321] border border-emerald-500/35 rounded-2xl p-5 sm:p-6 space-y-5">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-mono font-bold text-emerald-300 uppercase">Early Preview &middot; Read-Only</span>
+          <span class="px-2 py-0.5 rounded bg-amber-400/15 border border-amber-400/35 text-[10px] font-mono font-bold text-amber-300 uppercase">Lines Pending &middot; Locks Jan 11</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#F5F3F8]">UFC Fight Night: Dallas (Jan 16, 2027)</h2>
+        <p class="text-xs sm:text-sm text-[#AAA3B5]">Pure-stats Engine v5.1 baseline (0% market odds) across all 13 verified bouts at American Airlines Center. Decoupled from UFC 335 Track Record and Bet Locker until fight-week odds open.</p>
+      </div>
+      <div class="text-left sm:text-right text-[11px] font-mono text-[#AAA3B5] bg-[#100D19] border border-[#332941] rounded-xl px-3.5 py-2.5 shrink-0">
+        <div class="text-emerald-300 font-bold">1,000-Fight Monte Carlo</div>
+        <div>Main Card: Jan 16 &middot; 8:00 PM ET</div>
+        <div id="dallas-preview-countdown" class="text-[#F5F3F8] font-bold mt-0.5">Jan 16, 2027 · 8:00 PM ET</div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 border-y border-[#332941] py-3">
+      <div id="dallas-filter-bar" class="flex flex-wrap items-center gap-1.5">
+        <button type="button" data-dallas-filter="all" class="dallas-flt px-3 py-1.5 rounded-lg text-xs font-bold bg-[#7041B8] text-[#F5F3F8] border border-[#7041B8]">All 13 Bouts</button>
+        <button type="button" data-dallas-filter="Main Card" class="dallas-flt px-3 py-1.5 rounded-lg text-xs font-bold bg-[#100D19] text-[#AAA3B5] border border-[#332941] hover:text-[#F5F3F8]">Main Card (6)</button>
+        <button type="button" data-dallas-filter="Prelims" class="dallas-flt px-3 py-1.5 rounded-lg text-xs font-bold bg-[#100D19] text-[#AAA3B5] border border-[#332941] hover:text-[#F5F3F8]">Prelims (7)</button>
+        <button type="button" data-dallas-filter="confident" class="dallas-flt px-3 py-1.5 rounded-lg text-xs font-bold bg-[#100D19] text-[#AAA3B5] border border-[#332941] hover:text-[#F5F3F8]">56%+ Confident (10)</button>
+      </div>
+      <a href="fighters.html" class="text-xs font-semibold text-[#A78BFA] hover:underline">Browse All 26 Dallas Profiles &rarr;</a>
+    </div>
+
+    <div id="dallas-preview-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+
+    <div class="text-[11px] text-[#AAA3B5] bg-[#100D19] border border-[#332941] rounded-xl p-3.5 leading-relaxed">
+      <strong class="text-[#F5F3F8]">Early Preview Policy:</strong> These projections use pure fighter telemetry and 1,000-fight Monte Carlo simulations with zero sportsbook odds blended. Bouts tagged <span class="text-amber-300 font-semibold">Preliminary &middot; Subject to Churn</span> involve thin UFC sample sizes or crossover debuts. Official +EV picks and Bet Locker buttons unlock on <strong class="text-[#F5F3F8]">Monday, Jan 11, 2027</strong> once verified sportsbook lines post.
+    </div>
+  </section>
+
+  <script>
+  window.DALLAS_EARLY_PREVIEW = {"event_title":"UFC Fight Night: Rodriguez vs. Garcia","short_name":"UFC Dallas","date_display":"Sat, Jan 16, 2027","venue":"American Airlines Center, Dallas, TX","prelim_start_utc":"2027-01-16T22:00:00Z","main_start_utc":"2027-01-17T01:00:00Z","mode":"EARLY_PREVIEW_READ_ONLY","lines_status":"LINES PENDING · LOCKS JAN 11","model_version":"Engine v5.1 Pure-Stats Baseline (0% Market Odds)","bouts":[{"id":1,"card":"Main Card","weight":"Featherweight","rounds":5,"f1":"Yair Rodriguez","f2":"Steve Garcia","f1_slug":"yair-rodriguez","f2_slug":"steve-garcia","f1_rec":"20-5-0 (1 NC)","f2_rec":"19-6-0","f1_prob":53.2,"f2_prob":46.8,"pick":"Yair Rodriguez","pick_prob":53.2,"tier":"Coin-Flip Lean (<56%)","top_method":"Dec","ko_pct":41.9,"sub_pct":9.7,"dec_pct":48.4,"u25_pct":35.4,"odds_f1":null,"odds_f2":null,"status":"LINES PENDING · LOCKS JAN 11","prelim_flag":false,"prelim_note":"","f1_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2025-04/RODRIGUEZ_YAIR_L_04-12.png?itok=JqQb9kBd","f2_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-06/GARCIA_STEVE_R_06-14.png?itok=6FhRuQJa"},{"id":2,"card":"Main Card","weight":"Welterweight","rounds":3,"f1":"Daniel Rodriguez","f2":"Roberto Soldic","f1_slug":"daniel-rodriguez","f2_slug":"roberto-soldic","f1_rec":"20-6-0","f2_rec":"22-4-0 (1 NC)","f1_prob":34.3,"f2_prob":65.7,"pick":"Roberto Soldic","pick_prob":65.7,"tier":"Confident Baseline (56%+)","top_method":"KO/TKO","ko_pct":47.7,"sub_pct":7.9,"dec_pct":44.4,"u25_pct":49.3,"odds_f1":null,"odds_f2":null,"status":"LINES PENDING · LOCKS JAN 11","prelim_flag":true,"prelim_note":"Preliminary · Subject to Churn (Soldic 1 UFC bout / KSW-ONE crossover)","f1_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2024-10/RODRIGUEZ_DANIEL_L_10-12.png?itok=Rs-3pge1","f2_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-10/SOLDIC_ROBERTO_L_10-03.png?itok=zMMnGKXc"},{"id":3,"card":"Main Card","weight":"Welterweight","rounds":3,"f1":"Chidi Njokuani","f2":"Ignacio Bahamondes","f1_slug":"chidi-njokuani","f2_slug":"ignacio-bahamondes","f1_rec":"26-12-0 (1 NC)","f2_rec":"18-7-0","f1_prob":37.9,"f2_prob":62.1,"pick":"Ignacio Bahamondes","pick_prob":62.1,"tier":"Confident Baseline (56%+)","top_method":"Dec","ko_pct":46.8,"sub_pct":7.1,"dec_pct":46.1,"u25_pct":47.0,"odds_f1":null,"odds_f2":null,"status":"LINES PENDING · LOCKS JAN 11","prelim_flag":false,"prelim_note":"","f1_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-08/NJOKUANI_CHIDI_L_08-15.png?itok=gkjvf1XA","f2_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2025-06/BAHAMONDES_IGNACIO_R_06-21.png?itok=esmpCFCf"},{"id":4,"card":"Main Card","weight":"Welterweight","rounds":3,"f1":"Geoff Neal","f2":"Chris Curtis","f1_slug":"geoff-neal","f2_slug":"chris-curtis","f1_rec":"16-8-0","f2_rec":"32-13-0 (1 NC)","f1_prob":62.2,"f2_prob":37.8,"pick":"Geoff Neal","pick_prob":62.2,"tier":"Confident Baseline (56%+)","top_method":"Dec","ko_pct":47.3,"sub_pct":6.9,"dec_pct":45.8,"u25_pct":48.7,"odds_f1":null,"odds_f2":null,"status":"LINES PENDING · LOCKS JAN 11","prelim_flag":false,"prelim_note":"","f1_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-02/NEAL_GEOFF_L_02-21.png?itok=897uHteu","f2_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2025-07/CURTIS_CHRIS_R_07-12.png?itok=pig__BmJ"},{"id":5,"card":"Main Card","weight":"Lightweight","rounds":3,"f1":"Diego Ferreira","f2":"MarQuel Mederos","f1_slug":"diego-ferreira","f2_slug":"marquel-mederos","f1_rec":"20-7-0","f2_rec":"12-1-1","f1_prob":37.8,"f2_prob":62.2,"pick":"MarQuel Mederos","pick_prob":62.2,"tier":"Confident Baseline (56%+)","top_method":"KO/TKO","ko_pct":43.3,"sub_pct":11.4,"dec_pct":45.3,"u25_pct":49.0,"odds_f1":null,"odds_f2":null,"status":"LINES PENDING · LOCKS JAN 11","prelim_flag":false,"prelim_note":"","f1_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-08/FERREIRA_DIEGO_L_08-08.png?itok=VaC_3lFI","f2_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-04/MEDEROS_MARQUEL_R_04-11.png?itok=HESMG1Zj"},{"id":6,"card":"Prelim","weight":"Lightweight","rounds":3,"f1":"Magomed Zaynukov","f2":"Piero Guaylupo","f1_slug":"magomed-zaynukov","f2_slug":"piero-guaylupo","f1_rec":"9-0-0","f2_rec":"13-0-0","f1_prob":55.8,"f2_prob":44.2,"pick":"Magomed Zaynukov","pick_prob":55.8,"tier":"Coin-Flip Lean (<56%)","top_method":"KO/TKO","ko_pct":55.8,"sub_pct":0.0,"dec_pct":44.2,"u25_pct":50.4,"odds_f1":null,"odds_f2":null,"status":"LINES PENDING · LOCKS JAN 11","prelim_flag":true,"prelim_note":"Preliminary · Subject to Churn (Guaylupo UFC debut / Zaynukov 1 UFC bout)","f1_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-07/ZAYNUKOV_MAGOMED_L_07-25.png?itok=jpaCrWn8","f2_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-09/GUAYLUPO_PIERO_R_09-22.png?itok=mlxhvkCZ"},{"id":7,"card":"Prelim","weight":"Heavyweight","rounds":3,"f1":"Steven Asplund","f2":"Gokhan Saricam","f1_slug":"steven-asplund","f2_slug":"gokhan-saricam","f1_rec":"8-2-0","f2_rec":"12-2-0","f1_prob":56.2,"f2_prob":43.8,"pick":"Steven Asplund","pick_prob":56.2,"tier":"Confident Baseline (56%+)","top_method":"KO/TKO","ko_pct":64.4,"sub_pct":2.9,"dec_pct":32.7,"u25_pct":60.2,"odds_f1":null,"odds_f2":null,"status":"LINES PENDING · LOCKS JAN 11","prelim_flag":true,"prelim_note":"Preliminary · Subject to Churn (Saricam 1 UFC bout / Bellator crossover)","f1_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-08/ASPLUND_STEVE_L_08-08.png?itok=zYc1_Vel","f2_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-04/SARICAM_GOKHAN_R_04-18.png?itok=RhmHWB1T"},{"id":8,"card":"Prelim","weight":"Middleweight","rounds":3,"f1":"Gilbert Urbina","f2":"Robert Valentin","f1_slug":"gilbert-urbina","f2_slug":"robert-valentin","f1_rec":"8-4-0","f2_rec":"12-6-0 (1 NC)","f1_prob":53.2,"f2_prob":46.8,"pick":"Gilbert Urbina","pick_prob":53.2,"tier":"Coin-Flip Lean (<56%)","top_method":"Dec","ko_pct":29.4,"sub_pct":36.8,"dec_pct":33.8,"u25_pct":60.4,"odds_f1":null,"odds_f2":null,"status":"LINES PENDING · LOCKS JAN 11","prelim_flag":false,"prelim_note":"","f1_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2024-02/URBINA_GILBERT_L_02-03.png?itok=ObjLiUvE","f2_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-07/VALENTIN_ROBERT_R_08-01.png?itok=-0xSNlnc"},{"id":9,"card":"Prelim","weight":"Heavyweight","rounds":3,"f1":"Ryan Spann","f2":"Louie Sutherland","f1_slug":"ryan-spann","f2_slug":"louie-sutherland","f1_rec":"24-12-0","f2_rec":"11-6-0","f1_prob":53.6,"f2_prob":46.4,"pick":"Ryan Spann","pick_prob":53.6,"tier":"Coin-Flip Lean (<56%)","top_method":"Sub","ko_pct":49.9,"sub_pct":24.0,"dec_pct":26.1,"u25_pct":67.1,"odds_f1":null,"odds_f2":null,"status":"LINES PENDING · LOCKS JAN 11","prelim_flag":false,"prelim_note":"","f1_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2025-07/SPANN_RYAN_L_07-19.png?itok=MFNmAqFo","f2_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-04/SUTHERLAND_LOUIE_R_05-02.png?itok=2WrWN3D0"},{"id":10,"card":"Prelim","weight":"Flyweight","rounds":3,"f1":"Alden Coria","f2":"Michael Aljarouj","f1_slug":"alden-coria","f2_slug":"michael-aljarouj","f1_rec":"13-4-0 (1 NC)","f2_rec":"13-4-0 (2 NC)","f1_prob":57.7,"f2_prob":42.3,"pick":"Alden Coria","pick_prob":57.7,"tier":"Confident Baseline (56%+)","top_method":"Dec","ko_pct":31.4,"sub_pct":19.7,"dec_pct":48.9,"u25_pct":45.4,"odds_f1":null,"odds_f2":null,"status":"LINES PENDING · LOCKS JAN 11","prelim_flag":true,"prelim_note":"Preliminary · Subject to Churn (Aljarouj 1 UFC bout)","f1_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-07/CORIA_ALDEN_L_07-18.png?itok=THZEMzKS","f2_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-09/ALJAROUJ_MICHAEL_L_09-05.png?itok=6eoA2RZH"},{"id":11,"card":"Prelim","weight":"Heavyweight","rounds":3,"f1":"Kennedy Nzechukwu","f2":"Elisha Ellison","f1_slug":"kennedy-nzechukwu","f2_slug":"elisha-ellison","f1_rec":"14-7-1","f2_rec":"5-3-0","f1_prob":59.3,"f2_prob":40.7,"pick":"Kennedy Nzechukwu","pick_prob":59.3,"tier":"Confident Baseline (56%+)","top_method":"KO/TKO","ko_pct":64.1,"sub_pct":9.7,"dec_pct":26.2,"u25_pct":67.6,"odds_f1":null,"odds_f2":null,"status":"LINES PENDING · LOCKS JAN 11","prelim_flag":true,"prelim_note":"Preliminary · Subject to Churn (Ellison 2 UFC bouts)","f1_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-08/NZECHUKWU_KENNEDY_L_08-22.png?itok=SlzyDcmM","f2_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-07/ELLISON_ELISHA_R_07-11.png?itok=RZifvGjl"},{"id":12,"card":"Prelim","weight":"Women's Strawweight","rounds":3,"f1":"Sam Hughes","f2":"Karolina Kowalkiewicz","f1_slug":"sam-hughes","f2_slug":"karolina-kowalkiewicz","f1_rec":"11-7-0","f2_rec":"16-10-0","f1_prob":61.1,"f2_prob":38.9,"pick":"Sam Hughes","pick_prob":61.1,"tier":"Confident Baseline (56%+)","top_method":"Dec","ko_pct":14.5,"sub_pct":33.3,"dec_pct":52.2,"u25_pct":42.5,"odds_f1":null,"odds_f2":null,"status":"LINES PENDING · LOCKS JAN 11","prelim_flag":false,"prelim_note":"","f1_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2024-02/HUGHES_SAM_L_02-24.png?itok=VnUkusBq","f2_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2025-10/KOWALKIEWICZ_KAROLINA_R_10-11.png?itok=xJ2tlBc5"},{"id":13,"card":"Prelim","weight":"Bantamweight","rounds":3,"f1":"John Garza","f2":"Toshiomi Kazama","f1_slug":"john-garza","f2_slug":"toshiomi-kazama","f1_rec":"6-2-0","f2_rec":"11-5-0","f1_prob":62.6,"f2_prob":37.4,"pick":"John Garza","pick_prob":62.6,"tier":"Confident Baseline (56%+)","top_method":"Dec","ko_pct":31.5,"sub_pct":24.4,"dec_pct":44.1,"u25_pct":48.7,"odds_f1":null,"odds_f2":null,"status":"LINES PENDING · LOCKS JAN 11","prelim_flag":true,"prelim_note":"Preliminary · Subject to Churn (Garza 1 UFC bout)","f1_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2026-07/GARZA_JOHN_R_07-11.png?itok=p4OW6xw7","f2_photo":"https://ufc.com/images/styles/event_fight_card_upper_body_of_standing_athlete/s3/2025-08/KAZAMA_TOSHIOMI_R_08-09.png?itok=G6ZMRsuc"}]};
+  (function() {
+    function formatEarlyOdds(val) {
+      if (typeof val !== "number" || !Number.isFinite(val)) return "Lines Pending";
+      return val > 0 ? ("+" + val) : String(val);
+    }
+    function escHtml(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+        return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];
+      });
+    }
+    function updateDallasCountdown() {
+      var el = document.getElementById("dallas-preview-countdown");
+      if (!el) return;
+      var target = Date.parse(window.DALLAS_EARLY_PREVIEW.main_start_utc || "2027-01-17T01:00:00Z");
+      var diff = target - Date.now();
+      if (!Number.isFinite(diff) || diff <= 0) {
+        el.textContent = "LIVE NOW";
+        return;
+      }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      el.textContent = "Starts in " + d + "d " + h + "h " + m + "m";
+    }
+    function renderDallasPreview(filterMode) {
+      var grid = document.getElementById("dallas-preview-grid");
+      if (!grid || !window.DALLAS_EARLY_PREVIEW) return;
+      var bouts = window.DALLAS_EARLY_PREVIEW.bouts || [];
+      var list = bouts.filter(function(b) {
+        if (filterMode === "Main Card") return b.card === "Main Card";
+        if (filterMode === "Prelims") return b.card === "Prelims";
+        if (filterMode === "confident") return Number.isFinite(b.pick_prob) && b.pick_prob >= 56.0;
+        return true;
+      });
+      grid.innerHTML = list.map(function(b) {
+        var p1 = Number.isFinite(b.f1_prob) ? b.f1_prob.toFixed(1) : "50.0";
+        var p2 = Number.isFinite(b.f2_prob) ? b.f2_prob.toFixed(1) : "50.0";
+        var ko = Number.isFinite(b.ko_pct) ? b.ko_pct.toFixed(1) : "0.0";
+        var sub = Number.isFinite(b.sub_pct) ? b.sub_pct.toFixed(1) : "0.0";
+        var dec = Number.isFinite(b.dec_pct) ? b.dec_pct.toFixed(1) : "0.0";
+        var u25 = Number.isFinite(b.u25_pct) ? b.u25_pct.toFixed(1) : "0.0";
+        var isF1Pick = b.pick === b.f1;
+        var isConf = Number.isFinite(b.pick_prob) && b.pick_prob >= 56.0;
+        var tierBadge = isConf
+          ? '<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-mono text-[10px] font-bold">56%+ LEAN</span>'
+          : '<span class="px-2 py-0.5 rounded bg-[#272036] border border-[#3E3254] text-[#C4B5FD] font-mono text-[10px] font-bold">COIN-FLIP</span>';
+        var prelimBadge = b.prelim_flag
+          ? '<span class="px-2 py-0.5 rounded bg-amber-400/15 border border-amber-400/35 text-amber-300 font-mono text-[10px] font-bold" title="' + escHtml(b.prelim_note || "Thin UFC sample") + '">Preliminary &middot; Subject to Churn</span>'
+          : '';
+        var o1 = formatEarlyOdds(b.odds_f1);
+        var o2 = formatEarlyOdds(b.odds_f2);
+        return (
+          '<article class="bg-[#100D19] border border-[#332941] rounded-xl p-4 space-y-3 flex flex-col justify-between">' +
+            '<div class="space-y-2.5">' +
+              '<div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono">' +
+                '<span class="text-[#AAA3B5]">#' + b.id + ' &middot; ' + escHtml(b.card) + ' &middot; ' + escHtml(b.weight) + ' (' + b.rounds + 'R)</span>' +
+                '<div class="flex flex-wrap items-center gap-1.5">' + tierBadge + prelimBadge + '</div>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 gap-2.5 items-center">' +
+                '<a href="fighters.html?fighter=' + encodeURIComponent(b.f1_slug) + '" class="flex items-center gap-2.5 p-2 rounded-lg bg-[#171321] border ' + (isF1Pick ? 'border-emerald-500/50' : 'border-[#2B2239]') + ' hover:border-[#7041B8] transition min-w-0">' +
+                  '<img src="' + escHtml(b.f1_photo) + '" alt="' + escHtml(b.f1) + '" loading="lazy" class="w-11 h-11 rounded-lg object-cover object-top bg-[#211A30] shrink-0" />' +
+                  '<div class="min-w-0">' +
+                    '<div class="text-xs sm:text-sm font-extrabold text-[#F5F3F8] truncate">' + escHtml(b.f1) + '</div>' +
+                    '<div class="text-[10px] font-mono text-[#AAA3B5]">' + escHtml(b.f1_rec) + '</div>' +
+                    '<div class="text-xs font-mono font-black ' + (isF1Pick ? 'text-emerald-400' : 'text-[#AAA3B5]') + '">' + p1 + '% &middot; <span class="text-[10px] font-normal text-[#AAA3B5]">' + escHtml(o1) + '</span></div>' +
+                  '</div>' +
+                '</a>' +
+                '<a href="fighters.html?fighter=' + encodeURIComponent(b.f2_slug) + '" class="flex items-center gap-2.5 p-2 rounded-lg bg-[#171321] border ' + (!isF1Pick ? 'border-emerald-500/50' : 'border-[#2B2239]') + ' hover:border-[#7041B8] transition min-w-0">' +
+                  '<img src="' + escHtml(b.f2_photo) + '" alt="' + escHtml(b.f2) + '" loading="lazy" class="w-11 h-11 rounded-lg object-cover object-top bg-[#211A30] shrink-0" />' +
+                  '<div class="min-w-0">' +
+                    '<div class="text-xs sm:text-sm font-extrabold text-[#F5F3F8] truncate">' + escHtml(b.f2) + '</div>' +
+                    '<div class="text-[10px] font-mono text-[#AAA3B5]">' + escHtml(b.f2_rec) + '</div>' +
+                    '<div class="text-xs font-mono font-black ' + (!isF1Pick ? 'text-emerald-400' : 'text-[#AAA3B5]') + '">' + p2 + '% &middot; <span class="text-[10px] font-normal text-[#AAA3B5]">' + escHtml(o2) + '</span></div>' +
+                  '</div>' +
+                '</a>' +
+              '</div>' +
+              '<div class="w-full h-2 rounded-full bg-[#241C33] overflow-hidden flex">' +
+                '<div style="width:' + p1 + '%" class="' + (isF1Pick ? 'bg-emerald-400' : 'bg-[#7041B8]') + '"></div>' +
+                '<div style="width:' + p2 + '%" class="' + (!isF1Pick ? 'bg-emerald-400' : 'bg-[#4C3970]') + '"></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="pt-2 border-t border-[#272036] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#AAA3B5]">' +
+              '<span>KO <strong class="text-[#F5F3F8]">' + ko + '%</strong> &middot; Sub <strong class="text-[#F5F3F8]">' + sub + '%</strong> &middot; Dec <strong class="text-[#F5F3F8]">' + dec + '%</strong> &middot; U2.5 <strong class="text-[#F5F3F8]">' + u25 + '%</strong></span>' +
+              '<span class="text-amber-300 font-bold">LINES PENDING &middot; LOCKS JAN 11</span>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+    document.addEventListener("DOMContentLoaded", function() {
+      updateDallasCountdown();
+      setInterval(updateDallasCountdown, 60000);
+      renderDallasPreview("all");
+      var btns = document.querySelectorAll(".dallas-flt");
+      btns.forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          btns.forEach(function(b) {
+            b.className = "dallas-flt px-3 py-1.5 rounded-lg text-xs font-bold bg-[#100D19] text-[#AAA3B5] border border-[#332941] hover:text-[#F5F3F8]";
+          });
+          btn.className = "dallas-flt px-3 py-1.5 rounded-lg text-xs font-bold bg-[#7041B8] text-[#F5F3F8] border border-[#7041B8]";
+          renderDallasPreview(btn.getAttribute("data-dallas-filter"));
+        });
+      });
+    });
+  })();
+  </script>
+
 </main>
 
 <div id="fight-modal" class="hidden fixed inset-0 z-[60] bg-[#100D19]/90 backdrop-blur-sm flex items-start justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="fm-title">
@@ -849,18 +1006,18 @@ function updateCountdown() {
   const el = document.getElementById("riyadh-countdown");
   const sep = document.getElementById("riyadh-countdown-sep");
   if (!el) return;
-  const target = new Date("2026-12-12T22:00:00Z").getTime();
+  const target = new Date("2027-01-17T01:00:00Z").getTime();
   const diff = target - Date.now();
   el.classList.remove("hidden");
   if (sep) sep.classList.remove("hidden");
   if (diff <= 0) {
-    el.textContent = "FINAL · NEXT JAN 16";
+    el.textContent = "LIVE NOW";
     return;
   }
   const d = Math.floor(diff / 86400000);
   const h = Math.floor((diff % 86400000) / 3600000);
   const m = Math.floor((diff % 3600000) / 60000);
-  el.textContent = d + "d " + h + "h " + m + "m";
+  el.textContent = "UFC Dallas in " + d + "d " + h + "h " + m + "m";
 }
 
 function amerToDecJS(amer) {
@@ -2919,5 +3076,15 @@ if (document.readyState === "loading") {
 })();
 </script>
 
+<script>
+(function(){
+  try {
+    var el = document.getElementById("seasonal-holiday-ribbon");
+    if (el && Date.now() < Date.parse("2027-01-02T07:59:59Z")) {
+      el.classList.remove("hidden");
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
