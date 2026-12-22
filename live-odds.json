@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T19:38:03.151822+00:00",
-  "credits_remaining": "315",
+  "updated_at": "2026-12-22T01:56:27.642508+00:00",
+  "credits_remaining": "314",
   "bout_count": 36,
   "bouts": [
     {
@@ -189,16 +189,14 @@
           "odds": 114,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": 114,
-            "Bovada": -109
+            "DraftKings": 114
           }
         },
         "Steve Garcia Jr.": {
-          "odds": -109,
-          "book": "Bovada",
+          "odds": -135,
+          "book": "DraftKings",
           "all_books": {
-            "DraftKings": -135,
-            "Bovada": -109
+            "DraftKings": -135
           }
         }
       }
