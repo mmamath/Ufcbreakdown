@@ -795,9 +795,9 @@ function renderProfile(f) {
       <div class="bg-[#100D19] border border-[#332941] rounded-xl p-3 text-center space-y-1">
         <div class="text-[10px] font-mono uppercase text-[#AAA3B5]">${rk} KO/TKO</div>
         <div class="flex items-center justify-center gap-2 font-mono text-xs font-bold">
-          <span class="text-emerald-300" title="KOs For">${wf} For</span>
+          <span class="text-emerald-300" title="KO/TKO Wins">${wf}W</span>
           <span class="text-[#332941]">/</span>
-          <span class="text-rose-300" title="KOs Against">${wa} Ag</span>
+          <span class="text-rose-300" title="KO/TKO Losses">${wa}L</span>
         </div>
       </div>
     `;
@@ -810,9 +810,9 @@ function renderProfile(f) {
       <div class="bg-[#100D19] border border-[#332941] rounded-xl p-3 text-center space-y-1">
         <div class="text-[10px] font-mono uppercase text-[#AAA3B5]">${rk} SUB</div>
         <div class="flex items-center justify-center gap-2 font-mono text-xs font-bold">
-          <span class="text-emerald-300" title="Subs For">${wf} For</span>
+          <span class="text-emerald-300" title="Submission Wins">${wf}W</span>
           <span class="text-[#332941]">/</span>
-          <span class="text-rose-300" title="Subs Against">${wa} Ag</span>
+          <span class="text-rose-300" title="Submission Losses">${wa}L</span>
         </div>
       </div>
     `;
@@ -922,7 +922,7 @@ function renderProfile(f) {
         <div class="bg-[#100D19] border border-[#332941] rounded-xl p-4 flex items-center justify-between">
           <div>
             <div class="text-[11px] uppercase tracking-wider text-[#AAA3B5]">KO / TKO</div>
-            <div class="text-xs text-[#AAA3B5] mt-0.5">For vs. Against</div>
+            <div class="text-xs text-[#AAA3B5] mt-0.5">Won vs. Lost</div>
           </div>
           <div class="text-right font-mono">
             <span class="text-lg font-extrabold text-emerald-300">${mb.ko_for}</span>
@@ -933,7 +933,7 @@ function renderProfile(f) {
         <div class="bg-[#100D19] border border-[#332941] rounded-xl p-4 flex items-center justify-between">
           <div>
             <div class="text-[11px] uppercase tracking-wider text-[#AAA3B5]">Submissions</div>
-            <div class="text-xs text-[#AAA3B5] mt-0.5">Got vs. Got Caught</div>
+            <div class="text-xs text-[#AAA3B5] mt-0.5">Won vs. Lost</div>
           </div>
           <div class="text-right font-mono">
             <span class="text-lg font-extrabold text-emerald-300">${mb.sub_for}</span>
@@ -954,11 +954,11 @@ function renderProfile(f) {
         </div>
       </div>
       <div>
-        <div class="text-[11px] font-mono uppercase tracking-wider text-[#AAA3B5] mb-2">KO / TKO Events by Round (For / Against)</div>
+        <div class="text-[11px] font-mono uppercase tracking-wider text-[#AAA3B5] mb-2">KO / TKO by Round (Won / Lost)</div>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">${koRoundCells}</div>
       </div>
       <div>
-        <div class="text-[11px] font-mono uppercase tracking-wider text-[#AAA3B5] mb-2">Submission Events by Round (For / Against)</div>
+        <div class="text-[11px] font-mono uppercase tracking-wider text-[#AAA3B5] mb-2">Submissions by Round (Won / Lost)</div>
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">${subRoundCells}</div>
       </div>
     </section>
@@ -1296,7 +1296,7 @@ function renderCompareBody() {
     <section class="bg-[#171321] border border-[#332941] rounded-2xl p-5 sm:p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-sm font-bold uppercase tracking-wider text-[#A78BFA]">Career Finish Splits &amp; R1–R5 Danger Grid</h2>
-        <span class="text-[11px] font-mono text-[#AAA3B5]">Green = For · Red = Against</span>
+        <span class="text-[11px] font-mono text-[#AAA3B5]">Green = Won · Red = Lost</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
