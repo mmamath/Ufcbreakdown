@@ -89,7 +89,7 @@
       <a href="track-record.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Track Record</a>
       <a href="archive.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Fight Archive</a>
       <a href="methodology.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Engine v5.1</a>
-      <a href="vip.html" class="px-2.5 py-1.5 rounded-md text-xs font-semibold text-amber-200 border border-amber-400 bg-amber-500/25 ml-1 whitespace-nowrap">VIP Access</a>
+      <a href="vip.html" class="px-2.5 py-1.5 rounded-md text-xs font-semibold text-amber-200 border border-amber-400 bg-amber-500/25 ml-1 whitespace-nowrap">Free Alerts</a>
       <div class="flex items-center gap-0.5 bg-[#171321] border border-[#332941] rounded-md p-0.5 ml-2" title="Switch Odds Format (American / European Decimal / Both)">
         <button type="button" onclick="setOddsFormat('US')" data-odds-btn="US" class="odds-fmt-btn px-2 py-1 rounded text-[11px] font-bold bg-[#7041B8] text-[#F5F3F8]">US</button>
         <button type="button" onclick="setOddsFormat('EU')" data-odds-btn="EU" class="odds-fmt-btn px-2 py-1 rounded text-[11px] font-bold text-[#AAA3B5] hover:text-[#F5F3F8]">EU</button>
@@ -108,7 +108,7 @@
     <a href="track-record.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Track Record</a>
     <a href="archive.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Fight Archive</a>
     <a href="methodology.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Engine v5.1</a>
-    <a href="vip.html" class="block px-3 py-2 rounded-md text-sm font-semibold bg-amber-500/20 text-amber-200 border border-amber-500/40">VIP Access</a>
+    <a href="vip.html" class="block px-3 py-2 rounded-md text-sm font-semibold bg-amber-500/20 text-amber-200 border border-amber-500/40">Free Alerts</a>
     <div class="flex items-center justify-between px-3 py-2 rounded-md bg-[#171321] border border-[#332941] mt-2">
       <span class="text-xs font-medium text-[#AAA3B5]">Odds Format</span>
       <div class="flex items-center gap-1">
@@ -124,10 +124,10 @@
 
   <section class="bg-[#171321] border border-[#332941] border-t-4 border-t-amber-400 rounded-lg p-6 sm:p-10 space-y-6">
     <div class="space-y-3">
-      <span class="inline-block px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-mono font-semibold">Launching After Fight #100 · Limited to 100 Members</span>
-      <h1 class="text-3xl sm:text-4xl font-black text-[#F5F3F8] tracking-tight">VIP Fight-Week Access</h1>
+      <span class="inline-block px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-mono font-semibold">100% Free During Road to 100 · No Card Required · Founding 100 Open</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[#F5F3F8] tracking-tight">Free Fight-Week Alerts &amp; Founding 100</h1>
       <p class="text-sm sm:text-base text-[#AAA3B5] leading-relaxed">
-        Enjoy free access to our full resources while we complete the <strong class="text-[#F5F3F8]">Road to 100 Fights</strong>, and claim <strong class="text-amber-300">VIP Founding Member</strong> status for launch discounts once VIP is monetized.
+        Get Friday-night post-weigh-in +EV locks and full Engine v5.1 card alerts <strong class="text-emerald-300">100% free</strong> while we complete the <strong class="text-[#F5F3F8]">Road to 100 Fights</strong> (no credit card required), plus claim a permanent <strong class="text-amber-300">Founding #001–#100</strong> spot for launch perks.
       </p>
     </div>
 
@@ -153,8 +153,9 @@
 
     <form id="f100-form" onsubmit="submitFoundingSignup(event)" class="flex flex-wrap gap-3 pt-1">
       <input id="vip-email" type="email" required placeholder="Enter your email to verify &amp; claim a Founding 100 spot..." class="flex-1 min-w-[240px] bg-[#100D19] border border-[#332941] focus:border-[#7041B8] rounded-md px-4 py-3 text-sm text-[#F5F3F8] outline-none"/>
-      <button id="f100-btn" type="submit" class="px-6 py-3 rounded-md bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition">Verify &amp; Claim Spot →</button>
+      <button id="f100-btn" type="submit" class="px-6 py-3 rounded-md bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition">Get Free Alerts &amp; Claim Spot →</button>
     </form>
+    <div class="text-[11px] text-[#AAA3B5]">We send a 1-click confirmation link to your inbox (free, no card, no spam). Click it to activate Friday alerts and lock your Founding #001–#100 number.</div>
     <div id="vip-msg" class="hidden text-xs font-semibold rounded-md p-3 border"></div>
 
     <!-- Permanent Founding Member Recognition Card (shown only after backend verification) -->
@@ -513,7 +514,7 @@
         <li><a href="index.html" class="hover:text-[#F5F3F8]">Home Overview</a></li>
         <li><a href="next-card.html" class="hover:text-[#F5F3F8]">Next Card: UFC Dallas</a></li>
         <li><a href="tools.html" class="hover:text-[#F5F3F8]">Kelly &amp; Parlay Tools</a></li>
-        <li><a href="vip.html" class="hover:text-amber-300 text-amber-300/90">VIP Early Access</a></li>
+        <li><a href="vip.html" class="hover:text-amber-300 text-amber-300/90">Free Alerts · Founding 100</a></li>
       </ul>
     </div>
     <div>
@@ -1058,9 +1059,9 @@ async function submitFoundingSignup(e) {
     email,
     options: { emailRedirectTo: window.location.href.split("#")[0] }
   });
-  if (btn) { btn.disabled = false; btn.textContent = "Verify & Claim Spot →"; }
+  if (btn) { btn.disabled = false; btn.textContent = "Get Free Alerts & Claim Spot →"; }
   if (error) {
-    showVipStatus("Could not send verification email: " + error.message, true);
+    showVipStatus("Could not send confirmation link (" + error.message + "). Email mmamathpredictions@gmail.com to claim your Founding 100 spot directly.", true);
   } else {
     showVipStatus("Verification link sent to " + email + ". Click the link in your email to confirm and claim your Founding #001–#100 number.", false);
   }

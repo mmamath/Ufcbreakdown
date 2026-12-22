@@ -225,6 +225,7 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-[#100D19] text-[#F5F3F8] min-h-screen flex flex-col">
 <!-- Auto-Retiring Seasonal Holiday Ribbon (Retires 2027-01-02T07:59:59Z) -->
@@ -267,7 +268,7 @@
       <a href="track-record.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Track Record</a>
       <a href="archive.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Fight Archive</a>
       <a href="methodology.html" class="px-2.5 py-1.5 rounded-md text-xs font-medium text-[#AAA3B5] hover:text-[#F5F3F8] hover:bg-[#171321] whitespace-nowrap">Engine v5.1</a>
-      <a href="vip.html" class="px-2.5 py-1.5 rounded-md text-xs font-semibold text-amber-300 border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 ml-1 whitespace-nowrap">VIP Access</a>
+      <a href="vip.html" class="px-2.5 py-1.5 rounded-md text-xs font-semibold text-amber-300 border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 ml-1 whitespace-nowrap">Free Alerts</a>
       <div class="flex items-center gap-0.5 bg-[#171321] border border-[#332941] rounded-md p-0.5 ml-2" title="Switch Odds Format (American / European Decimal / Both)">
         <button type="button" onclick="setOddsFormat('US')" data-odds-btn="US" class="odds-fmt-btn px-2 py-1 rounded text-[11px] font-bold bg-[#7041B8] text-[#F5F3F8]">US</button>
         <button type="button" onclick="setOddsFormat('EU')" data-odds-btn="EU" class="odds-fmt-btn px-2 py-1 rounded text-[11px] font-bold text-[#AAA3B5] hover:text-[#F5F3F8]">EU</button>
@@ -286,7 +287,7 @@
     <a href="track-record.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Track Record</a>
     <a href="archive.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Fight Archive</a>
     <a href="methodology.html" class="block px-3 py-2 rounded-md text-sm font-medium text-[#AAA3B5] hover:bg-[#171321] hover:text-[#F5F3F8]">Engine v5.1</a>
-    <a href="vip.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-amber-300 hover:bg-[#171321]">VIP Access</a>
+    <a href="vip.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-amber-300 hover:bg-[#171321]">Free Alerts</a>
     <div class="flex items-center justify-between px-3 py-2 rounded-md bg-[#171321] border border-[#332941] mt-2">
       <span class="text-xs font-medium text-[#AAA3B5]">Odds Format</span>
       <div class="flex items-center gap-1">
@@ -429,6 +430,19 @@
           <a href="track-record.html" class="px-5 py-3 rounded-lg bg-[#171321] hover:bg-[#211735] text-[#F5F3F8] font-medium text-sm border border-[#332941] hover:border-[#8B5CF6]/50 transition">Verified 29-11 Ledger</a>
           <a href="tools.html" class="px-4 py-3 rounded-lg text-emerald-400 hover:text-emerald-300 font-medium text-sm transition">Kelly &amp; Parlay Tools →</a>
         </div>
+        <div id="idx-alert-box" class="mt-4 bg-[#171321]/95 border border-emerald-500/35 rounded-xl p-3.5 sm:p-4 max-w-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-emerald-300">Free UFC Dallas Fight-Week Alert</span>
+            <span class="text-[10px] font-mono text-amber-300 bg-amber-400/10 border border-amber-400/30 rounded px-2 py-0.5">Free · No Card Required</span>
+          </div>
+          <p class="text-xs text-[#AAA3B5] mb-2.5 leading-relaxed">Get the Friday post-weigh-in +EV odds lock &amp; Top 3 Plays emailed before lines finish moving.</p>
+          <form onsubmit="submitFightWeekAlert(event, 'idx-alert')" class="flex flex-col sm:flex-row gap-2">
+            <input id="idx-alert-email" type="email" required placeholder="Enter your email for Friday-night alerts..." class="flex-1 min-w-0 bg-[#100D19] border border-[#332941] focus:border-emerald-400 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-[#F5F3F8] outline-none"/>
+            <button id="idx-alert-btn" type="submit" class="px-4 py-2.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xs sm:text-sm transition whitespace-nowrap">Get Free Alerts →</button>
+          </form>
+          <div class="text-[10px] text-[#AAA3B5] mt-1.5">1-click confirmation link sent to your inbox to activate alerts + lock your Founding 100 spot.</div>
+          <div id="idx-alert-msg" class="hidden"></div>
+        </div>
       </div>
 
       <!-- Honest 2-Event Ledger & Bankroll Summary Panel (Static Neon Trim) -->
@@ -485,8 +499,9 @@
             <div id="idx-card-event-val" class="text-sm sm:text-base font-extrabold font-mono text-emerald-400 mt-0.5">+3.76u <span class="text-[10px] text-[#AAA3B5] font-normal">(+7.41u Unified)</span></div>
           </div>
           <div class="bg-[#100D19]/90 border border-[#332941] rounded-xl p-3">
-            <div class="text-[10px] font-mono text-[#AAA3B5] uppercase">Live Brier / ROI</div>
-            <div id="idx-card-brier-val" class="text-sm sm:text-base font-extrabold font-mono text-[#A78BFA] mt-0.5">0.2256 <span class="text-[10px] text-emerald-400 font-normal">(+75.4%)</span></div>
+            <div class="text-[10px] font-mono text-[#AAA3B5] uppercase">Live Brier · v5.1 Capped</div>
+            <div id="idx-card-brier-val" class="text-sm sm:text-base font-extrabold font-mono text-[#A78BFA] mt-0.5">0.2256 <span class="text-[10px] text-emerald-400 font-normal">(+42.5% ROI)</span></div>
+            <div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">Lower is better · Beat 0.2392 mkt</div>
           </div>
         </div>
         <div class="p-4 sm:p-5 space-y-2">
@@ -567,7 +582,7 @@
           <a href="track-record.html#wrapped-2026" class="font-bold text-amber-300 hover:underline">Full 2026 Receipt &rarr;</a>
           <a href="next-card.html" class="font-bold text-emerald-300 hover:underline">UFC Dallas 13-Bout Early Preview &rarr;</a>
         </div>
-        <a href="vip.html#jan-2027-stretch" class="font-bold text-[#A78BFA] hover:underline">VIP Jan 2027 3-Card Stretch &rarr;</a>
+        <a href="vip.html#jan-2027-stretch" class="font-bold text-[#A78BFA] hover:underline">Free Alerts: Jan 2027 3-Card Stretch &rarr;</a>
       </div>
     </div>
   </details>
@@ -755,9 +770,9 @@
         <p class="text-xs text-[#AAA3B5] mt-1.5 leading-relaxed">Explore our 7,562-fight training set, 935-fight strict out-of-sample test (70.6% on Confident Graded Picks), and 20-signal architecture.</p>
       </a>
       <a href="vip.html" class="group bg-[#171321] hover:bg-[#211735] border border-amber-500/40 hover:border-amber-400 rounded-lg p-5 transition">
-        <div class="text-xs font-mono text-amber-300">Founding Members</div>
-        <h3 class="text-base font-bold text-[#F5F3F8] mt-1.5 group-hover:text-amber-200">VIP Early Access</h3>
-        <p class="text-xs text-[#AAA3B5] mt-1.5 leading-relaxed">Claim Founding 100 status for lifetime recognition and launch discounts once VIP opens.</p>
+        <div class="text-xs font-mono text-amber-300">Free During Road to 100</div>
+        <h3 class="text-base font-bold text-[#F5F3F8] mt-1.5 group-hover:text-amber-200">Free Alerts &amp; Founding 100</h3>
+        <p class="text-xs text-[#AAA3B5] mt-1.5 leading-relaxed">Get Friday-night post-weigh-in +EV alerts free (no card required) and claim Founding 100 lifetime perks.</p>
       </a>
     </div>
   </section>
@@ -802,7 +817,7 @@
         <li><a href="index.html" class="hover:text-[#F5F3F8]">Home Overview</a></li>
         <li><a href="next-card.html" class="hover:text-[#F5F3F8]">Next Card: UFC Dallas</a></li>
         <li><a href="tools.html" class="hover:text-[#F5F3F8]">Kelly &amp; Parlay Tools</a></li>
-        <li><a href="vip.html" class="hover:text-amber-300 text-amber-300/90">VIP Early Access</a></li>
+        <li><a href="vip.html" class="hover:text-amber-300 text-amber-300/90">Free Alerts · Founding 100</a></li>
       </ul>
     </div>
     <div>
@@ -1929,5 +1944,67 @@ if (document.readyState === "loading") {
   } catch (e) {}
 })();
 </script>
+
+<!-- Phase 1: Free Fight-Week Alert Capture (Supabase OTP -> vip.html + rate-limit fallback) -->
+<script>
+(function() {
+  const ALERT_SB_URL = "https://ynpubehvchqtairzjykh.supabase.co";
+  const ALERT_SB_KEY = "sb_publishable_d6Ahodn6hGAXdBrgrr6MGQ_TlZJxR4R";
+  function getAlertSb() {
+    if (window.supabase && typeof window.supabase.createClient === "function") {
+      if (!window.__mmaAlertSb) window.__mmaAlertSb = window.supabase.createClient(ALERT_SB_URL, ALERT_SB_KEY);
+      return window.__mmaAlertSb;
+    }
+    return null;
+  }
+  window.submitFightWeekAlert = async function(e, formPrefix) {
+    e.preventDefault();
+    const input = document.getElementById(formPrefix + "-email");
+    const btn = document.getElementById(formPrefix + "-btn");
+    const msg = document.getElementById(formPrefix + "-msg");
+    const email = ((input && input.value) || "").trim().toLowerCase();
+    if (!email) return;
+    const setMsg = (html, isErr) => {
+      if (!msg) return;
+      msg.innerHTML = html;
+      msg.className = "mt-2 text-xs font-medium rounded-md px-3 py-2 border " + (isErr
+        ? "bg-rose-500/10 border-rose-500/40 text-rose-200"
+        : "bg-emerald-500/10 border-emerald-500/40 text-emerald-200");
+      msg.classList.remove("hidden");
+    };
+    const mailtoHref = "mailto:mmamathpredictions@gmail.com?subject=" + encodeURIComponent("UFC Dallas Free Fight-Week Alerts") + "&body=" + encodeURIComponent("Add me to the Free Fight-Week Alerts & Founding 100 list: " + email);
+    const sb = getAlertSb();
+    if (!sb) {
+      setMsg('Instant alert signup is temporarily offline. <a href="' + mailtoHref + '" class="underline font-bold text-amber-300">Click here to send a 1-tap email</a> and we will add you manually.', true);
+      return;
+    }
+    const origText = btn ? btn.textContent : "Get Free Alerts";
+    if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+    try {
+      const redirectUrl = new URL("vip.html", window.location.href).href;
+      const { error } = await sb.auth.signInWithOtp({
+        email,
+        options: { emailRedirectTo: redirectUrl }
+      });
+      if (btn) { btn.disabled = false; btn.textContent = origText; }
+      if (error) {
+        const low = (error.message || "").toLowerCase();
+        if (low.includes("rate") || low.includes("limit") || low.includes("429")) {
+          setMsg('High traffic right now. <a href="' + mailtoHref + '" class="underline font-bold text-amber-300">Tap here to lock your spot by email</a> or try again in a few minutes.', true);
+        } else {
+          setMsg('Could not send confirmation link (' + error.message + '). <a href="' + mailtoHref + '" class="underline font-bold text-amber-300">Tap here to join via email instead</a>.', true);
+        }
+      } else {
+        if (input) input.value = "";
+        setMsg('Confirmation link sent to <strong>' + email.replace(/[<>&"]/g, "") + '</strong>. Click it in your inbox to lock in Friday-night UFC Dallas alerts &amp; your Founding 100 spot.', false);
+      }
+    } catch (err) {
+      if (btn) { btn.disabled = false; btn.textContent = origText; }
+      setMsg('Network issue sending link. <a href="' + mailtoHref + '" class="underline font-bold text-amber-300">Tap here to join via email</a>.', true);
+    }
+  };
+})();
+</script>
+
 </body>
 </html>
