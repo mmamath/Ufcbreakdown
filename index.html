@@ -574,10 +574,10 @@
     <!-- Interactive Data-Driven Broadcast Matchup Deck (Hydrated from window.RIYADH_DATA) -->
     <div id="broadcast-spotlight" class="space-y-4">
       <div class="flex flex-wrap gap-2" id="bc-tabs">
-        <button type="button" onclick="selectSpotlightBout(1)" data-bid="1" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#7041B8] text-[#F5F3F8] border border-[#8B5CF6] shadow-sm shadow-[#7041B8]/40 transition">Main · Rodriguez (53.2%)</button>
+        <button type="button" onclick="selectSpotlightBout(1)" data-bid="1" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#7041B8] text-[#F5F3F8] border border-[#8B5CF6] shadow-sm shadow-[#7041B8]/40 transition">Main Event · Rodriguez (53.2%)</button>
         <button type="button" onclick="selectSpotlightBout(2)" data-bid="2" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#171321] text-[#AAA3B5] border border-[#332941] hover:border-[#7041B8]/60 hover:text-[#F5F3F8] transition">Co-Main · Soldic (65.7%)</button>
-        <button type="button" onclick="selectSpotlightBout(3)" data-bid="3" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#171321] text-[#AAA3B5] border border-[#332941] hover:border-[#7041B8]/60 hover:text-[#F5F3F8] transition">Main · Bahamondes (62.1%)</button>
-        <button type="button" onclick="selectSpotlightBout(4)" data-bid="4" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#171321] text-[#AAA3B5] border border-[#332941] hover:border-[#7041B8]/60 hover:text-[#F5F3F8] transition">Main · Neal (62.2%)</button>
+        <button type="button" onclick="selectSpotlightBout(3)" data-bid="3" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#171321] text-[#AAA3B5] border border-[#332941] hover:border-[#7041B8]/60 hover:text-[#F5F3F8] transition">Main Card · Bahamondes (62.1%)</button>
+        <button type="button" onclick="selectSpotlightBout(4)" data-bid="4" class="bc-tab min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold bg-[#171321] text-[#AAA3B5] border border-[#332941] hover:border-[#7041B8]/60 hover:text-[#F5F3F8] transition">Main Card · Neal (62.2%)</button>
       </div>
       <div class="neon-trim-frame">
       <div class="neon-trim-inner p-5 sm:p-7 space-y-6">
@@ -1021,13 +1021,24 @@ function selectSpotlightBout(bid) {
   document.getElementById("bc-tag-a").textContent = pickIsA ? (isBet ? "+EV PICK" : "MODEL PICK") : "RED CORNER";
   document.getElementById("bc-tag-a").className = "text-[10px] font-mono uppercase " + (pickIsA && isBet ? "text-emerald-400 font-bold" : "text-[#AAA3B5]");
   document.getElementById("bc-name-a").innerHTML = homeFighterLink(b.f1);
-  document.getElementById("bc-rec-a").textContent = ((SPOTLIGHT_PHOTOS[b.f1] && SPOTLIGHT_PHOTOS[b.f1].rec) || "") + " · LoC " + (b.f1_stats ? b.f1_stats.loc : "");
+  const fmtSpotRec = (entry) => {
+    if (!entry || !entry.rec) return "";
+    if (typeof entry.rec === "string") return entry.rec;
+    if (typeof entry.rec === "object") {
+      if (entry.rec.display) return entry.rec.display;
+      if (Number.isFinite(entry.rec.wins)) return entry.rec.wins + "-" + entry.rec.losses + "-" + (entry.rec.draws || 0) + (entry.rec.nc ? " (" + entry.rec.nc + " NC)" : "");
+    }
+    return "";
+  };
+  const recStrA = fmtSpotRec(SPOTLIGHT_PHOTOS[b.f1]);
+  document.getElementById("bc-rec-a").textContent = (recStrA ? recStrA + " · " : "") + "LoC " + (b.f1_stats ? b.f1_stats.loc : "");
   document.getElementById("bc-prob-a").textContent = probA.toFixed(1) + "%";
 
   document.getElementById("bc-tag-b").textContent = !pickIsA ? (isBet ? "+EV PICK" : "MODEL PICK") : "BLUE CORNER";
   document.getElementById("bc-tag-b").className = "text-[10px] font-mono uppercase " + (!pickIsA && isBet ? "text-emerald-400 font-bold" : "text-[#AAA3B5]");
   document.getElementById("bc-name-b").innerHTML = homeFighterLink(b.f2);
-  document.getElementById("bc-rec-b").textContent = ((SPOTLIGHT_PHOTOS[b.f2] && SPOTLIGHT_PHOTOS[b.f2].rec) || "") + " · LoC " + (b.f2_stats ? b.f2_stats.loc : "");
+  const recStrB = fmtSpotRec(SPOTLIGHT_PHOTOS[b.f2]);
+  document.getElementById("bc-rec-b").textContent = (recStrB ? recStrB + " · " : "") + "LoC " + (b.f2_stats ? b.f2_stats.loc : "");
   document.getElementById("bc-prob-b").textContent = probB.toFixed(1) + "%";
 
   const ring = document.getElementById("bc-ring");
@@ -1609,6 +1620,11 @@ if (document.readyState === "loading") {
   window.renderSpotlightLivePill = function(bout) {
     const el = document.getElementById("bc-live-pill");
     if (!el) return;
+    const meta = window.MMA_META || {};
+    if (!bout || bout.status === "EARLY_PREVIEW" || !bout.retail_amer || meta.cardPhase === "EARLY_PREVIEW") {
+      el.innerHTML = "";
+      return;
+    }
     const ls = evaluateLiveState(bout, findLiveQuoteForPick(bout));
     if (!ls) {
       el.innerHTML = "";
