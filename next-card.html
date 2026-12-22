@@ -549,57 +549,6 @@
 
 </main>
 
-<div id="fight-modal" class="hidden fixed inset-0 z-[60] bg-[#100D19]/90 backdrop-blur-sm flex items-start justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="fm-title">
-  <div class="bg-[#171321] border border-[#332941] rounded-lg max-w-3xl w-full p-5 sm:p-6 space-y-4 my-4 max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-2xl">
-    <div class="sticky top-0 z-10 bg-[#171321] flex items-start justify-between gap-3 border-b border-[#332941] pb-3">
-      <div>
-        <div id="fm-meta" class="text-xs font-mono text-[#A78BFA]"></div>
-        <h2 id="fm-title" class="text-xl font-black text-[#F5F3F8] mt-0.5"></h2>
-      </div>
-      <button type="button" onclick="closeFightModal()" aria-label="Close Breakdown" class="px-3 py-1.5 rounded-md bg-[#100D19] hover:bg-[#211735] border border-[#332941] text-[#F5F3F8] text-xs font-semibold shrink-0">✕ Close</button>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-      <div class="bg-[#100D19] border border-[#332941] rounded-md p-3">
-        <div class="text-[11px] text-[#AAA3B5]">Predicted Winner &amp; Win %</div>
-        <div id="fm-pick" class="text-base font-black text-emerald-400 mt-1"></div>
-        <div id="fm-probs" class="text-[11px] text-[#AAA3B5] mt-1 font-mono"></div>
-      </div>
-      <div class="bg-[#100D19] border border-[#332941] rounded-md p-3">
-        <div class="text-[11px] text-[#AAA3B5]">Confidence Tier &amp; Bet Status</div>
-        <div id="fm-tier" class="text-sm font-bold text-[#A78BFA] mt-1"></div>
-        <div id="fm-status" class="text-[11px] text-[#F5F3F8] mt-1"></div>
-      </div>
-      <div class="bg-[#100D19] border border-[#332941] rounded-md p-3">
-        <div class="text-[11px] text-[#AAA3B5]">Winner Method Share (1,000 Sims)</div>
-        <div id="fm-method" class="text-sm font-bold text-[#F5F3F8] mt-1"></div>
-        <div class="text-[10px] text-[#AAA3B5] mt-1">Conditional on predicted winner (sums to 100%)</div>
-      </div>
-    </div>
-
-    <div class="bg-[#100D19] border border-[#332941] rounded-md p-4">
-      <div class="text-xs font-bold text-[#F5F3F8] mb-2">Fighter Profile &amp; Statistical Comparison</div>
-      <div id="fm-stats" class="grid grid-cols-3 gap-2 text-xs"></div>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-      <div class="bg-[#100D19] border border-[#332941] rounded-md p-3.5">
-        <div class="font-bold text-[#F5F3F8] mb-1.5">Key Variables Driving Forecast</div>
-        <ul id="fm-drivers" class="list-disc pl-4 space-y-1 text-[#AAA3B5]"></ul>
-      </div>
-      <div class="bg-[#211735] border border-amber-500/30 rounded-md p-3.5">
-        <div class="font-bold text-amber-300 mb-1.5">Fight Read &amp; Narrative</div>
-        <p id="fm-uncertainty" class="text-[#F5F3F8] leading-relaxed"></p>
-        <div id="fm-stamp" class="text-[10px] font-mono text-[#AAA3B5] mt-2"></div>
-      </div>
-    </div>
-
-    <div class="flex flex-wrap justify-between items-center gap-2 pt-3 border-t border-[#332941] text-xs">
-      <div id="fm-odds-line" class="font-mono text-[#AAA3B5]"></div>
-      <a id="fm-kelly-link" href="tools.html" class="px-4 py-2 rounded-md bg-[#7041B8] hover:bg-[#8B5CF6] text-[#F5F3F8] font-semibold">Open in Kelly Calculator →</a>
-    </div>
-  </div>
-</div>
 
 
 <footer class="mt-auto border-t border-[#332941] bg-[#0B0812] text-xs text-[#AAA3B5]">
@@ -686,51 +635,6 @@ function ensureDataLoaded() {
 }
 
 
-function openFightModal(id) {
-  const b = (window.RIYADH_DATA || []).find(x => x.id === Number(id));
-  if (!b) return;
-  const meta = window.MMA_META || {};
-  document.getElementById("fm-meta").textContent = b.card + " · " + b.weight + " · " + (b.rounds || 3) + " Rounds";
-  document.getElementById("fm-title").textContent = b.matchup;
-  document.getElementById("fm-pick").textContent = b.pick + " (" + b.prob + "%)";
-  document.getElementById("fm-probs").textContent = "Raw Model: " + b.pure_prob + "% · Market: " + b.sharp_prob + "%";
-  document.getElementById("fm-tier").textContent = b.conf_tier;
-  document.getElementById("fm-status").textContent = b.status_label;
-  document.getElementById("fm-method").textContent = "KO " + b.ko_pct + "% · Sub " + b.sub_pct + "% · Dec " + b.dec_pct + "%";
-
-  const s1 = b.f1_stats || {}, s2 = b.f2_stats || {};
-  const statRows = [
-    ["UFC Bouts", s1.ufc_bouts, s2.ufc_bouts],
-    ["Age / Reach", s1.age + "y / " + s1.reach + '"', s2.age + "y / " + s2.reach + '"'],
-    ["SLpM / SApM", s1.slpm + " / " + s1.sapm, s2.slpm + " / " + s2.sapm],
-    ["TD/15m / Def", s1.td + " / " + (typeof s1.td_def === "number" ? s1.td_def + "%" : s1.td_def), s2.td + " / " + (typeof s2.td_def === "number" ? s2.td_def + "%" : s2.td_def)],
-    ["LoC Grade", s1.loc, s2.loc],
-  ];
-  let html = '<div class="font-bold text-slate-400">Metric</div><div class="font-bold text-sky-300">' + b.f1 + '</div><div class="font-bold text-amber-300">' + b.f2 + '</div>';
-  statRows.forEach(r => {
-    html += '<div class="text-slate-400 border-t border-slate-800/70 pt-1">' + r[0] + '</div><div class="font-mono text-slate-200 border-t border-slate-800/70 pt-1">' + r[1] + '</div><div class="font-mono text-slate-200 border-t border-slate-800/70 pt-1">' + r[2] + '</div>';
-  });
-  document.getElementById("fm-stats").innerHTML = html;
-
-  const ul = document.getElementById("fm-drivers");
-  ul.innerHTML = (b.key_drivers || []).map(d => '<li>' + d + '</li>').join("");
-  document.getElementById("fm-uncertainty").textContent = b.uncertainty_note || "";
-  document.getElementById("fm-stamp").textContent = (meta.engine || "Engine v5.1") + " (" + (meta.release || "UFC Dallas Early Preview") + ") · Locked " + (meta.lockedAt || "2026-11-27");
-  document.getElementById("fm-odds-line").textContent = "Poly: " + fmtAmer(b.sharp_amer) + " · Book (" + b.book + "): " + fmtAmer(b.retail_amer) + " · Max Playable: " + fmtAmer(b.max_amer);
-  document.getElementById("fm-kelly-link").href = "tools.html?bout=" + b.id;
-  document.getElementById("fight-modal").classList.remove("hidden");
-}
-
-function closeFightModal() {
-  const m = document.getElementById("fight-modal");
-  if (m) m.classList.add("hidden");
-}
-
-if (typeof document.addEventListener === "function") document.addEventListener("DOMContentLoaded", () => {
-  const params = new URLSearchParams(window.location.search || "");
-  const bid = Number(params.get("bout"));
-  if (bid) openFightModal(bid);
-});
 
 function toggleMobileNav() {
   const m = document.getElementById("mobile-nav");
@@ -1036,13 +940,13 @@ function renderRiyadhRadar(filter) {
       ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
       : (b.status === "AVOID_JUICE" ? "bg-rose-500/20 text-rose-300 border-rose-500/40" : "bg-[#211735] text-[#AAA3B5] border-[#332941]");
     tr.innerHTML =
-      '<td class="py-3 px-3"><div class="font-bold text-[#F5F3F8]"><button type="button" onclick="openFightModal(' + b.id + ')" class="text-left hover:text-[#A78BFA] transition">' + b.matchup + '</button>' + (b.high_conv ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-[#7041B8]/25 text-[#A78BFA] border border-[#7041B8]/40 text-[10px] font-bold">CONFIDENT PICK</span>' : ' <span class="ml-1 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] text-[10px]">COIN-FLIP LEAN</span>') + '</div><div class="text-[11px] text-[#AAA3B5]">' + b.card + ' · ' + b.weight + ' · ' + b.script + '</div></td>' +
+      '<td class="py-3 px-3"><div class="font-bold text-[#F5F3F8]"><button type="button" onclick="scrollToBout(\'bout-' + b.id + '\')" class="text-left hover:text-[#A78BFA] transition">' + b.matchup + '</button>' + (b.high_conv ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-[#7041B8]/25 text-[#A78BFA] border border-[#7041B8]/40 text-[10px] font-bold">CONFIDENT PICK</span>' : ' <span class="ml-1 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] text-[10px]">COIN-FLIP LEAN</span>') + '</div><div class="text-[11px] text-[#AAA3B5]">' + b.card + ' · ' + b.weight + ' · ' + b.script + '</div></td>' +
       '<td class="py-3 px-3 font-semibold text-[#A78BFA]"><div>' + b.pick + ' <span class="font-mono text-[#F5F3F8]">(' + b.prob + '%)</span> <span class="text-[10px] text-[#AAA3B5] font-mono">[' + b.pure_prob + '% raw]</span></div>' + (typeof window.renderLiveTableBadge === 'function' ? window.renderLiveTableBadge(b) : '') + '</td>' +
       '<td class="py-3 px-3 font-mono text-[#F5F3F8]"><div>' + ((b.status === "EARLY_PREVIEW" || !b.retail_amer) ? '<span class="text-amber-300">Lines Pending</span>' : (fmtAmer(b.sharp_amer) + ' / ' + fmtAmer(b.retail_amer))) + '</div>' + (typeof window.renderLivePillHtml === "function" ? window.renderLivePillHtml(b, "table") : "") + '</td>' +
       '<td class="py-3 px-3 font-mono font-bold text-amber-300">' + fmtAmer(b.max_amer) + '</td>' +
       '<td class="py-3 px-3 text-[#F5F3F8]">' + b.prop_lean + '</td>' +
       '<td class="py-3 px-3"><span class="px-2 py-0.5 rounded border text-[11px] font-bold ' + badgeCls + '">' + b.status_label + '</span></td>' +
-      '<td class="py-3 px-3 flex flex-wrap gap-1.5"><button type="button" onclick="openFightModal(' + b.id + ')" class="px-2.5 py-1 rounded bg-[#211735] hover:bg-[#332941] text-[#F5F3F8] font-bold border border-[#332941]">Breakdown</button><a href="tools.html?bout=' + b.id + '" class="inline-block px-2.5 py-1 rounded bg-[#7041B8]/25 hover:bg-[#7041B8]/40 text-[#A78BFA] font-bold border border-[#7041B8]/40">Kelly →</a></td>';
+      '<td class="py-3 px-3 flex flex-wrap gap-1.5"><button type="button" onclick="scrollToBout(\'bout-' + b.id + '\')" class="px-2.5 py-1 rounded bg-[#211735] hover:bg-[#332941] text-[#F5F3F8] font-bold border border-[#332941]">Breakdown</button><a href="tools.html?bout=' + b.id + '" class="inline-block px-2.5 py-1 rounded bg-[#7041B8]/25 hover:bg-[#7041B8]/40 text-[#A78BFA] font-bold border border-[#7041B8]/40">Kelly →</a></td>';
     tbody.appendChild(tr);
   });
 
@@ -1750,8 +1654,14 @@ function toggleAll(open) {
 (function() {
   const bid = new URLSearchParams(window.location.search).get("bout");
   if (bid) {
-    const el = document.getElementById("bout-" + bid);
-    if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+    setTimeout(() => {
+      if (typeof scrollToBout === "function") {
+        scrollToBout("bout-" + bid);
+      } else {
+        const el = document.getElementById("bout-" + bid);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 120);
   }
 })();
 </script>
