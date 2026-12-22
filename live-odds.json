@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T08:26:30.293514+00:00",
-  "credits_remaining": "313",
+  "updated_at": "2026-12-22T17:20:45.877381+00:00",
+  "credits_remaining": "312",
   "bout_count": 36,
   "bouts": [
     {
@@ -190,15 +190,15 @@
           "book": "DraftKings",
           "all_books": {
             "DraftKings": 114,
-            "Bovada": -112
+            "BetRivers": -108
           }
         },
         "Steve Garcia Jr.": {
-          "odds": -108,
-          "book": "Bovada",
+          "odds": -124,
+          "book": "BetRivers",
           "all_books": {
             "DraftKings": -135,
-            "Bovada": -108
+            "BetRivers": -124
           }
         }
       }
@@ -274,17 +274,17 @@
           "book": "BetRivers",
           "all_books": {
             "DraftKings": -155,
-            "BetOnline.ag": -155,
+            "BetOnline.ag": -152,
             "BetRivers": -132,
             "FanDuel": -138
           }
         },
         "Manel Kape": {
-          "odds": 132,
-          "book": "BetOnline.ag",
+          "odds": 130,
+          "book": "DraftKings",
           "all_books": {
             "DraftKings": 130,
-            "BetOnline.ag": 132,
+            "BetOnline.ag": 130,
             "BetRivers": 107,
             "FanDuel": 108
           }
