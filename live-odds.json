@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-23T04:19:15.096215+00:00",
-  "credits_remaining": "310",
+  "updated_at": "2026-12-23T12:57:06.268495+00:00",
+  "credits_remaining": "309",
   "bout_count": 36,
   "bouts": [
     {
@@ -273,18 +273,18 @@
           "odds": -132,
           "book": "BetRivers",
           "all_books": {
-            "DraftKings": -155,
-            "BetOnline.ag": -152,
+            "DraftKings": -148,
+            "BetOnline.ag": -145,
             "BetRivers": -132,
             "FanDuel": -138
           }
         },
         "Manel Kape": {
-          "odds": 130,
+          "odds": 124,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": 130,
-            "BetOnline.ag": 130,
+            "DraftKings": 124,
+            "BetOnline.ag": 124,
             "BetRivers": 107,
             "FanDuel": 108
           }
@@ -586,17 +586,17 @@
       "away": "Conor McGregor",
       "best": {
         "Paddy Pimblett": {
-          "odds": -160,
+          "odds": -170,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -160
+            "BetOnline.ag": -170
           }
         },
         "Conor McGregor": {
-          "odds": 140,
+          "odds": 145,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 140
+            "BetOnline.ag": 145
           }
         }
       }
