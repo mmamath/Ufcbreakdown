@@ -1145,6 +1145,19 @@ const BOUT_VIDEOS = {};
                 const prelimHtml = (b.prelim_flag && b.prelim_note)
                   ? '<div class="text-[10px] font-mono text-amber-300/90 bg-amber-500/10 border border-amber-400/30 rounded-lg px-2 py-1">' + b.prelim_note + '</div>'
                   : '';
+                const exSim = (window.DOHA_EXTRAS && window.DOHA_EXTRAS[String(b.id)]) || {};
+                const isF1Pick = (b.pick === b.f1);
+                const pKo = isF1Pick ? exSim.w1_ko : exSim.w2_ko;
+                const pSub = isF1Pick ? exSim.w1_sub : exSim.w2_sub;
+                const pDec = isF1Pick ? exSim.w1_dec : exSim.w2_dec;
+                const simMethods = [
+                  { m: "KO/TKO", v: pKo != null ? pKo / 10 : null },
+                  { m: "Sub", v: pSub != null ? pSub / 10 : null },
+                  { m: "Dec", v: pDec != null ? pDec / 10 : null }
+                ].filter(x => x.v != null);
+                simMethods.sort((a, z) => z.v - a.v);
+                const simPathLabel = simMethods.length ? simMethods[0].m : (b.top_method || "Dec");
+                const simPathSub = simMethods.length ? (simMethods[0].v.toFixed(1) + '% Chance') : '';
                 return '<div class="bg-[#100D19] border border-[#332941] rounded-xl p-2.5 space-y-2 text-xs">' +
                   '<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] px-0.5">' +
                     '<span class="text-[#AAA3B5]">Pick: <strong class="text-[#F5F3F8]">' + b.pick + '</strong></span>' +
@@ -1161,10 +1174,10 @@ const BOUT_VIDEOS = {};
                       '<div class="my-0.5 text-[#F5F3F8]">' + fmtTileOdds(fairAmer) + '</div>' +
                       '<div class="text-[9px] font-semibold text-[#C4B5FD] leading-tight">' + b.prob.toFixed(1) + '% Win</div>' +
                     '</div>' +
-                    '<div class="min-w-0 bg-[#171321] border border-[#332941] rounded-lg px-1.5 py-2 text-center flex flex-col justify-between gap-0.5">' +
+                    '<div class="min-w-0 bg-[#171321] border border-emerald-500/45 rounded-lg px-1.5 py-2 text-center flex flex-col justify-between gap-0.5">' +
                       '<div class="text-[9px] uppercase font-bold text-emerald-300 leading-tight">Sim Path</div>' +
-                      '<div class="text-[11px] font-black text-[#F5F3F8] my-0.5 leading-tight">' + (b.top_method || "Dec") + '</div>' +
-                      '<div class="text-[9px] text-[#AAA3B5] leading-tight">U2.5 ' + (b.u25_pct != null ? b.u25_pct.toFixed(0) : "50") + '%</div>' +
+                      '<div class="text-[11px] font-black text-[#F5F3F8] my-0.5 leading-tight">' + simPathLabel + '</div>' +
+                      (simPathSub ? '<div class="text-[9px] font-semibold text-emerald-200/90 leading-tight">' + simPathSub + '</div>' : '') +
                     '</div>' +
                   '</div>' +
                   prelimHtml +
