@@ -1,7 +1,7 @@
 {
   "name": "MMA Math Predictions \u00b7 Engine v5.1",
   "short_name": "MMA Math",
-  "description": "Quantitative UFC predictions, 1,000-run Monte Carlo simulations, and 132-fighter analytics powered by Engine v5.1.",
+  "description": "Quantitative UFC predictions, 1,000-run Monte Carlo simulations, and 182-fighter analytics powered by Engine v5.1.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
