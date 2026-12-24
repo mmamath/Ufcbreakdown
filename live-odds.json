@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-24T04:31:43.286396+00:00",
-  "credits_remaining": "306",
+  "updated_at": "2026-12-24T13:01:46.828975+00:00",
+  "credits_remaining": "305",
   "bout_count": 36,
   "bouts": [
     {
@@ -189,16 +189,14 @@
           "odds": 114,
           "book": "DraftKings",
           "all_books": {
-            "DraftKings": 114,
-            "BetRivers": -108
+            "DraftKings": 114
           }
         },
         "Steve Garcia Jr.": {
-          "odds": -124,
-          "book": "BetRivers",
+          "odds": -135,
+          "book": "DraftKings",
           "all_books": {
-            "DraftKings": -135,
-            "BetRivers": -124
+            "DraftKings": -135
           }
         }
       }
@@ -542,17 +540,17 @@
       "away": "Sean O'Malley",
       "best": {
         "Petr Yan": {
-          "odds": -235,
+          "odds": -180,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -235
+            "BetOnline.ag": -180
           }
         },
         "Sean O'Malley": {
-          "odds": 195,
+          "odds": 157,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 195
+            "BetOnline.ag": 157
           }
         }
       }
