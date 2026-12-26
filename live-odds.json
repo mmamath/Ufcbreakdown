@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26T12:14:12.790061+00:00",
-  "credits_remaining": "297",
+  "updated_at": "2026-12-26T18:34:40.116912+00:00",
+  "credits_remaining": "296",
   "bout_count": 36,
   "bouts": [
     {
@@ -186,11 +186,12 @@
       "away": "Steve Garcia Jr.",
       "best": {
         "Yair Rodriguez": {
-          "odds": 114,
-          "book": "DraftKings",
+          "odds": 128,
+          "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": 114,
-            "FanDuel": 110
+            "FanDuel": 110,
+            "BetOnline.ag": 128
           }
         },
         "Steve Garcia Jr.": {
@@ -198,7 +199,8 @@
           "book": "DraftKings",
           "all_books": {
             "DraftKings": -135,
-            "FanDuel": -140
+            "FanDuel": -140,
+            "BetOnline.ag": -150
           }
         }
       }
@@ -242,11 +244,11 @@
       "away": "Michael Morales",
       "best": {
         "Carlos Prates": {
-          "odds": -182,
+          "odds": -175,
           "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": -192,
-            "BetOnline.ag": -182,
+            "BetOnline.ag": -175,
             "BetRivers": -182,
             "FanDuel": -196
           }
@@ -256,7 +258,7 @@
           "book": "DraftKings",
           "all_books": {
             "DraftKings": 160,
-            "BetOnline.ag": 154,
+            "BetOnline.ag": 149,
             "BetRivers": 145,
             "FanDuel": 152
           }
