@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T10:53:09.562778+00:00",
-  "credits_remaining": "293",
+  "updated_at": "2026-12-27T17:40:57.555596+00:00",
+  "credits_remaining": "292",
   "bout_count": 42,
   "bouts": [
     {
@@ -10,19 +10,19 @@
       "away": "Will Fleury",
       "best": {
         "Daniel Skvor": {
-          "odds": 250,
-          "book": "Bovada",
+          "odds": 275,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 225,
-            "Bovada": 250
+            "BetOnline.ag": 275,
+            "Bovada": 275
           }
         },
         "Will Fleury": {
-          "odds": -350,
-          "book": "BetOnline.ag",
+          "odds": -400,
+          "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": -350,
-            "Bovada": -350
+            "BetOnline.ag": -450,
+            "Bovada": -400
           }
         }
       }
@@ -34,19 +34,19 @@
       "away": "Ivan Buchinger",
       "best": {
         "Gokhan Aksu": {
-          "odds": 105,
-          "book": "Bovada",
+          "odds": 120,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 100,
-            "Bovada": 105
+            "BetOnline.ag": 120,
+            "Bovada": 115
           }
         },
         "Ivan Buchinger": {
-          "odds": -135,
+          "odds": -150,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": -140,
-            "Bovada": -135
+            "BetOnline.ag": -160,
+            "Bovada": -150
           }
         }
       }
@@ -59,17 +59,17 @@
       "best": {
         "Vladim\u00edr Leng\u00e1l": {
           "odds": 275,
-          "book": "BetOnline.ag",
+          "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": 275,
+            "BetOnline.ag": 215,
             "Bovada": 275
           }
         },
         "Josef Hala": {
-          "odds": -400,
-          "book": "Bovada",
+          "odds": -325,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -450,
+            "BetOnline.ag": -325,
             "Bovada": -400
           }
         }
@@ -326,12 +326,12 @@
       "away": "Steve Garcia Jr.",
       "best": {
         "Yair Rodriguez": {
-          "odds": 124,
+          "odds": 131,
           "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": 114,
             "FanDuel": 110,
-            "BetOnline.ag": 124
+            "BetOnline.ag": 131
           }
         },
         "Steve Garcia Jr.": {
@@ -340,7 +340,7 @@
           "all_books": {
             "DraftKings": -135,
             "FanDuel": -140,
-            "BetOnline.ag": -145
+            "BetOnline.ag": -154
           }
         }
       }
@@ -415,18 +415,18 @@
           "odds": -132,
           "book": "BetRivers",
           "all_books": {
-            "DraftKings": -142,
-            "BetOnline.ag": -135,
+            "DraftKings": -135,
+            "BetOnline.ag": -142,
             "BetRivers": -132,
             "FanDuel": -138
           }
         },
         "Manel Kape": {
-          "odds": 120,
-          "book": "DraftKings",
+          "odds": 121,
+          "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": 120,
-            "BetOnline.ag": 116,
+            "DraftKings": 114,
+            "BetOnline.ag": 121,
             "BetRivers": 107,
             "FanDuel": 108
           }
@@ -550,12 +550,12 @@
       "away": "Nassourdine Imavov",
       "best": {
         "Sean Strickland": {
-          "odds": -112,
+          "odds": -118,
           "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": -118,
+            "DraftKings": -122,
             "BetRivers": -134,
-            "BetOnline.ag": -112,
+            "BetOnline.ag": -118,
             "FanDuel": -120
           }
         },
@@ -563,9 +563,9 @@
           "odds": 105,
           "book": "BetRivers",
           "all_books": {
-            "DraftKings": -102,
+            "DraftKings": 102,
             "BetRivers": 105,
-            "BetOnline.ag": -108,
+            "BetOnline.ag": -102,
             "FanDuel": -106
           }
         }
