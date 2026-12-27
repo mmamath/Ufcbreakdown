@@ -1,8 +1,148 @@
 {
-  "updated_at": "2026-12-26T23:16:45.230945+00:00",
-  "credits_remaining": "295",
-  "bout_count": 36,
+  "updated_at": "2026-12-27T03:45:38.102259+00:00",
+  "credits_remaining": "294",
+  "bout_count": 42,
   "bouts": [
+    {
+      "id": "1369c158d4404bf5bb7099b3eb2bce69",
+      "commence_time": "2026-12-29T15:00:00Z",
+      "home": "Daniel Skvor",
+      "away": "Will Fleury",
+      "best": {
+        "Daniel Skvor": {
+          "odds": 250,
+          "book": "Bovada",
+          "all_books": {
+            "BetOnline.ag": 225,
+            "Bovada": 250
+          }
+        },
+        "Will Fleury": {
+          "odds": -350,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -350,
+            "Bovada": -350
+          }
+        }
+      }
+    },
+    {
+      "id": "577097bc39ce3866db5cd23d5331873e",
+      "commence_time": "2026-12-29T15:00:00Z",
+      "home": "Gokhan Aksu",
+      "away": "Ivan Buchinger",
+      "best": {
+        "Gokhan Aksu": {
+          "odds": 105,
+          "book": "Bovada",
+          "all_books": {
+            "BetOnline.ag": 100,
+            "Bovada": 105
+          }
+        },
+        "Ivan Buchinger": {
+          "odds": -135,
+          "book": "Bovada",
+          "all_books": {
+            "BetOnline.ag": -140,
+            "Bovada": -135
+          }
+        }
+      }
+    },
+    {
+      "id": "386a87e5aab20b569688f4083cb8b0df",
+      "commence_time": "2026-12-29T15:00:00Z",
+      "home": "Vladim\u00edr Leng\u00e1l",
+      "away": "Josef Hala",
+      "best": {
+        "Vladim\u00edr Leng\u00e1l": {
+          "odds": 275,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 275,
+            "Bovada": 275
+          }
+        },
+        "Josef Hala": {
+          "odds": -400,
+          "book": "Bovada",
+          "all_books": {
+            "BetOnline.ag": -450,
+            "Bovada": -400
+          }
+        }
+      }
+    },
+    {
+      "id": "80b58f3b4834b46fc1e794e4aa690e36",
+      "commence_time": "2026-12-29T15:00:00Z",
+      "home": "Makhmud Muradov",
+      "away": "Krzysztof Jotko",
+      "best": {
+        "Makhmud Muradov": {
+          "odds": -185,
+          "book": "Bovada",
+          "all_books": {
+            "BetOnline.ag": -200,
+            "Bovada": -185
+          }
+        },
+        "Krzysztof Jotko": {
+          "odds": 150,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 150,
+            "Bovada": 140
+          }
+        }
+      }
+    },
+    {
+      "id": "c1de4cdd3b4c6ec4ca9b412553e08241",
+      "commence_time": "2026-12-30T13:00:00Z",
+      "home": "Giga Chikadze",
+      "away": "Arman Tsarukyan",
+      "best": {
+        "Giga Chikadze": {
+          "odds": 700,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 700
+          }
+        },
+        "Arman Tsarukyan": {
+          "odds": -2000,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -2000
+          }
+        }
+      }
+    },
+    {
+      "id": "9ed3be4c17955dd13ed1c5569bfb817e",
+      "commence_time": "2026-12-30T13:00:00Z",
+      "home": "Gegard Mousasi",
+      "away": "Shara Magomedov",
+      "best": {
+        "Gegard Mousasi": {
+          "odds": -270,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -270
+          }
+        },
+        "Shara Magomedov": {
+          "odds": 180,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 180
+          }
+        }
+      }
+    },
     {
       "id": "c0d24eeb24d69c7f938f38f857924c72",
       "commence_time": "2026-12-31T05:00:00Z",
@@ -186,12 +326,12 @@
       "away": "Steve Garcia Jr.",
       "best": {
         "Yair Rodriguez": {
-          "odds": 128,
+          "odds": 117,
           "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": 114,
             "FanDuel": 110,
-            "BetOnline.ag": 128
+            "BetOnline.ag": 117
           }
         },
         "Steve Garcia Jr.": {
@@ -200,7 +340,7 @@
           "all_books": {
             "DraftKings": -135,
             "FanDuel": -140,
-            "BetOnline.ag": -150
+            "BetOnline.ag": -137
           }
         }
       }
@@ -410,22 +550,22 @@
       "away": "Nassourdine Imavov",
       "best": {
         "Sean Strickland": {
-          "odds": -110,
+          "odds": -112,
           "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": -118,
-            "BetRivers": -137,
-            "BetOnline.ag": -110,
+            "BetRivers": -134,
+            "BetOnline.ag": -112,
             "FanDuel": -120
           }
         },
         "Nassourdine Imavov": {
-          "odds": 112,
+          "odds": 105,
           "book": "BetRivers",
           "all_books": {
             "DraftKings": -102,
-            "BetRivers": 112,
-            "BetOnline.ag": -110,
+            "BetRivers": 105,
+            "BetOnline.ag": -108,
             "FanDuel": -106
           }
         }
