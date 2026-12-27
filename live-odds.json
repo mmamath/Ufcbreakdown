@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T17:40:57.555596+00:00",
-  "credits_remaining": "292",
+  "updated_at": "2026-12-27T21:45:27.712652+00:00",
+  "credits_remaining": "291",
   "bout_count": 42,
   "bouts": [
     {
@@ -82,19 +82,19 @@
       "away": "Krzysztof Jotko",
       "best": {
         "Makhmud Muradov": {
-          "odds": -160,
+          "odds": -145,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -160,
-            "Bovada": -170
+            "BetOnline.ag": -145,
+            "Bovada": -155
           }
         },
         "Krzysztof Jotko": {
-          "odds": 130,
+          "odds": 120,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": 120,
-            "Bovada": 130
+            "BetOnline.ag": 105,
+            "Bovada": 120
           }
         }
       }
@@ -326,12 +326,13 @@
       "away": "Steve Garcia Jr.",
       "best": {
         "Yair Rodriguez": {
-          "odds": 131,
+          "odds": 124,
           "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": 114,
             "FanDuel": 110,
-            "BetOnline.ag": 131
+            "BetOnline.ag": 124,
+            "BetUS": 122
           }
         },
         "Steve Garcia Jr.": {
@@ -340,7 +341,8 @@
           "all_books": {
             "DraftKings": -135,
             "FanDuel": -140,
-            "BetOnline.ag": -154
+            "BetOnline.ag": -145,
+            "BetUS": -145
           }
         }
       }
@@ -688,17 +690,17 @@
       "away": "Sean O'Malley",
       "best": {
         "Petr Yan": {
-          "odds": -180,
+          "odds": -170,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -180
+            "BetOnline.ag": -170
           }
         },
         "Sean O'Malley": {
-          "odds": 157,
+          "odds": 149,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 157
+            "BetOnline.ag": 149
           }
         }
       }
@@ -974,17 +976,17 @@
       "away": "Arman Tsarukyan",
       "best": {
         "Justin Gaethje": {
-          "odds": 350,
+          "odds": 310,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 350
+            "BetOnline.ag": 310
           }
         },
         "Arman Tsarukyan": {
-          "odds": -450,
+          "odds": -375,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -450
+            "BetOnline.ag": -375
           }
         }
       }
