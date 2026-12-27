@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T03:45:38.102259+00:00",
-  "credits_remaining": "294",
+  "updated_at": "2026-12-27T10:53:09.562778+00:00",
+  "credits_remaining": "293",
   "bout_count": 42,
   "bouts": [
     {
@@ -82,19 +82,19 @@
       "away": "Krzysztof Jotko",
       "best": {
         "Makhmud Muradov": {
-          "odds": -185,
-          "book": "Bovada",
+          "odds": -160,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -200,
-            "Bovada": -185
+            "BetOnline.ag": -160,
+            "Bovada": -170
           }
         },
         "Krzysztof Jotko": {
-          "odds": 150,
-          "book": "BetOnline.ag",
+          "odds": 130,
+          "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": 150,
-            "Bovada": 140
+            "BetOnline.ag": 120,
+            "Bovada": 130
           }
         }
       }
@@ -106,17 +106,17 @@
       "away": "Arman Tsarukyan",
       "best": {
         "Giga Chikadze": {
-          "odds": 700,
+          "odds": 1200,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 700
+            "BetOnline.ag": 1200
           }
         },
         "Arman Tsarukyan": {
-          "odds": -2000,
+          "odds": -5000,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -2000
+            "BetOnline.ag": -5000
           }
         }
       }
@@ -326,12 +326,12 @@
       "away": "Steve Garcia Jr.",
       "best": {
         "Yair Rodriguez": {
-          "odds": 117,
+          "odds": 124,
           "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": 114,
             "FanDuel": 110,
-            "BetOnline.ag": 117
+            "BetOnline.ag": 124
           }
         },
         "Steve Garcia Jr.": {
@@ -340,7 +340,7 @@
           "all_books": {
             "DraftKings": -135,
             "FanDuel": -140,
-            "BetOnline.ag": -137
+            "BetOnline.ag": -145
           }
         }
       }
