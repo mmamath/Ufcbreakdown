@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T01:53:11.510808+00:00",
-  "credits_remaining": "290",
+  "updated_at": "2026-12-28T09:09:09.219959+00:00",
+  "credits_remaining": "289",
   "bout_count": 42,
   "bouts": [
     {
@@ -34,19 +34,19 @@
       "away": "Ivan Buchinger",
       "best": {
         "Gokhan Aksu": {
-          "odds": 120,
+          "odds": 105,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 120,
-            "Bovada": 115
+            "BetOnline.ag": 105,
+            "Bovada": 105
           }
         },
         "Ivan Buchinger": {
-          "odds": -150,
+          "odds": -135,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": -160,
-            "Bovada": -150
+            "BetOnline.ag": -145,
+            "Bovada": -135
           }
         }
       }
@@ -58,11 +58,11 @@
       "away": "Josef Hala",
       "best": {
         "Vladim\u00edr Leng\u00e1l": {
-          "odds": 275,
+          "odds": 260,
           "book": "Bovada",
           "all_books": {
             "BetOnline.ag": 215,
-            "Bovada": 275
+            "Bovada": 260
           }
         },
         "Josef Hala": {
@@ -70,7 +70,7 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -325,
-            "Bovada": -400
+            "Bovada": -375
           }
         }
       }
@@ -82,10 +82,10 @@
       "away": "Krzysztof Jotko",
       "best": {
         "Makhmud Muradov": {
-          "odds": -145,
+          "odds": -150,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -145,
+            "BetOnline.ag": -150,
             "Bovada": -155
           }
         },
@@ -93,7 +93,7 @@
           "odds": 120,
           "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": 105,
+            "BetOnline.ag": 110,
             "Bovada": 120
           }
         }
@@ -414,12 +414,12 @@
       "away": "Manel Kape",
       "best": {
         "Joshua Van": {
-          "odds": -132,
-          "book": "BetRivers",
+          "odds": -138,
+          "book": "FanDuel",
           "all_books": {
-            "DraftKings": -135,
+            "DraftKings": -142,
             "BetOnline.ag": -142,
-            "BetRivers": -132,
+            "BetRivers": -143,
             "FanDuel": -138
           }
         },
@@ -427,9 +427,9 @@
           "odds": 121,
           "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": 114,
+            "DraftKings": 120,
             "BetOnline.ag": 121,
-            "BetRivers": 107,
+            "BetRivers": 116,
             "FanDuel": 108
           }
         }
