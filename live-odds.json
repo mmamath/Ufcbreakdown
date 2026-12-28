@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T21:45:27.712652+00:00",
-  "credits_remaining": "291",
+  "updated_at": "2026-12-28T01:53:11.510808+00:00",
+  "credits_remaining": "290",
   "bout_count": 42,
   "bouts": [
     {
@@ -332,7 +332,7 @@
             "DraftKings": 114,
             "FanDuel": 110,
             "BetOnline.ag": 124,
-            "BetUS": 122
+            "BetUS": 118
           }
         },
         "Steve Garcia Jr.": {
@@ -342,7 +342,7 @@
             "DraftKings": -135,
             "FanDuel": -140,
             "BetOnline.ag": -145,
-            "BetUS": -145
+            "BetUS": -140
           }
         }
       }
