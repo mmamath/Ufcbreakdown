@@ -1,156 +1,8 @@
 {
-  "updated_at": "2026-12-29T14:21:20.237676+00:00",
-  "credits_remaining": "286",
-  "bout_count": 49,
+  "updated_at": "2026-12-29T21:58:48.225178+00:00",
+  "credits_remaining": "285",
+  "bout_count": 33,
   "bouts": [
-    {
-      "id": "386a87e5aab20b569688f4083cb8b0df",
-      "commence_time": "2026-12-29T15:00:00Z",
-      "home": "Vladim\u00edr Leng\u00e1l",
-      "away": "Josef Hala",
-      "best": {
-        "Vladim\u00edr Leng\u00e1l": {
-          "odds": 260,
-          "book": "Bovada",
-          "all_books": {
-            "BetOnline.ag": 230,
-            "Bovada": 260
-          }
-        },
-        "Josef Hala": {
-          "odds": -280,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -280,
-            "Bovada": -375
-          }
-        }
-      }
-    },
-    {
-      "id": "11b8b1f912da547ce2aefcda12b8031d",
-      "commence_time": "2026-12-29T16:00:00Z",
-      "home": "V\u00e1clav \u017demla",
-      "away": "Simon Seiler",
-      "best": {}
-    },
-    {
-      "id": "1369c158d4404bf5bb7099b3eb2bce69",
-      "commence_time": "2026-12-29T17:00:00Z",
-      "home": "Will Fleury",
-      "away": "Daniel Skvor",
-      "best": {
-        "Will Fleury": {
-          "odds": -425,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -425,
-            "Bovada": -435
-          }
-        },
-        "Daniel Skvor": {
-          "odds": 334,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 334,
-            "Bovada": 290
-          }
-        }
-      }
-    },
-    {
-      "id": "c2dc48a3229b0d1f6e2ede64992112a6",
-      "commence_time": "2026-12-29T17:00:00Z",
-      "home": "Marco Nov\u00e1k",
-      "away": "Firas Daud",
-      "best": {}
-    },
-    {
-      "id": "577097bc39ce3866db5cd23d5331873e",
-      "commence_time": "2026-12-29T17:00:00Z",
-      "home": "Ivan Buchinger",
-      "away": "Gokhan Aksu",
-      "best": {
-        "Ivan Buchinger": {
-          "odds": -170,
-          "book": "Bovada",
-          "all_books": {
-            "BetOnline.ag": -175,
-            "Bovada": -170
-          }
-        },
-        "Gokhan Aksu": {
-          "odds": 153,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 153,
-            "Bovada": 130
-          }
-        }
-      }
-    },
-    {
-      "id": "8b887921d41ac53a428858453cd83030",
-      "commence_time": "2026-12-29T17:00:00Z",
-      "home": "Robin Chaloupka",
-      "away": "Jan Holzer",
-      "best": {
-        "Robin Chaloupka": {
-          "odds": 910,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "Bovada": 800,
-            "BetOnline.ag": 910
-          }
-        },
-        "Jan Holzer": {
-          "odds": -1600,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "Bovada": -1800,
-            "BetOnline.ag": -1600
-          }
-        }
-      }
-    },
-    {
-      "id": "beb50b965746a7aefefc907de98f6ed5",
-      "commence_time": "2026-12-29T17:00:00Z",
-      "home": "Karlos V\u00e9mola",
-      "away": "Tomasz Narkun",
-      "best": {}
-    },
-    {
-      "id": "01917975a860dbdac9d967d232e8da54",
-      "commence_time": "2026-12-29T17:00:00Z",
-      "home": "Marc Doussis",
-      "away": "Pawe\u0142 Biernat",
-      "best": {}
-    },
-    {
-      "id": "80b58f3b4834b46fc1e794e4aa690e36",
-      "commence_time": "2026-12-29T18:00:00Z",
-      "home": "Krzysztof Jotko",
-      "away": "Makhmud Muradov",
-      "best": {
-        "Krzysztof Jotko": {
-          "odds": 118,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 118,
-            "Bovada": 115
-          }
-        },
-        "Makhmud Muradov": {
-          "odds": -138,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -138,
-            "Bovada": -150
-          }
-        }
-      }
-    },
     {
       "id": "c1de4cdd3b4c6ec4ca9b412553e08241",
       "commence_time": "2026-12-30T13:00:00Z",
@@ -196,182 +48,6 @@
       }
     },
     {
-      "id": "c0d24eeb24d69c7f938f38f857924c72",
-      "commence_time": "2026-12-31T05:00:00Z",
-      "home": "Justin Gaethje",
-      "away": "Ilia Topuria",
-      "best": {
-        "Justin Gaethje": {
-          "odds": 210,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 210
-          }
-        },
-        "Ilia Topuria": {
-          "odds": -250,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -250
-          }
-        }
-      }
-    },
-    {
-      "id": "944dd8a4945ba0df2c4370de73387c5d",
-      "commence_time": "2026-12-31T17:00:00Z",
-      "home": "Conor McGregor",
-      "away": "Jorge Masvidal",
-      "best": {
-        "Conor McGregor": {
-          "odds": -145,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -145
-          }
-        },
-        "Jorge Masvidal": {
-          "odds": 125,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 125
-          }
-        }
-      }
-    },
-    {
-      "id": "f270ef6ee2185e18fb06a519ce69ff22",
-      "commence_time": "2027-01-01T03:00:00Z",
-      "home": "Natalia Silva",
-      "away": "Alexa Grasso",
-      "best": {
-        "Natalia Silva": {
-          "odds": -300,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -300
-          }
-        },
-        "Alexa Grasso": {
-          "odds": 250,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 250
-          }
-        }
-      }
-    },
-    {
-      "id": "8488c2a34f7093513d463d4b2730572e",
-      "commence_time": "2027-01-01T03:00:00Z",
-      "home": "Khamzat Chimaev",
-      "away": "Paulo Henrique Costa",
-      "best": {
-        "Khamzat Chimaev": {
-          "odds": -500,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -500
-          }
-        },
-        "Paulo Henrique Costa": {
-          "odds": 375,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 375
-          }
-        }
-      }
-    },
-    {
-      "id": "e697d4df59aa825d85fa764db999757f",
-      "commence_time": "2027-01-01T03:00:00Z",
-      "home": "Sean Strickland",
-      "away": "Khamzat Chimaev",
-      "best": {
-        "Sean Strickland": {
-          "odds": 175,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 175
-          }
-        },
-        "Khamzat Chimaev": {
-          "odds": -205,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -205
-          }
-        }
-      }
-    },
-    {
-      "id": "408347757571816aeae5ff71d1fd3849",
-      "commence_time": "2027-01-01T03:00:00Z",
-      "home": "Max Holloway",
-      "away": "Paddy Pimblett",
-      "best": {
-        "Max Holloway": {
-          "odds": -180,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -180
-          }
-        },
-        "Paddy Pimblett": {
-          "odds": 155,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 155
-          }
-        }
-      }
-    },
-    {
-      "id": "ead94688d843f96aba0f1486ce663b61",
-      "commence_time": "2027-01-01T03:00:00Z",
-      "home": "Sean Strickland",
-      "away": "Nassourdine Imavov",
-      "best": {
-        "Sean Strickland": {
-          "odds": -125,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -125
-          }
-        },
-        "Nassourdine Imavov": {
-          "odds": 105,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 105
-          }
-        }
-      }
-    },
-    {
-      "id": "8ecba67676067ae49594bb3f9bc86673",
-      "commence_time": "2027-01-01T03:00:00Z",
-      "home": "Valentina Shevchenko",
-      "away": "Natalia Silva",
-      "best": {
-        "Valentina Shevchenko": {
-          "odds": -190,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -190
-          }
-        },
-        "Natalia Silva": {
-          "odds": 165,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 165
-          }
-        }
-      }
-    },
-    {
       "id": "086f668a953e33488ccbe3902b5d3abb",
       "commence_time": "2027-01-16T22:00:00Z",
       "home": "Yair Rodriguez",
@@ -384,7 +60,7 @@
             "DraftKings": 114,
             "FanDuel": 110,
             "BetOnline.ag": 107,
-            "BetUS": 114,
+            "BetUS": 110,
             "BetMGM": 100
           }
         },
@@ -395,7 +71,7 @@
             "DraftKings": -135,
             "FanDuel": -140,
             "BetOnline.ag": -125,
-            "BetUS": -135,
+            "BetUS": -130,
             "BetMGM": -130
           }
         }
@@ -408,18 +84,18 @@
       "away": "Roberto Soldic",
       "best": {
         "Daniel Rodriguez": {
-          "odds": 387,
+          "odds": 451,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 387,
+            "BetOnline.ag": 451,
             "BetMGM": 350
           }
         },
         "Roberto Soldic": {
-          "odds": -500,
-          "book": "BetOnline.ag",
+          "odds": -550,
+          "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": -500,
+            "BetOnline.ag": -600,
             "BetMGM": -550
           }
         }
@@ -647,6 +323,28 @@
             "BetRivers": 105,
             "BetOnline.ag": -102,
             "FanDuel": -106
+          }
+        }
+      }
+    },
+    {
+      "id": "ad07657f11f71504d66f201829451046",
+      "commence_time": "2027-02-28T04:00:00Z",
+      "home": "Esteban Ribovics",
+      "away": "Rafael Fiziev",
+      "best": {
+        "Esteban Ribovics": {
+          "odds": -105,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -105
+          }
+        },
+        "Rafael Fiziev": {
+          "odds": -115,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -115
           }
         }
       }
@@ -1004,30 +702,8 @@
       }
     },
     {
-      "id": "b81fa8e5959182c2129099e0fd6d6172",
-      "commence_time": "2028-01-01T00:00:00Z",
-      "home": "Jon Jones",
-      "away": "Francis Ngannou",
-      "best": {
-        "Jon Jones": {
-          "odds": -175,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -175
-          }
-        },
-        "Francis Ngannou": {
-          "odds": 150,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 150
-          }
-        }
-      }
-    },
-    {
-      "id": "da9facc7d32071c5b55efb00b9e90069",
-      "commence_time": "2028-06-02T02:00:00Z",
+      "id": "3c04be7112e13f986a9ea7bc0d4cd1a6",
+      "commence_time": "2027-12-26T03:00:00Z",
       "home": "Justin Gaethje",
       "away": "Diego Lopes",
       "best": {
@@ -1048,8 +724,8 @@
       }
     },
     {
-      "id": "c8b1398222d65fa5a9eaf87c3e5f87eb",
-      "commence_time": "2028-06-02T02:00:00Z",
+      "id": "41d5a82e501fbcc700335d8fcffaa45a",
+      "commence_time": "2027-12-26T03:00:00Z",
       "home": "Max Holloway",
       "away": "Diego Lopes",
       "best": {
@@ -1065,6 +741,28 @@
           "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": 120
+          }
+        }
+      }
+    },
+    {
+      "id": "b81fa8e5959182c2129099e0fd6d6172",
+      "commence_time": "2028-01-01T00:00:00Z",
+      "home": "Jon Jones",
+      "away": "Francis Ngannou",
+      "best": {
+        "Jon Jones": {
+          "odds": -175,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -175
+          }
+        },
+        "Francis Ngannou": {
+          "odds": 150,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 150
           }
         }
       }
