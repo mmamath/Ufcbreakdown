@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T04:05:29.999751+00:00",
-  "credits_remaining": "287",
+  "updated_at": "2026-12-29T14:21:20.237676+00:00",
+  "credits_remaining": "286",
   "bout_count": 49,
   "bouts": [
     {
@@ -10,22 +10,29 @@
       "away": "Josef Hala",
       "best": {
         "Vladim\u00edr Leng\u00e1l": {
-          "odds": 289,
-          "book": "BetOnline.ag",
+          "odds": 260,
+          "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": 289,
-            "Bovada": 275
+            "BetOnline.ag": 230,
+            "Bovada": 260
           }
         },
         "Josef Hala": {
-          "odds": -360,
+          "odds": -280,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -360,
-            "Bovada": -400
+            "BetOnline.ag": -280,
+            "Bovada": -375
           }
         }
       }
+    },
+    {
+      "id": "11b8b1f912da547ce2aefcda12b8031d",
+      "commence_time": "2026-12-29T16:00:00Z",
+      "home": "V\u00e1clav \u017demla",
+      "away": "Simon Seiler",
+      "best": {}
     },
     {
       "id": "1369c158d4404bf5bb7099b3eb2bce69",
@@ -34,19 +41,19 @@
       "away": "Daniel Skvor",
       "best": {
         "Will Fleury": {
-          "odds": -450,
+          "odds": -425,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -450,
-            "Bovada": -475
+            "BetOnline.ag": -425,
+            "Bovada": -435
           }
         },
         "Daniel Skvor": {
-          "odds": 350,
+          "odds": 334,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 350,
-            "Bovada": 315
+            "BetOnline.ag": 334,
+            "Bovada": 290
           }
         }
       }
@@ -65,19 +72,19 @@
       "away": "Gokhan Aksu",
       "best": {
         "Ivan Buchinger": {
-          "odds": -150,
-          "book": "BetOnline.ag",
+          "odds": -170,
+          "book": "Bovada",
           "all_books": {
-            "BetOnline.ag": -150,
-            "Bovada": -150
+            "BetOnline.ag": -175,
+            "Bovada": -170
           }
         },
         "Gokhan Aksu": {
-          "odds": 130,
+          "odds": 153,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 130,
-            "Bovada": 115
+            "BetOnline.ag": 153,
+            "Bovada": 130
           }
         }
       }
@@ -89,19 +96,19 @@
       "away": "Jan Holzer",
       "best": {
         "Robin Chaloupka": {
-          "odds": 979,
+          "odds": 910,
           "book": "BetOnline.ag",
           "all_books": {
             "Bovada": 800,
-            "BetOnline.ag": 979
+            "BetOnline.ag": 910
           }
         },
         "Jan Holzer": {
-          "odds": -1800,
-          "book": "Bovada",
+          "odds": -1600,
+          "book": "BetOnline.ag",
           "all_books": {
             "Bovada": -1800,
-            "BetOnline.ag": -1800
+            "BetOnline.ag": -1600
           }
         }
       }
@@ -114,30 +121,6 @@
       "best": {}
     },
     {
-      "id": "80b58f3b4834b46fc1e794e4aa690e36",
-      "commence_time": "2026-12-29T17:00:00Z",
-      "home": "Krzysztof Jotko",
-      "away": "Makhmud Muradov",
-      "best": {
-        "Krzysztof Jotko": {
-          "odds": 135,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 135,
-            "Bovada": 135
-          }
-        },
-        "Makhmud Muradov": {
-          "odds": -155,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -155,
-            "Bovada": -175
-          }
-        }
-      }
-    },
-    {
       "id": "01917975a860dbdac9d967d232e8da54",
       "commence_time": "2026-12-29T17:00:00Z",
       "home": "Marc Doussis",
@@ -145,11 +128,28 @@
       "best": {}
     },
     {
-      "id": "11b8b1f912da547ce2aefcda12b8031d",
-      "commence_time": "2026-12-29T17:00:00Z",
-      "home": "V\u00e1clav \u017demla",
-      "away": "Simon Seiler",
-      "best": {}
+      "id": "80b58f3b4834b46fc1e794e4aa690e36",
+      "commence_time": "2026-12-29T18:00:00Z",
+      "home": "Krzysztof Jotko",
+      "away": "Makhmud Muradov",
+      "best": {
+        "Krzysztof Jotko": {
+          "odds": 118,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 118,
+            "Bovada": 115
+          }
+        },
+        "Makhmud Muradov": {
+          "odds": -138,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": -138,
+            "Bovada": -150
+          }
+        }
+      }
     },
     {
       "id": "c1de4cdd3b4c6ec4ca9b412553e08241",
@@ -180,17 +180,17 @@
       "away": "Shara Magomedov",
       "best": {
         "Gegard Mousasi": {
-          "odds": -275,
+          "odds": -200,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -275
+            "BetOnline.ag": -200
           }
         },
         "Shara Magomedov": {
-          "odds": 226,
+          "odds": 174,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 226
+            "BetOnline.ag": 174
           }
         }
       }
@@ -378,23 +378,25 @@
       "away": "Steve Garcia Jr.",
       "best": {
         "Yair Rodriguez": {
-          "odds": 124,
-          "book": "BetOnline.ag",
+          "odds": 114,
+          "book": "DraftKings",
           "all_books": {
             "DraftKings": 114,
             "FanDuel": 110,
-            "BetOnline.ag": 124,
-            "BetUS": 118
+            "BetOnline.ag": 107,
+            "BetUS": 114,
+            "BetMGM": 100
           }
         },
         "Steve Garcia Jr.": {
-          "odds": -135,
-          "book": "DraftKings",
+          "odds": -125,
+          "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": -135,
             "FanDuel": -140,
-            "BetOnline.ag": -145,
-            "BetUS": -140
+            "BetOnline.ag": -125,
+            "BetUS": -135,
+            "BetMGM": -130
           }
         }
       }
@@ -406,17 +408,19 @@
       "away": "Roberto Soldic",
       "best": {
         "Daniel Rodriguez": {
-          "odds": 384,
+          "odds": 387,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 384
+            "BetOnline.ag": 387,
+            "BetMGM": 350
           }
         },
         "Roberto Soldic": {
-          "odds": -495,
+          "odds": -500,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -495
+            "BetOnline.ag": -500,
+            "BetMGM": -550
           }
         }
       }
