@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T20:30:24.486865+00:00",
-  "credits_remaining": "288",
+  "updated_at": "2026-12-29T04:05:29.999751+00:00",
+  "credits_remaining": "287",
   "bout_count": 49,
   "bouts": [
     {
@@ -10,18 +10,18 @@
       "away": "Josef Hala",
       "best": {
         "Vladim\u00edr Leng\u00e1l": {
-          "odds": 275,
-          "book": "Bovada",
+          "odds": 289,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 215,
+            "BetOnline.ag": 289,
             "Bovada": 275
           }
         },
         "Josef Hala": {
-          "odds": -325,
+          "odds": -360,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -325,
+            "BetOnline.ag": -360,
             "Bovada": -400
           }
         }
@@ -34,19 +34,19 @@
       "away": "Daniel Skvor",
       "best": {
         "Will Fleury": {
-          "odds": -400,
-          "book": "Bovada",
+          "odds": -450,
+          "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -450,
-            "Bovada": -400
+            "Bovada": -475
           }
         },
         "Daniel Skvor": {
-          "odds": 275,
+          "odds": 350,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 275,
-            "Bovada": 275
+            "BetOnline.ag": 350,
+            "Bovada": 315
           }
         }
       }
@@ -65,19 +65,19 @@
       "away": "Gokhan Aksu",
       "best": {
         "Ivan Buchinger": {
-          "odds": -155,
+          "odds": -150,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -155,
-            "Bovada": -155
+            "BetOnline.ag": -150,
+            "Bovada": -150
           }
         },
         "Gokhan Aksu": {
-          "odds": 120,
-          "book": "Bovada",
+          "odds": 130,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 115,
-            "Bovada": 120
+            "BetOnline.ag": 130,
+            "Bovada": 115
           }
         }
       }
@@ -89,11 +89,11 @@
       "away": "Jan Holzer",
       "best": {
         "Robin Chaloupka": {
-          "odds": 800,
-          "book": "Bovada",
+          "odds": 979,
+          "book": "BetOnline.ag",
           "all_books": {
             "Bovada": 800,
-            "BetOnline.ag": 700
+            "BetOnline.ag": 979
           }
         },
         "Jan Holzer": {
@@ -101,7 +101,7 @@
           "book": "Bovada",
           "all_books": {
             "Bovada": -1800,
-            "BetOnline.ag": -2000
+            "BetOnline.ag": -1800
           }
         }
       }
@@ -120,19 +120,19 @@
       "away": "Makhmud Muradov",
       "best": {
         "Krzysztof Jotko": {
-          "odds": 115,
-          "book": "Bovada",
+          "odds": 135,
+          "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 110,
-            "Bovada": 115
+            "BetOnline.ag": 135,
+            "Bovada": 135
           }
         },
         "Makhmud Muradov": {
-          "odds": -150,
+          "odds": -155,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -150,
-            "Bovada": -150
+            "BetOnline.ag": -155,
+            "Bovada": -175
           }
         }
       }
@@ -158,10 +158,10 @@
       "away": "Arman Tsarukyan",
       "best": {
         "Giga Chikadze": {
-          "odds": 1200,
+          "odds": 1550,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 1200
+            "BetOnline.ag": 1550
           }
         },
         "Arman Tsarukyan": {
@@ -180,17 +180,17 @@
       "away": "Shara Magomedov",
       "best": {
         "Gegard Mousasi": {
-          "odds": -270,
+          "odds": -275,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -270
+            "BetOnline.ag": -275
           }
         },
         "Shara Magomedov": {
-          "odds": 180,
+          "odds": 226,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 180
+            "BetOnline.ag": 226
           }
         }
       }
@@ -463,17 +463,17 @@
           "odds": -175,
           "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": -192,
+            "DraftKings": -180,
             "BetOnline.ag": -175,
             "BetRivers": -182,
             "FanDuel": -196
           }
         },
         "Michael Morales": {
-          "odds": 160,
-          "book": "DraftKings",
+          "odds": 152,
+          "book": "FanDuel",
           "all_books": {
-            "DraftKings": 160,
+            "DraftKings": 150,
             "BetOnline.ag": 149,
             "BetRivers": 145,
             "FanDuel": 152
@@ -1072,17 +1072,17 @@
       "away": "Arman Tsarukyan",
       "best": {
         "Justin Gaethje": {
-          "odds": 310,
+          "odds": 275,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 310
+            "BetOnline.ag": 275
           }
         },
         "Arman Tsarukyan": {
-          "odds": -375,
+          "odds": -325,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -375
+            "BetOnline.ag": -325
           }
         }
       }
