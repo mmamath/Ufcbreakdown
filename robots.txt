@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mmamathpredictions.com/sitemap.xml
