@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29T21:58:48.225178+00:00",
-  "credits_remaining": "285",
+  "updated_at": "2026-12-30T02:30:41.514837+00:00",
+  "credits_remaining": "284",
   "bout_count": 33,
   "bouts": [
     {
@@ -10,17 +10,17 @@
       "away": "Arman Tsarukyan",
       "best": {
         "Giga Chikadze": {
-          "odds": 1550,
+          "odds": 1787,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 1550
+            "BetOnline.ag": 1787
           }
         },
         "Arman Tsarukyan": {
-          "odds": -5000,
+          "odds": -10000,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -5000
+            "BetOnline.ag": -10000
           }
         }
       }
@@ -58,6 +58,7 @@
           "book": "DraftKings",
           "all_books": {
             "DraftKings": 114,
+            "Bovada": 108,
             "FanDuel": 110,
             "BetOnline.ag": 107,
             "BetUS": 110,
@@ -69,6 +70,7 @@
           "book": "BetOnline.ag",
           "all_books": {
             "DraftKings": -135,
+            "Bovada": -128,
             "FanDuel": -140,
             "BetOnline.ag": -125,
             "BetUS": -130,
@@ -84,19 +86,21 @@
       "away": "Roberto Soldic",
       "best": {
         "Daniel Rodriguez": {
-          "odds": 451,
+          "odds": 568,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 451,
-            "BetMGM": 350
+            "BetOnline.ag": 568,
+            "BetMGM": 350,
+            "DraftKings": 410
           }
         },
         "Roberto Soldic": {
           "odds": -550,
           "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": -600,
-            "BetMGM": -550
+            "BetOnline.ag": -800,
+            "BetMGM": -550,
+            "DraftKings": -550
           }
         }
       }
@@ -334,17 +338,17 @@
       "away": "Rafael Fiziev",
       "best": {
         "Esteban Ribovics": {
-          "odds": -105,
+          "odds": -120,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -105
+            "BetOnline.ag": -120
           }
         },
         "Rafael Fiziev": {
-          "odds": -115,
+          "odds": 100,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -115
+            "BetOnline.ag": 100
           }
         }
       }
