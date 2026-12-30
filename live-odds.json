@@ -1,52 +1,8 @@
 {
-  "updated_at": "2026-12-30T11:28:34.604149+00:00",
-  "credits_remaining": "283",
-  "bout_count": 33,
+  "updated_at": "2026-12-30T18:55:18.721245+00:00",
+  "credits_remaining": "282",
+  "bout_count": 31,
   "bouts": [
-    {
-      "id": "c1de4cdd3b4c6ec4ca9b412553e08241",
-      "commence_time": "2026-12-30T13:00:00Z",
-      "home": "Giga Chikadze",
-      "away": "Arman Tsarukyan",
-      "best": {
-        "Giga Chikadze": {
-          "odds": 1450,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 1450
-          }
-        },
-        "Arman Tsarukyan": {
-          "odds": -4000,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -4000
-          }
-        }
-      }
-    },
-    {
-      "id": "9ed3be4c17955dd13ed1c5569bfb817e",
-      "commence_time": "2026-12-30T13:00:00Z",
-      "home": "Gegard Mousasi",
-      "away": "Shara Magomedov",
-      "best": {
-        "Gegard Mousasi": {
-          "odds": -168,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": -168
-          }
-        },
-        "Shara Magomedov": {
-          "odds": 148,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 148
-          }
-        }
-      }
-    },
     {
       "id": "086f668a953e33488ccbe3902b5d3abb",
       "commence_time": "2027-01-16T22:00:00Z",
@@ -311,20 +267,20 @@
       "best": {
         "Sean Strickland": {
           "odds": -118,
-          "book": "BetOnline.ag",
+          "book": "DraftKings",
           "all_books": {
-            "DraftKings": -122,
-            "BetRivers": -134,
+            "DraftKings": -118,
+            "BetRivers": -121,
             "BetOnline.ag": -118,
             "FanDuel": -120
           }
         },
         "Nassourdine Imavov": {
-          "odds": 105,
-          "book": "BetRivers",
+          "odds": -102,
+          "book": "DraftKings",
           "all_books": {
-            "DraftKings": 102,
-            "BetRivers": 105,
+            "DraftKings": -102,
+            "BetRivers": -103,
             "BetOnline.ag": -102,
             "FanDuel": -106
           }
