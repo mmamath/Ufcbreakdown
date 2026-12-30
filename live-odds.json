@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T02:30:41.514837+00:00",
-  "credits_remaining": "284",
+  "updated_at": "2026-12-30T11:28:34.604149+00:00",
+  "credits_remaining": "283",
   "bout_count": 33,
   "bouts": [
     {
@@ -10,17 +10,17 @@
       "away": "Arman Tsarukyan",
       "best": {
         "Giga Chikadze": {
-          "odds": 1787,
+          "odds": 1450,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 1787
+            "BetOnline.ag": 1450
           }
         },
         "Arman Tsarukyan": {
-          "odds": -10000,
+          "odds": -4000,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -10000
+            "BetOnline.ag": -4000
           }
         }
       }
@@ -32,17 +32,17 @@
       "away": "Shara Magomedov",
       "best": {
         "Gegard Mousasi": {
-          "odds": -200,
+          "odds": -168,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -200
+            "BetOnline.ag": -168
           }
         },
         "Shara Magomedov": {
-          "odds": 174,
+          "odds": 148,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 174
+            "BetOnline.ag": 148
           }
         }
       }
@@ -58,22 +58,22 @@
           "book": "DraftKings",
           "all_books": {
             "DraftKings": 114,
-            "Bovada": 108,
+            "Bovada": 105,
             "FanDuel": 110,
             "BetOnline.ag": 107,
-            "BetUS": 110,
+            "BetUS": 105,
             "BetMGM": 100
           }
         },
         "Steve Garcia Jr.": {
           "odds": -125,
-          "book": "BetOnline.ag",
+          "book": "Bovada",
           "all_books": {
             "DraftKings": -135,
-            "Bovada": -128,
+            "Bovada": -125,
             "FanDuel": -140,
             "BetOnline.ag": -125,
-            "BetUS": -130,
+            "BetUS": -125,
             "BetMGM": -130
           }
         }
@@ -86,21 +86,21 @@
       "away": "Roberto Soldic",
       "best": {
         "Daniel Rodriguez": {
-          "odds": 568,
+          "odds": 540,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 568,
+            "BetOnline.ag": 540,
             "BetMGM": 350,
-            "DraftKings": 410
+            "DraftKings": 455
           }
         },
         "Roberto Soldic": {
           "odds": -550,
           "book": "BetMGM",
           "all_books": {
-            "BetOnline.ag": -800,
+            "BetOnline.ag": -750,
             "BetMGM": -550,
-            "DraftKings": -550
+            "DraftKings": -625
           }
         }
       }
