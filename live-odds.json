@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T08:51:38.590375+00:00",
-  "credits_remaining": "280",
+  "updated_at": "2026-12-31T17:39:26.371769+00:00",
+  "credits_remaining": "279",
   "bout_count": 31,
   "bouts": [
     {
@@ -294,17 +294,17 @@
       "away": "Rafael Fiziev",
       "best": {
         "Esteban Ribovics": {
-          "odds": -110,
+          "odds": 100,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -110
+            "BetOnline.ag": 100
           }
         },
         "Rafael Fiziev": {
-          "odds": -110,
+          "odds": -120,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -110
+            "BetOnline.ag": -120
           }
         }
       }
