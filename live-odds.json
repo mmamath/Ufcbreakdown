@@ -1,8 +1,34 @@
 {
-  "updated_at": "2026-12-31T23:00:20.686717+00:00",
-  "credits_remaining": "278",
+  "updated_at": "2027-01-01T04:52:36.353371+00:00",
+  "credits_remaining": "499",
   "bout_count": 31,
   "bouts": [
+    {
+      "id": "0517fe2e3b1898d28c9fd1a6243a38d0",
+      "commence_time": "2027-01-16T22:00:00Z",
+      "home": "Roberto Soldic",
+      "away": "Daniel Rodriguez",
+      "best": {
+        "Roberto Soldic": {
+          "odds": -550,
+          "book": "BetMGM",
+          "all_books": {
+            "BetOnline.ag": -800,
+            "BetMGM": -550,
+            "DraftKings": -625
+          }
+        },
+        "Daniel Rodriguez": {
+          "odds": 550,
+          "book": "BetOnline.ag",
+          "all_books": {
+            "BetOnline.ag": 550,
+            "BetMGM": 350,
+            "DraftKings": 455
+          }
+        }
+      }
+    },
     {
       "id": "086f668a953e33488ccbe3902b5d3abb",
       "commence_time": "2027-01-16T22:00:00Z",
@@ -31,32 +57,6 @@
             "BetOnline.ag": -125,
             "BetUS": -125,
             "BetMGM": -130
-          }
-        }
-      }
-    },
-    {
-      "id": "0517fe2e3b1898d28c9fd1a6243a38d0",
-      "commence_time": "2027-01-17T01:00:00Z",
-      "home": "Daniel Rodriguez",
-      "away": "Roberto Soldic",
-      "best": {
-        "Daniel Rodriguez": {
-          "odds": 550,
-          "book": "BetOnline.ag",
-          "all_books": {
-            "BetOnline.ag": 550,
-            "BetMGM": 350,
-            "DraftKings": 455
-          }
-        },
-        "Roberto Soldic": {
-          "odds": -550,
-          "book": "BetMGM",
-          "all_books": {
-            "BetOnline.ag": -800,
-            "BetMGM": -550,
-            "DraftKings": -625
           }
         }
       }
