@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T04:52:36.353371+00:00",
-  "credits_remaining": "499",
+  "updated_at": "2027-01-01T14:18:32.291602+00:00",
+  "credits_remaining": "498",
   "bout_count": 31,
   "bouts": [
     {
@@ -100,23 +100,23 @@
       "away": "Michael Morales",
       "best": {
         "Carlos Prates": {
-          "odds": -165,
-          "book": "BetOnline.ag",
+          "odds": -180,
+          "book": "DraftKings",
           "all_books": {
-            "DraftKings": -170,
-            "BetOnline.ag": -165,
+            "DraftKings": -180,
+            "BetOnline.ag": -180,
             "BetRivers": -182,
-            "FanDuel": -196
+            "FanDuel": -184
           }
         },
         "Michael Morales": {
-          "odds": 152,
-          "book": "FanDuel",
+          "odds": 153,
+          "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": 142,
-            "BetOnline.ag": 140,
+            "DraftKings": 150,
+            "BetOnline.ag": 153,
             "BetRivers": 145,
-            "FanDuel": 152
+            "FanDuel": 142
           }
         }
       }
@@ -186,13 +186,13 @@
       "away": "Benoit Saint-Denis",
       "best": {
         "Quillan Salkilld": {
-          "odds": -280,
-          "book": "FanDuel",
+          "odds": -340,
+          "book": "BetOnline.ag",
           "all_books": {
             "BetOnline.ag": -340,
             "BetUS": -340,
             "DraftKings": -340,
-            "FanDuel": -280,
+            "FanDuel": -350,
             "BetRivers": -345
           }
         },
@@ -203,7 +203,7 @@
             "BetOnline.ag": 276,
             "BetUS": 273,
             "DraftKings": 270,
-            "FanDuel": 210,
+            "FanDuel": 255,
             "BetRivers": 255
           }
         }
