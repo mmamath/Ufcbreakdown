@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T14:18:32.291602+00:00",
-  "credits_remaining": "498",
+  "updated_at": "2027-01-01T21:54:43.484282+00:00",
+  "credits_remaining": "497",
   "bout_count": 31,
   "bouts": [
     {
@@ -100,21 +100,21 @@
       "away": "Michael Morales",
       "best": {
         "Carlos Prates": {
-          "odds": -180,
-          "book": "DraftKings",
+          "odds": -170,
+          "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": -180,
-            "BetOnline.ag": -180,
+            "DraftKings": -175,
+            "BetOnline.ag": -170,
             "BetRivers": -182,
             "FanDuel": -184
           }
         },
         "Michael Morales": {
-          "odds": 153,
-          "book": "BetOnline.ag",
+          "odds": 145,
+          "book": "DraftKings",
           "all_books": {
-            "DraftKings": 150,
-            "BetOnline.ag": 153,
+            "DraftKings": 145,
+            "BetOnline.ag": 145,
             "BetRivers": 145,
             "FanDuel": 142
           }
