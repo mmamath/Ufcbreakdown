@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-02T02:21:52.299377+00:00",
-  "credits_remaining": "496",
+  "updated_at": "2027-01-02T11:00:26.946178+00:00",
+  "credits_remaining": "495",
   "bout_count": 31,
   "bouts": [
     {
@@ -15,7 +15,7 @@
           "all_books": {
             "BetOnline.ag": -800,
             "BetMGM": -550,
-            "DraftKings": -625
+            "DraftKings": -800
           }
         },
         "Daniel Rodriguez": {
@@ -24,7 +24,7 @@
           "all_books": {
             "BetOnline.ag": 550,
             "BetMGM": 350,
-            "DraftKings": 455
+            "DraftKings": 550
           }
         }
       }
@@ -100,21 +100,21 @@
       "away": "Michael Morales",
       "best": {
         "Carlos Prates": {
-          "odds": -170,
+          "odds": -165,
           "book": "BetOnline.ag",
           "all_books": {
-            "DraftKings": -175,
-            "BetOnline.ag": -170,
+            "DraftKings": -170,
+            "BetOnline.ag": -165,
             "BetRivers": -182,
             "FanDuel": -184
           }
         },
         "Michael Morales": {
           "odds": 145,
-          "book": "DraftKings",
+          "book": "BetRivers",
           "all_books": {
-            "DraftKings": 145,
-            "BetOnline.ag": 145,
+            "DraftKings": 142,
+            "BetOnline.ag": 140,
             "BetRivers": 145,
             "FanDuel": 142
           }
@@ -690,17 +690,17 @@
       "away": "Diego Lopes",
       "best": {
         "Max Holloway": {
-          "odds": -140,
+          "odds": -135,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": -140
+            "BetOnline.ag": -135
           }
         },
         "Diego Lopes": {
-          "odds": 120,
+          "odds": 115,
           "book": "BetOnline.ag",
           "all_books": {
-            "BetOnline.ag": 120
+            "BetOnline.ag": 115
           }
         }
       }
