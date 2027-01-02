@@ -33,14 +33,47 @@
       color: var(--mp-text) !important;
     }
 
-    /* Unified Sculpted UFC Championship Belt Bar (Molten Silk + Subtle Violet) */
-    .belt-silhouette-clip {
-      clip-path: polygon(
-        1.0% 50%, 2.0% 28%, 4.5% 20%, 26.0% 18%, 30.5% 10%, 35.5% 4%,
-        64.5% 4%, 69.5% 10%, 74.0% 18%, 95.5% 20%, 98.0% 28%, 99.0% 50%,
-        98.0% 72%, 95.5% 80%, 74.0% 82%, 69.5% 90%, 64.5% 96%,
-        35.5% 96%, 30.5% 90%, 26.0% 82%, 4.5% 80%, 2.0% 72%
-      );
+    /* Unified Sleek Precision Glass Win-Rate Gauge (Molten Silk + Subtle Violet) */
+    .gauge-frame {
+      position: relative;
+      border-radius: 0.875rem;
+      padding: 1.5px;
+      background: linear-gradient(115deg, rgba(167, 139, 250, 0.85) 0%, rgba(139, 92, 246, 0.52) 42%, rgba(20, 184, 166, 0.65) 74%, rgba(52, 211, 153, 0.9) 100%);
+      box-shadow: 0 6px 26px -6px rgba(16, 185, 129, 0.24), 0 0 18px -6px rgba(139, 92, 246, 0.26);
+    }
+    .gauge-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: calc(0.875rem - 1.5px);
+      overflow: hidden;
+    }
+    .gauge-ticks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .gauge-tick {
+      position: absolute;
+      bottom: 0;
+      width: 1px;
+      height: 7px;
+      background: rgba(245, 243, 248, 0.2);
+    }
+    .gauge-tick-mid {
+      height: 10px;
+      background: rgba(245, 243, 248, 0.3);
+    }
+    .gauge-top-sheen {
+      position: absolute;
+      top: 0;
+      left: 6%;
+      right: 6%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(221, 214, 254, 0.45) 35%, rgba(110, 231, 183, 0.45) 65%, transparent 100%);
+      pointer-events: none;
+      z-index: 25;
     }
     .belt-obsidian-bg {
       background:
@@ -269,9 +302,8 @@
             <div class="text-xs font-mono font-bold text-[#F5F3F8] mt-1">29-11 (7-4-1 NC on UFC 335)</div>
           </div>
         </div>
-          <div class="relative w-full h-[60px] sm:h-[64px] drop-shadow-[0_4px_24px_rgba(16,185,129,0.22)] mt-3.5">
-            <!-- Sculpted Championship Belt Interior + Subtle Violet Molten Silk Fill -->
-            <div class="belt-silhouette-clip belt-obsidian-bg relative w-full h-full overflow-hidden">
+          <div class="gauge-frame w-full h-[46px] sm:h-[50px] mt-4">
+            <div class="gauge-track belt-obsidian-bg">
               <div id="tr-gauge-fill" class="belt-liquid-mask belt-fill-subtle-violet relative h-full overflow-hidden" style="width:74.7%">
                 <div class="belt-liquid-aurora"></div>
                 <div class="belt-liquid-sweep"></div>
@@ -279,47 +311,19 @@
               </div>
               <div id="tr-gauge-meniscus" class="belt-meniscus-glow" style="left:72.5%"></div>
               <div class="belt-rim-glint"></div>
-            </div>
-            <!-- Sculpted UFC Championship Belt Metallic Line-Art Overlay -->
-            <svg class="pointer-events-none absolute inset-0 w-full h-full z-20" viewBox="0 0 440 68" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="trBeltGaugeStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#A78BFA"/>
-                  <stop offset="45%" stop-color="#8B5CF6"/>
-                  <stop offset="75%" stop-color="#14B8A6"/>
-                  <stop offset="100%" stop-color="#34D399"/>
-                </linearGradient>
-              </defs>
-              <polygon points="4.4,34 8.8,19 19.8,13.6 114.4,12.2 134.2,6.8 156.2,2.7 283.8,2.7 305.8,6.8 325.6,12.2 420.2,13.6 431.2,19 435.6,34 431.2,49 420.2,54.4 325.6,55.8 305.8,61.2 283.8,65.3 156.2,65.3 134.2,61.2 114.4,55.8 19.8,54.4 8.8,49" stroke="url(#trBeltGaugeStroke)" stroke-width="1.9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-              <polygon points="158,6.8 282,6.8 308,18.5 308,49.5 282,61.2 158,61.2 132,49.5 132,18.5" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.34" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-              <polygon points="24,18.5 52,17.5 52,50.5 24,49.5 18,41.5 18,26.5" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.22" stroke-width="1.1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-              <polygon points="416,18.5 348,17.5 348,50.5 416,49.5 422,41.5 422,26.5" fill="#07050E" fill-opacity="0.72" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.56" stroke-width="1.25" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-              <line x1="26" y1="16.8" x2="112" y2="15.6" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.28" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
-              <line x1="26" y1="51.2" x2="112" y2="52.4" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.28" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
-              <line x1="328" y1="15.6" x2="414" y2="16.8" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.28" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
-              <line x1="328" y1="52.4" x2="414" y2="51.2" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.28" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
-              <polygon points="164,10.5 276,10.5 296,20.5 296,47.5 276,57.5 164,57.5 144,47.5 144,20.5" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.22" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-              <line x1="192" y1="6.4" x2="248" y2="6.4" stroke="#DDD6FE" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-              <line x1="192" y1="61.6" x2="248" y2="61.6" stroke="#6EE7B7" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-              <polygon points="410,22 356,21.2 356,46.8 410,46 415,40 415,28" stroke="url(#trBeltGaugeStroke)" stroke-opacity="0.28" stroke-width="0.9" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-              <circle cx="15" cy="27.5" r="1.7" fill="#DDD6FE" fill-opacity="0.58"/>
-              <circle cx="15" cy="40.5" r="1.7" fill="#DDD6FE" fill-opacity="0.58"/>
-              <circle cx="425" cy="27.5" r="1.7" fill="#6EE7B7" fill-opacity="0.62"/>
-              <circle cx="425" cy="40.5" r="1.7" fill="#6EE7B7" fill-opacity="0.62"/>
-              <circle cx="160" cy="10" r="1.3" fill="#C4B5FD" fill-opacity="0.65"/>
-              <circle cx="280" cy="10" r="1.3" fill="#6EE7B7" fill-opacity="0.65"/>
-              <circle cx="160" cy="58" r="1.3" fill="#C4B5FD" fill-opacity="0.65"/>
-              <circle cx="280" cy="58" r="1.3" fill="#6EE7B7" fill-opacity="0.65"/>
-            </svg>
-            <!-- Broadcast Typography Overlay -->
-            <div class="absolute inset-y-0 left-0 right-[22%] z-30 flex items-center pl-6 sm:pl-7 pointer-events-none">
-              <div class="flex items-baseline gap-1.5 sm:gap-2 drop-shadow-[0_1px_6px_rgba(0,0,0,0.98)]">
-                <span id="tr-gauge-pct" class="text-sm sm:text-[15px] font-black font-mono text-white tracking-tight">72.5%</span>
-                <span class="text-[10px] sm:text-[11px] font-extrabold font-mono uppercase tracking-[0.1em] text-white/90">CONFIDENT WIN RATE</span>
+              <div class="gauge-top-sheen"></div>
+              <div class="gauge-ticks" aria-hidden="true">
+                <span class="gauge-tick" style="left:25%"></span>
+                <span class="gauge-tick gauge-tick-mid" style="left:50%"></span>
+                <span class="gauge-tick" style="left:75%"></span>
               </div>
-            </div>
-            <div class="absolute inset-y-0 left-[79.1%] w-[16.8%] z-30 flex items-center justify-center pointer-events-none">
-              <span id="tr-gauge-cnt" class="text-[10px] sm:text-[11px] font-mono font-extrabold text-[#EDE9FE] tracking-wide">40/100</span>
+              <div class="absolute inset-0 z-30 flex items-center justify-between px-4 sm:px-5 pointer-events-none">
+                <div class="flex items-baseline gap-1.5 sm:gap-2 drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]">
+                  <span id="tr-gauge-pct" class="text-sm sm:text-[15px] font-black font-mono text-white tracking-tight">72.5%</span>
+                  <span class="text-[10px] sm:text-[11px] font-extrabold font-mono uppercase tracking-[0.1em] text-white/90">CONFIDENT WIN RATE</span>
+                </div>
+                <span id="tr-gauge-cnt" class="px-2.5 py-1 rounded-md bg-[#0B0814]/85 border border-[#A78BFA]/35 text-[10px] sm:text-[11px] font-mono font-extrabold text-[#EDE9FE] tracking-wide shadow-inner">40/100</span>
+              </div>
             </div>
           </div>
       </div>
@@ -420,22 +424,22 @@
     </div>
 
 
-    <!-- Interactive Bankroll & Per-Card ROI Chart (Zero-Dependency Offline SVG, Auto-Fed from window.BANKROLL_HISTORY) -->
+    <!-- Interactive Profit & Bankroll Growth Chart (Zero-Dependency Offline SVG, Auto-Fed from window.BANKROLL_HISTORY) -->
     <div id="vb-bankroll-chart-card" class="bg-[#100D19] border border-[#332941] rounded-xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h3 class="text-sm sm:text-base font-extrabold text-[#F5F3F8]">Bankroll Curve &amp; Per-Card ROI</h3>
+            <h3 id="vb-chart-title" class="text-sm sm:text-base font-extrabold text-[#F5F3F8]">Profit &amp; Bankroll Growth (100.00u Start)</h3>
             <span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-mono font-bold text-emerald-300">Auto-Synced</span>
           </div>
           <p id="vb-chart-sub" class="text-[11px] text-[#AAA3B5] mt-0.5">
-            Tracks wagered events starting at UFC Doha (100.00u start). UFC 334 (9-3-1) was accuracy-only (0u risked).
+            Bars show single-card profit (+u) and the curve tracks cumulative profit &amp; bankroll growth on the exact same unit scale. UFC 334 (9-3-1) was accuracy-only (0u risked).
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex items-center bg-[#171321] border border-[#332941] rounded-lg p-0.5 text-[11px] font-semibold">
-            <button type="button" id="vb-tab-curve" onclick="setBankrollChartTab('curve')" class="px-2.5 py-1.5 rounded-md bg-[#7041B8] text-[#F5F3F8] transition">Bankroll + Card ROI %</button>
+            <button type="button" id="vb-tab-curve" onclick="setBankrollChartTab('curve')" class="px-2.5 py-1.5 rounded-md bg-[#7041B8] text-[#F5F3F8] transition">Profit &amp; Bankroll (u)</button>
             <button type="button" id="vb-tab-oos" onclick="setBankrollChartTab('oos')" class="px-2.5 py-1.5 rounded-md text-[#AAA3B5] hover:text-[#F5F3F8] transition">ROI % vs. OOS (+17.25%)</button>
           </div>
         </div>
@@ -443,26 +447,25 @@
 
       <div id="vb-chart-series-bar" class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
         <div class="inline-flex flex-wrap items-center gap-1.5">
-          <button type="button" id="vb-ser-both" onclick="setBankrollChartSeries('both')" class="px-2.5 py-1 rounded-md font-mono font-bold bg-[#211735] border border-[#8B5CF6]/70 text-[#F5F3F8] transition">Both Curves</button>
+          <button type="button" id="vb-ser-uni" onclick="setBankrollChartSeries('unified')" class="px-2.5 py-1 rounded-md font-mono font-bold bg-[#211735] border border-[#8B5CF6]/70 text-[#F5F3F8] transition">Unified (All Bets)</button>
           <button type="button" id="vb-ser-main" onclick="setBankrollChartSeries('main')" class="px-2.5 py-1 rounded-md font-mono font-semibold bg-[#171321] border border-[#332941] text-[#AAA3B5] hover:text-emerald-300 transition">Main Singles</button>
-          <button type="button" id="vb-ser-uni" onclick="setBankrollChartSeries('unified')" class="px-2.5 py-1 rounded-md font-mono font-semibold bg-[#171321] border border-[#332941] text-[#AAA3B5] hover:text-[#C4B5FD] transition">Unified (+Red Tab)</button>
+          <button type="button" id="vb-ser-both" onclick="setBankrollChartSeries('both')" class="px-2.5 py-1 rounded-md font-mono font-semibold bg-[#171321] border border-[#332941] text-[#AAA3B5] hover:text-[#C4B5FD] transition">Compare Both</button>
         </div>
-        <div class="flex flex-wrap items-center gap-3 text-[10px] font-mono text-[#AAA3B5]">
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-emerald-400 inline-block"></span>Main Curve</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-0.5 bg-[#A78BFA] inline-block"></span>Unified Curve</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-sm bg-emerald-500/35 border border-emerald-400/50 inline-block"></span>Card ROI % Bars</span>
+        <div id="vb-chart-legend" class="flex flex-wrap items-center gap-3 text-[10px] font-mono text-[#AAA3B5]">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span>Total Profit / Bankroll</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/30 border border-emerald-400/60 inline-block"></span>Single-Card Profit (+u)</span>
         </div>
       </div>
 
       <div class="w-full rounded-lg bg-[#0B0814] border border-[#2A2138] p-2 sm:p-3 overflow-hidden">
-        <svg id="vb-bankroll-svg" viewBox="0 0 680 265" class="w-full h-auto block select-none" role="img" aria-label="Interactive Bankroll Curve and Per-Card ROI Chart"></svg>
+        <svg id="vb-bankroll-svg" viewBox="0 0 680 275" class="w-full h-auto block select-none" role="img" aria-label="Interactive Profit and Bankroll Growth Chart"></svg>
       </div>
 
       <!-- Tap/Click Card Inspector Readout (Synced Live with Unit Size) -->
       <div id="vb-chart-detail" class="bg-[#171321] border border-[#332941] rounded-lg p-3 grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs"></div>
 
       <div class="text-[11px] text-[#AAA3B5] leading-relaxed flex flex-wrap items-center justify-between gap-2">
-        <span><strong class="text-[#F5F3F8]">Risk-Cap Transparency:</strong> UFC Doha (35.00u risked, +101.0% ROI) ran under initial launch sizing. Starting with UFC Riyadh (18.31u Unified) and UFC 335 (8.60u Unified), Engine v5.1 enforces permanent caps (3.00u standard, 5.00u Rocket, 1.50u coin-flip), so per-card ROI % bars keep every event on the same apples-to-apples scale.</span>
+        <span><strong class="text-[#F5F3F8]">Risk-Cap Transparency:</strong> UFC Doha (35.00u risked) ran under initial launch sizing. Starting with UFC Riyadh (18.31u Unified) and UFC 335 (8.60u Unified), Engine v5.1 enforces permanent caps (3.00u standard, 5.00u Rocket, 1.50u coin-flip). Tap any card bar or point to inspect exact units risked, P&amp;L, and ROI %.</span>
       </div>
     </div>
 
@@ -646,6 +649,9 @@
     </div>
   </section>
 
+  <div class="bg-[#171321]/90 border border-[#332941] rounded-lg px-4 py-2.5 text-[11px] text-[#AAA3B5] leading-relaxed">
+    <strong class="text-[#F5F3F8]">How to read this table:</strong> <strong class="text-emerald-300">WIN</strong> / <strong class="text-rose-300">LOSS</strong> grades who the model picked to win the fight. <strong class="text-[#F5F3F8]">Bet Result</strong> tracks actual money wagered. When Vegas overprices a favorite, we skip the favorite and bet the mispriced <strong class="text-emerald-300">Value Dog</strong> on the other side whenever the math gives us an edge.
+  </div>
   <!-- Event #4: UFC 335 -->
   <section id="event-section-ufc335" class="bg-[#171321] border border-emerald-500/40 rounded-lg overflow-hidden shadow-lg">
     <div class="p-5 border-b border-[#332941] flex flex-wrap items-center justify-between gap-3">
@@ -666,10 +672,10 @@
       <table class="w-full text-left border-collapse">
         <thead>
           <tr class="bg-[#100D19] text-[11px] text-[#AAA3B5] font-semibold border-b border-[#332941]">
-            <th class="py-2.5 px-3">Tier</th><th class="py-2.5 px-3">Matchup</th><th class="py-2.5 px-3">Model Pick</th><th class="py-2.5 px-3">Official Result</th><th class="py-2.5 px-3">Grade &amp; P&amp;L</th>
+            <th class="py-2.5 px-3">Tier</th><th class="py-2.5 px-3">Matchup</th><th class="py-2.5 px-3">Model Pick</th><th class="py-2.5 px-3">Official Result</th><th class="py-2.5 px-3">Pick &amp; Bet Result</th>
           </tr>
         </thead>
-        <tbody><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Charles Oliveira vs. Diego Lopes</td><td class="py-2.5 px-3 text-[#A78BFA]">Diego Lopes (59.3%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Diego Lopes - KO R1 (0:58)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-emerald-400 font-bold mt-0.5">+1.78u Rocket (5.00u)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Alex Pereira vs. Sergei Pavlovich</td><td class="py-2.5 px-3 text-[#A78BFA]">Sergei Pavlovich (62.2%) <span class="text-[#AAA3B5]">(KO/TKO)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Alex Pereira - KO R2 (2:28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Brandon Moreno vs. Charles Johnson</td><td class="py-2.5 px-3 text-[#A78BFA]">Brandon Moreno (60.2%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Brandon Moreno - U-DEC (29-28 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">King Green vs. Jared Gordon</td><td class="py-2.5 px-3 text-[#A78BFA]">King Green (56.6%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Jared Gordon - U-DEC (29-27 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS (Red Dog +200 HIT · +0.70u)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Damian Pinas vs. Christopher Ewert</td><td class="py-2.5 px-3 text-[#A78BFA]">Damian Pinas (73.8%) <span class="text-[#AAA3B5]">(KO/TKO)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Damian Pinas - TKO R1 (2:31)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Kyler Phillips vs. Ethyn Ewing</td><td class="py-2.5 px-3 text-[#A78BFA]">Ethyn Ewing (64.1%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Ethyn Ewing - U-DEC (29-28, 29-28, 30-27)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Chase Hooper vs. Chris Padilla</td><td class="py-2.5 px-3 text-[#A78BFA]">Chris Padilla (58.9%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">No Contest - Accidental Low Blow R2 (1:28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border-amber-500/30 border font-bold text-[10px]">NC</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PUSH (0.00u)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Chris Gutierrez vs. Cody Haddon</td><td class="py-2.5 px-3 text-[#A78BFA]">Cody Haddon (69.3%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Cody Haddon - SUB R2 (1:36)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Quentin Pasley vs. Junior Tafa</td><td class="py-2.5 px-3 text-[#A78BFA]">Quentin Pasley (71.2%) <span class="text-[#AAA3B5]">(KO/TKO)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Junior Tafa - TKO R1 (3:54)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Early Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Jacqueline Cavalcanti vs. Michelle Montague</td><td class="py-2.5 px-3 text-[#A78BFA]">Michelle Montague (57.2%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Michelle Montague - Tech SUB (Kimura) R2 (2:20)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row opacity-65 ufc335-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Early Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Malcolm Wellmaker vs. John Yannis</td><td class="py-2.5 px-3 text-[#A78BFA]">John Yannis (51.4%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">John Yannis - S-DEC (29-28, 28-29, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-emerald-400 font-bold mt-0.5">+1.98u (1.50u ML)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Early Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Angela Hill vs. Shanelle Dyer</td><td class="py-2.5 px-3 text-[#A78BFA]">Shanelle Dyer (69.1%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Angela Hill - U-DEC (29-28 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Early Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Roque Conceicao vs. Nilson Rojas</td><td class="py-2.5 px-3 text-[#A78BFA]">Roque Conceicao (64.7%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Roque Conceicao - U-DEC (30-27, 29-27, 29-27)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr></tbody>
+        <tbody><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Charles Oliveira vs. Diego Lopes</td><td class="py-2.5 px-3 text-[#A78BFA]">Diego Lopes (59.3%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Diego Lopes - KO R1 (0:58)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-emerald-400 font-bold mt-0.5">Bet Won: +1.78u (Rocket)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Alex Pereira vs. Sergei Pavlovich</td><td class="py-2.5 px-3 text-[#A78BFA]">Sergei Pavlovich (62.2%) <span class="text-[#AAA3B5]">(KO/TKO)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Alex Pereira - KO R2 (2:28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Brandon Moreno vs. Charles Johnson</td><td class="py-2.5 px-3 text-[#A78BFA]">Brandon Moreno (60.2%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Brandon Moreno - U-DEC (29-28 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">King Green vs. Jared Gordon</td><td class="py-2.5 px-3 text-[#A78BFA]">King Green (56.6%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Jared Gordon - U-DEC (29-27 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><span class="text-[10px] text-[#8F87A0] ml-1">Model Winner</span><div class="text-[10px] font-mono text-emerald-400 font-bold mt-0.5">+0.70u · Gordon (+200 Value Dog)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Damian Pinas vs. Christopher Ewert</td><td class="py-2.5 px-3 text-[#A78BFA]">Damian Pinas (73.8%) <span class="text-[#AAA3B5]">(KO/TKO)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Damian Pinas - TKO R1 (2:31)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Kyler Phillips vs. Ethyn Ewing</td><td class="py-2.5 px-3 text-[#A78BFA]">Ethyn Ewing (64.1%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Ethyn Ewing - U-DEC (29-28, 29-28, 30-27)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Chase Hooper vs. Chris Padilla</td><td class="py-2.5 px-3 text-[#A78BFA]">Chris Padilla (58.9%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">No Contest - Accidental Low Blow R2 (1:28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border-amber-500/30 border font-bold text-[10px]">NC</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">Refunded (0.00u)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Chris Gutierrez vs. Cody Haddon</td><td class="py-2.5 px-3 text-[#A78BFA]">Cody Haddon (69.3%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Cody Haddon - SUB R2 (1:36)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Quentin Pasley vs. Junior Tafa</td><td class="py-2.5 px-3 text-[#A78BFA]">Quentin Pasley (71.2%) <span class="text-[#AAA3B5]">(KO/TKO)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Junior Tafa - TKO R1 (3:54)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Early Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Jacqueline Cavalcanti vs. Michelle Montague</td><td class="py-2.5 px-3 text-[#A78BFA]">Michelle Montague (57.2%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Michelle Montague - Tech SUB (Kimura) R2 (2:20)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row opacity-65 ufc335-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Early Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Malcolm Wellmaker vs. John Yannis</td><td class="py-2.5 px-3 text-[#A78BFA]">John Yannis (51.4%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">John Yannis - S-DEC (29-28, 28-29, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-emerald-400 font-bold mt-0.5">Bet Won: +1.98u (ML)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Early Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Angela Hill vs. Shanelle Dyer</td><td class="py-2.5 px-3 text-[#A78BFA]">Shanelle Dyer (69.1%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Angela Hill - U-DEC (29-28 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 ufc335-row ufc335-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Early Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Roque Conceicao vs. Nilson Rojas</td><td class="py-2.5 px-3 text-[#A78BFA]">Roque Conceicao (64.7%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Roque Conceicao - U-DEC (30-27, 29-27, 29-27)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr></tbody>
       </table>
     </div>
   </section>
@@ -691,10 +697,10 @@
       <table class="w-full text-left border-collapse">
         <thead>
           <tr class="bg-[#100D19] text-[11px] text-[#AAA3B5] font-semibold border-b border-[#332941]">
-            <th class="py-2.5 px-3">Tier</th><th class="py-2.5 px-3">Matchup</th><th class="py-2.5 px-3">Model Pick</th><th class="py-2.5 px-3">Official Result</th><th class="py-2.5 px-3">Grade &amp; P&amp;L</th>
+            <th class="py-2.5 px-3">Tier</th><th class="py-2.5 px-3">Matchup</th><th class="py-2.5 px-3">Model Pick</th><th class="py-2.5 px-3">Official Result</th><th class="py-2.5 px-3">Pick &amp; Bet Result</th>
           </tr>
         </thead>
-        <tbody><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row opacity-65 riyadh-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Israel Adesanya vs. Roman Kopylov</td><td class="py-2.5 px-3 text-[#A78BFA]">Roman Kopylov (54.4%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Roman Kopylov - U-DEC (49-46, 48-47, 48-47)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS (8.00 Dec +EV)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Ian Machado Garry vs. Yaroslav Amosov</td><td class="py-2.5 px-3 text-[#A78BFA]">Ian Machado Garry (57.6%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Ian Machado Garry - TKO R4 (3:48)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Islam Dulatov vs. Levan Chokheli</td><td class="py-2.5 px-3 text-[#A78BFA]">Islam Dulatov (60.8%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Levan Chokheli - S-DEC (28-29, 30-27, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS (Red Dog +172 HIT)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Akbar Abdullaev vs. Mairon Santos</td><td class="py-2.5 px-3 text-[#A78BFA]">Akbar Abdullaev (63.8%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Mairon Santos - KO R2 (0:44)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">AVOID (Red Dog +240 HIT)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Magomed Tuchalov vs. Ion Cutelaba</td><td class="py-2.5 px-3 text-[#A78BFA]">Magomed Tuchalov (60.3%) <span class="text-[#AAA3B5]">(KO/TKO)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Magomed Tuchalov - S-DEC (29-28, 28-29, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Luke Riley vs. Gabriel Santos</td><td class="py-2.5 px-3 text-[#A78BFA]">Luke Riley (62.4%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Luke Riley - U-DEC (29-28 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-emerald-400 font-bold mt-0.5">+6.45u Rocket Sweep</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Jafel Filho vs. Bruno Silva</td><td class="py-2.5 px-3 text-[#A78BFA]">Jafel Filho (61.5%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Jafel Filho - SUB R1 (3:23)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-emerald-400 font-bold mt-0.5">+2.20u (2.86u ML)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row opacity-65 riyadh-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Ivan Gnizditskiy vs. Uran Satybaldiev</td><td class="py-2.5 px-3 text-[#A78BFA]">Ivan Gnizditskiy (51.0%) <span class="text-[#AAA3B5]">(KO/TKO)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Uran Satybaldiev - TKO R2 (4:03)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row opacity-65 riyadh-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Marco Tulio vs. JunYong Park</td><td class="py-2.5 px-3 text-[#A78BFA]">Marco Tulio (54.5%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">JunYong Park - S-DEC (29-28, 28-29, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS (Red Dog +146 HIT)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Pavel Andrusca vs. Mahammadali Osmanli</td><td class="py-2.5 px-3 text-[#A78BFA]">Pavel Andrusca (56.6%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Pavel Andrusca - S-DEC (29-28, 28-29, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row opacity-65 riyadh-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Matthieu Duclos vs. Modestino Rodrigues</td><td class="py-2.5 px-3 text-[#A78BFA]">Modestino Rodrigues (53.2%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Matthieu Duclos - U-DEC (29-28 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-rose-400 font-bold mt-0.5">-3.00u (3.00u ML)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row opacity-65 riyadh-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Abdul Hussein vs. Hecher Sosa</td><td class="py-2.5 px-3 text-[#A78BFA]">Hecher Sosa (52.9%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Abdul Hussein - U-DEC (29-28 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-rose-400 font-bold mt-0.5">-3.00u (3.00u ML)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row opacity-65 riyadh-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Mateusz Rebecki vs. Elves Brener</td><td class="py-2.5 px-3 text-[#A78BFA]">Mateusz Rebecki (54.3%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Elves Brener - TKO R2 (4:01)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Anvarbek Daniyalbekov vs. Robert Bryczek</td><td class="py-2.5 px-3 text-[#A78BFA]">Anvarbek Daniyalbekov (65.6%) <span class="text-[#AAA3B5]">(KO/TKO)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Anvarbek Daniyalbekov - U-DEC (30-27, 30-27, 30-26)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">PASS (3.40 Dec +EV)</div></td></tr></tbody>
+        <tbody><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row opacity-65 riyadh-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Israel Adesanya vs. Roman Kopylov</td><td class="py-2.5 px-3 text-[#A78BFA]">Roman Kopylov (54.4%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Roman Kopylov - U-DEC (49-46, 48-47, 48-47)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Ian Machado Garry vs. Yaroslav Amosov</td><td class="py-2.5 px-3 text-[#A78BFA]">Ian Machado Garry (57.6%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Ian Machado Garry - TKO R4 (3:48)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Islam Dulatov vs. Levan Chokheli</td><td class="py-2.5 px-3 text-[#A78BFA]">Islam Dulatov (60.8%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Levan Chokheli - S-DEC (28-29, 30-27, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><span class="text-[10px] text-[#8F87A0] ml-1">Model Winner</span><div class="text-[10px] font-mono text-emerald-400 font-bold mt-0.5">Chokheli (+172 Value Dog)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Akbar Abdullaev vs. Mairon Santos</td><td class="py-2.5 px-3 text-[#A78BFA]">Akbar Abdullaev (63.8%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Mairon Santos - KO R2 (0:44)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><span class="text-[10px] text-[#8F87A0] ml-1">Model Winner</span><div class="text-[10px] font-mono text-emerald-400 font-bold mt-0.5">Santos (+240 Value Dog)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Magomed Tuchalov vs. Ion Cutelaba</td><td class="py-2.5 px-3 text-[#A78BFA]">Magomed Tuchalov (60.3%) <span class="text-[#AAA3B5]">(KO/TKO)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Magomed Tuchalov - S-DEC (29-28, 28-29, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Luke Riley vs. Gabriel Santos</td><td class="py-2.5 px-3 text-[#A78BFA]">Luke Riley (62.4%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Luke Riley - U-DEC (29-28 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-emerald-400 font-bold mt-0.5">Bet Won: +6.45u (Rocket)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Jafel Filho vs. Bruno Silva</td><td class="py-2.5 px-3 text-[#A78BFA]">Jafel Filho (61.5%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Jafel Filho - SUB R1 (3:23)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-emerald-400 font-bold mt-0.5">Bet Won: +2.20u (ML)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row opacity-65 riyadh-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Ivan Gnizditskiy vs. Uran Satybaldiev</td><td class="py-2.5 px-3 text-[#A78BFA]">Ivan Gnizditskiy (51.0%) <span class="text-[#AAA3B5]">(KO/TKO)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Uran Satybaldiev - TKO R2 (4:03)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row opacity-65 riyadh-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Marco Tulio vs. JunYong Park</td><td class="py-2.5 px-3 text-[#A78BFA]">Marco Tulio (54.5%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">JunYong Park - S-DEC (29-28, 28-29, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><span class="text-[10px] text-[#8F87A0] ml-1">Model Winner</span><div class="text-[10px] font-mono text-emerald-400 font-bold mt-0.5">Park (+146 Value Dog)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Pavel Andrusca vs. Mahammadali Osmanli</td><td class="py-2.5 px-3 text-[#A78BFA]">Pavel Andrusca (56.6%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Pavel Andrusca - S-DEC (29-28, 28-29, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><span class="text-[10px] text-emerald-300/90 ml-1">Method Hit</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row opacity-65 riyadh-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Matthieu Duclos vs. Modestino Rodrigues</td><td class="py-2.5 px-3 text-[#A78BFA]">Modestino Rodrigues (53.2%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Matthieu Duclos - U-DEC (29-28 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-rose-400 font-bold mt-0.5">Bet Lost: -3.00u (ML)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row opacity-65 riyadh-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Abdul Hussein vs. Hecher Sosa</td><td class="py-2.5 px-3 text-[#A78BFA]">Hecher Sosa (52.9%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Abdul Hussein - U-DEC (29-28 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-rose-400 font-bold mt-0.5">Bet Lost: -3.00u (ML)</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row opacity-65 riyadh-coinflip"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Mateusz Rebecki vs. Elves Brener</td><td class="py-2.5 px-3 text-[#A78BFA]">Mateusz Rebecki (54.3%) <span class="text-[#AAA3B5]">(Decision)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-[#211735] text-[#AAA3B5] border border-[#332941] font-mono text-[9px]">Coin-Flip · Excl. R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Elves Brener - TKO R2 (4:01)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border-rose-500/30 border font-bold text-[10px]">LOSS</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55 riyadh-row riyadh-conf"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Anvarbek Daniyalbekov vs. Robert Bryczek</td><td class="py-2.5 px-3 text-[#A78BFA]">Anvarbek Daniyalbekov (65.6%) <span class="text-[#AAA3B5]">(KO/TKO)</span><span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[9px] font-bold">56%+ R100</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Anvarbek Daniyalbekov - U-DEC (30-27, 30-27, 30-26)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border-emerald-500/30 border font-bold text-[10px]">WIN</span><div class="text-[10px] font-mono text-[#AAA3B5] mt-0.5">No Bet</div></td></tr></tbody>
       </table>
     </div>
   </section>
@@ -713,7 +719,7 @@
       <table class="w-full text-left border-collapse">
         <thead>
           <tr class="bg-[#100D19] text-[11px] text-[#AAA3B5] font-semibold border-b border-[#332941]">
-            <th class="py-2.5 px-3">Tier</th><th class="py-2.5 px-3">Matchup</th><th class="py-2.5 px-3">Model Pick</th><th class="py-2.5 px-3">Official Result</th><th class="py-2.5 px-3">Grade</th>
+            <th class="py-2.5 px-3">Tier</th><th class="py-2.5 px-3">Matchup</th><th class="py-2.5 px-3">Model Pick</th><th class="py-2.5 px-3">Official Result</th><th class="py-2.5 px-3">Pick Result</th>
           </tr>
         </thead>
         <tbody><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Jiří Procházka vs. Navajo Stirling</td><td class="py-2.5 px-3 text-[#A78BFA]">Navajo Stirling (63.1%) <span class="text-[#AAA3B5]">(KO/TKO R2)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Navajo Stirling · KO R2 (4:58)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Exact Round &amp; Method</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Aljamain Sterling vs. Kevin Vallejos</td><td class="py-2.5 px-3 text-[#A78BFA]">Kevin Vallejos (55.9%) <span class="text-[#AAA3B5]">(Decision)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Kevin Vallejos · U-DEC (30-27, 30-27, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Exact Method</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Dan Hooker vs. Brian Ortega</td><td class="py-2.5 px-3 text-[#A78BFA]">Dan Hooker (65.5%) <span class="text-[#AAA3B5]">(ITD (v3: Dec))</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Dan Hooker · U-DEC (30-27 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Winner Hit (v3 Method)</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Kyoji Horiguchi vs. Asu Almabayev</td><td class="py-2.5 px-3 text-[#A78BFA]">Kyoji Horiguchi (61.6%) <span class="text-[#AAA3B5]">(Decision)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Kyoji Horiguchi · U-DEC (30-27, 30-27, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Exact Method</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Ikram Aliskerov vs. Jared Cannonier</td><td class="py-2.5 px-3 text-[#A78BFA]">Ikram Aliskerov (77.0%) <span class="text-[#AAA3B5]">(ITD)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Ikram Aliskerov · U-DEC (30-27 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Winner Hit</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Aleksandre Topuria vs. Santiago Luna</td><td class="py-2.5 px-3 text-[#A78BFA]">Aleksandre Topuria (69.1%) <span class="text-[#AAA3B5]">(Decision (Passed ML))</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Santiago Luna · S-DEC (30-27, 29-28, 28-29)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold text-[10px]">LOSS</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Upset (ML Passed)</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Shamil Gaziev vs. Tallison Teixeira</td><td class="py-2.5 px-3 text-[#A78BFA]">Tallison Teixeira (55.1% Pure) <span class="text-[#AAA3B5]">(KO/TKO)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Tallison Teixeira · U-DEC (30-27, 29-28, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Winner Hit</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Alessandro Costa vs. Amir Albazi</td><td class="py-2.5 px-3 text-[#A78BFA]">Alessandro Costa (50.8%) <span class="text-[#AAA3B5]">(Decision)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Amir Albazi · SUB R3 (4:34)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold text-[10px]">LOSS</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Coin-Flip Miss</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Jake Matthews vs. Tahir Abdullayev</td><td class="py-2.5 px-3 text-[#A78BFA]">Jake Matthews (72.5%) <span class="text-[#AAA3B5]">(Decision (Passed ML))</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Tahir Abdullayev · U-DEC (30-27, 30-27, 29-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold text-[10px]">LOSS</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Weight-Miss Upset (ML Passed)</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Dom Mar Fan vs. Nikolas Motta</td><td class="py-2.5 px-3 text-[#A78BFA]">Dom Mar Fan (63.9%) <span class="text-[#AAA3B5]">(Dec / KO)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Dom Mar Fan · U-DEC (30-26, 30-26, 29-27)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Exact Method</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Diyar Nurgozhay vs. Alik Lorenz</td><td class="py-2.5 px-3 text-[#A78BFA]">Diyar Nurgozhay (72.5%) <span class="text-[#AAA3B5]">(KO/TKO)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Diyar Nurgozhay · TKO R2 (0:24)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Exact Method</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">John Mitchell vs. Shoaib Yousaf</td><td class="py-2.5 px-3 text-[#A78BFA]">John Mitchell (58.2%) <span class="text-[#AAA3B5]">(Dec / KO)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">John Mitchell · KO R1 (3:50)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Exact Method</span></td></tr></tbody>
@@ -735,7 +741,7 @@
       <table class="w-full text-left border-collapse">
         <thead>
           <tr class="bg-[#100D19] text-[11px] text-[#AAA3B5] font-semibold border-b border-[#332941]">
-            <th class="py-2.5 px-3">Tier</th><th class="py-2.5 px-3">Matchup</th><th class="py-2.5 px-3">Model Pick</th><th class="py-2.5 px-3">Official Result</th><th class="py-2.5 px-3">Grade</th>
+            <th class="py-2.5 px-3">Tier</th><th class="py-2.5 px-3">Matchup</th><th class="py-2.5 px-3">Model Pick</th><th class="py-2.5 px-3">Official Result</th><th class="py-2.5 px-3">Pick Result</th>
           </tr>
         </thead>
         <tbody><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Ciryl Gane vs. Josh Hokit</td><td class="py-2.5 px-3 text-[#A78BFA]">Ciryl Gane (70%) <span class="text-[#AAA3B5]">(Decision)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Ciryl Gane · U-DEC (48-47 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Method Hit</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Kayla Harrison vs. Amanda Nunes</td><td class="py-2.5 px-3 text-[#A78BFA]">Kayla Harrison (60%) <span class="text-[#AAA3B5]">(Dec / Sub)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Kayla Harrison · SUB R4 (1:29)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Top-2 Method</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Caio Borralho vs. Yousri Belgaroui</td><td class="py-2.5 px-3 text-[#A78BFA]">Caio Borralho (60%) <span class="text-[#AAA3B5]">(Decision)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Caio Borralho · U-DEC (30-27 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Method Hit</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Uroš Medić vs. Kevin Holland</td><td class="py-2.5 px-3 text-[#A78BFA]">Uroš Medić (60.0%) <span class="text-[#AAA3B5]">(KO/TKO)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Majority Draw (29-27, 28-28, 28-28)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-[#211735] border border-[#332941] text-[#AAA3B5] font-bold text-[10px]">DRAW</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Push</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Main Card</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Bilal Hasan vs. Luis Gurule</td><td class="py-2.5 px-3 text-[#A78BFA]">Bilal Hasan (80%) <span class="text-[#AAA3B5]">(KO/TKO)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Luis Gurule · S-DEC (29-28 x2)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold text-[10px]">LOSS</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Upset</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Stephen Thompson vs. Charles Radtke</td><td class="py-2.5 px-3 text-[#A78BFA]">Stephen Thompson (60%) <span class="text-[#AAA3B5]">(Decision)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Stephen Thompson · TKO R3 (2:54)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Winner Hit</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Drew Dober vs. Chris Duncan</td><td class="py-2.5 px-3 text-[#A78BFA]">Chris Duncan (60%) <span class="text-[#AAA3B5]">(Sub / Dec)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Chris Duncan · U-DEC (30-27 x2)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Top-2 Method</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Jim Miller vs. Terrance McKinney</td><td class="py-2.5 px-3 text-[#A78BFA]">Terrance McKinney (60%) <span class="text-[#AAA3B5]">(KO/TKO R1)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Terrance McKinney · KO R1 (1:53)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Exact Round</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Donte Johnson vs. César Almeida</td><td class="py-2.5 px-3 text-[#A78BFA]">Donte Johnson (70%) <span class="text-[#AAA3B5]">(KO/TKO)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">César Almeida · TKO R1 (3:20)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold text-[10px]">LOSS</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Upset</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Early Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Jared Gordon vs. Melquizael Costa</td><td class="py-2.5 px-3 text-[#A78BFA]">Melquizael Costa (80%) <span class="text-[#AAA3B5]">(KO / Dec)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Melquizael Costa · U-DEC (29-28 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Top-2 Method</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Early Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Macy Chiasson vs. Beatriz Mesquita</td><td class="py-2.5 px-3 text-[#A78BFA]">Beatriz Mesquita (70%) <span class="text-[#AAA3B5]">(Sub R1)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Beatriz Mesquita · SUB R1 (3:23)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Exact Round</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Early Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Alateng Heili vs. Juan Díaz</td><td class="py-2.5 px-3 text-[#A78BFA]">Juan Díaz (70%) <span class="text-[#AAA3B5]">(Decision)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Juan Díaz · U-DEC (30-27 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[10px]">WIN</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Method Hit</span></td></tr><tr class="border-b border-[#332941]/70 text-xs hover:bg-[#211735]/55"><td class="py-2.5 px-3 text-[#AAA3B5]">Early Prelims</td><td class="py-2.5 px-3 font-semibold text-[#F5F3F8]">Evan Elder vs. Samuel Sanches</td><td class="py-2.5 px-3 text-[#A78BFA]">Samuel Sanches (60%) <span class="text-[#AAA3B5]">(KO / Dec)</span></td><td class="py-2.5 px-3 text-[#F5F3F8]">Evan Elder · U-DEC (30-26 x3)</td><td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold text-[10px]">LOSS</span> <span class="text-[11px] text-[#AAA3B5] ml-1">Upset</span></td></tr></tbody>
@@ -1358,7 +1364,7 @@ if (document.readyState === "loading") {
 
   window.BANKROLL_HISTORY = {"start_u": 100.0, "oos_roi_pct": 17.25, "oos_odds_matched_n": 580, "oos_period": "Jan 2025 - Aug 2026", "events": [{"event_num": 1, "slug": "ufc334", "short_name": "UFC 334", "title": "UFC 334: Gane vs. Hokit", "date_iso": "2026-11-14", "date_display": "Nov 14, 2026", "staking_regime": "Accuracy Baseline (0u)", "all_record": "9-3-1", "conf_record": "9-3-1", "main_risked_u": 0.0, "main_profit_u": 0.0, "main_roi_pct": 0.0, "red_risked_u": 0.0, "red_profit_u": 0.0, "uni_risked_u": 0.0, "uni_profit_u": 0.0, "uni_roi_pct": 0.0, "cum_main_bankroll_u": 100.0, "cum_uni_bankroll_u": 100.0, "cum_main_roi_pct": 0.0, "cum_uni_roi_pct": 0.0, "wagered": false}, {"event_num": 2, "slug": "doha", "short_name": "UFC Doha", "title": "UFC Fight Night Doha: Procházka vs. Stirling", "date_iso": "2026-11-21", "date_display": "Nov 21, 2026", "staking_regime": "Pre-Cap Launch Sizing", "all_record": "9-3", "conf_record": "7-2", "main_risked_u": 35.0, "main_profit_u": 35.35, "main_roi_pct": 101.0, "red_risked_u": 0.0, "red_profit_u": 0.0, "uni_risked_u": 35.0, "uni_profit_u": 35.35, "uni_roi_pct": 101.0, "cum_main_bankroll_u": 135.35, "cum_uni_bankroll_u": 135.35, "cum_main_roi_pct": 101.0, "cum_uni_roi_pct": 101.0, "wagered": true}, {"event_num": 3, "slug": "riyadh", "short_name": "UFC Riyadh", "title": "UFC Fight Night Riyadh: Adesanya vs. Kopylov", "date_iso": "2026-12-05", "date_display": "Dec 5, 2026", "staking_regime": "Engine v5.1 Risk Caps", "all_record": "7-7", "conf_record": "6-2", "main_risked_u": 13.86, "main_profit_u": 2.65, "main_roi_pct": 19.1, "red_risked_u": 4.45, "red_profit_u": 1.39, "uni_risked_u": 18.31, "uni_profit_u": 4.04, "uni_roi_pct": 22.1, "cum_main_bankroll_u": 138.0, "cum_uni_bankroll_u": 139.39, "cum_main_roi_pct": 77.8, "cum_uni_roi_pct": 73.9, "wagered": true}, {"event_num": 4, "slug": "ufc335", "short_name": "UFC 335", "title": "UFC 335: Oliveira vs. Lopes", "date_iso": "2026-12-12", "date_display": "Dec 12, 2026", "staking_regime": "Engine v5.1 Risk Caps", "all_record": "8-4-1", "conf_record": "7-4-1", "main_risked_u": 6.5, "main_profit_u": 3.76, "main_roi_pct": 57.8, "red_risked_u": 2.1, "red_profit_u": 3.65, "uni_risked_u": 8.6, "uni_profit_u": 7.41, "uni_roi_pct": 86.2, "cum_main_bankroll_u": 141.76, "cum_uni_bankroll_u": 146.8, "cum_main_roi_pct": 75.4, "cum_uni_roi_pct": 75.6, "wagered": true}]};
   let VB_CHART_TAB = "curve";
-  let VB_CHART_SERIES = "both";
+  let VB_CHART_SERIES = "unified";
   let VB_SELECTED_IDX = -1;
   let VB_LAST_UNIT_USD = 10;
 
@@ -1428,16 +1434,26 @@ if (document.readyState === "loading") {
     VB_CHART_TAB = tab;
     const tCurve = document.getElementById("vb-tab-curve");
     const tOos = document.getElementById("vb-tab-oos");
-    const sBar = document.getElementById("vb-chart-series-bar");
+    const titleEl = document.getElementById("vb-chart-title");
+    const subEl = document.getElementById("vb-chart-sub");
     if (tCurve) tCurve.className = tab === "curve" ? "px-2.5 py-1.5 rounded-md bg-[#7041B8] text-[#F5F3F8] transition" : "px-2.5 py-1.5 rounded-md text-[#AAA3B5] hover:text-[#F5F3F8] transition";
     if (tOos) tOos.className = tab === "oos" ? "px-2.5 py-1.5 rounded-md bg-[#7041B8] text-[#F5F3F8] transition" : "px-2.5 py-1.5 rounded-md text-[#AAA3B5] hover:text-[#F5F3F8] transition";
-    if (sBar) sBar.classList.toggle("hidden", tab !== "curve");
+    if (titleEl) {
+      titleEl.textContent = tab === "curve"
+        ? "Profit & Bankroll Growth (100.00u Start)"
+        : "Long-Term Cumulative ROI % vs. Single-Card ROI %";
+    }
+    if (subEl) {
+      subEl.textContent = tab === "curve"
+        ? "Bars show single-card profit (+u) and the curve tracks cumulative profit & bankroll growth on the exact same unit scale. UFC 334 (9-3-1) was accuracy-only (0u risked)."
+        : "One shared ROI % axis: bars show each card's standalone ROI %, the line tracks running cumulative ROI %, and dashed amber is the +17.25% OOS benchmark.";
+    }
     window.renderBankrollChart(VB_LAST_UNIT_USD);
   };
 
   window.setBankrollChartSeries = function(ser) {
     VB_CHART_SERIES = ser;
-    const ids = { both: "vb-ser-both", main: "vb-ser-main", unified: "vb-ser-uni" };
+    const ids = { unified: "vb-ser-uni", main: "vb-ser-main", both: "vb-ser-both" };
     Object.keys(ids).forEach((k) => {
       const el = document.getElementById(ids[k]);
       if (!el) return;
@@ -1456,6 +1472,7 @@ if (document.readyState === "loading") {
   window.renderBankrollChart = function(unitUsd) {
     const svg = document.getElementById("vb-bankroll-svg");
     const detail = document.getElementById("vb-chart-detail");
+    const legend = document.getElementById("vb-chart-legend");
     const bh = window.BANKROLL_HISTORY;
     if (!svg || !bh || !Array.isArray(bh.events)) return;
 
@@ -1469,18 +1486,18 @@ if (document.readyState === "loading") {
     }
 
     const W = 680;
-    const H = 265;
-    const padL = 54;
-    const padR = 50;
-    const padT = 26;
-    const padB = 42;
+    const H = 275;
+    const padL = 62;
+    const padR = 54;
+    const padT = 28;
+    const padB = 46;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const baseY = padT + plotH;
 
     let out = '<defs>' +
       '<linearGradient id="vbMainGrad" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>' +
+        '<stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>' +
         '<stop offset="100%" stop-color="#10B981" stop-opacity="0.01"/>' +
       '</linearGradient>' +
       '<linearGradient id="vbUniGrad" x1="0" y1="0" x2="0" y2="1">' +
@@ -1490,151 +1507,191 @@ if (document.readyState === "loading") {
     '</defs>';
 
     if (VB_CHART_TAB === "curve") {
-      // Build curve starting cleanly at Start (100.00u) -> each wagered card
-      const nodes = [{ short_name: "Start", date_display: "Baseline", cum_main_bankroll_u: bh.start_u, cum_uni_bankroll_u: bh.start_u, main_roi_pct: 0, uni_roi_pct: 0, is_start: true }].concat(wagered);
-      const vals = [bh.start_u];
-      wagered.forEach((e) => {
-        vals.push(e.cum_main_bankroll_u, e.cum_uni_bankroll_u);
+      // Single Unified Units (+u) Axis: Left = Profit (+u), Right = Exact Bankroll (100u + profit)
+      const nodes = [{
+        short_name: "Start",
+        date_display: "100.00u",
+        cum_main_profit_u: 0,
+        cum_uni_profit_u: 0,
+        main_profit_u: 0,
+        uni_profit_u: 0,
+        is_start: true
+      }].concat(wagered.map((e) => Object.assign({}, e, {
+        cum_main_profit_u: Number((e.cum_main_bankroll_u - bh.start_u).toFixed(2)),
+        cum_uni_profit_u: Number((e.cum_uni_bankroll_u - bh.start_u).toFixed(2))
+      })));
+
+      const allU = [0];
+      nodes.forEach((n) => {
+        allU.push(n.cum_main_profit_u, n.cum_uni_profit_u, n.main_profit_u, n.uni_profit_u);
       });
-      const minB = Math.floor(Math.min.apply(null, vals.concat([95])) / 5) * 5;
-      const maxB = Math.ceil((Math.max.apply(null, vals) + 6) / 10) * 10;
-      const spanB = Math.max(10, maxB - minB);
-
-      const roiVals = wagered.map((e) => Math.max(Math.abs(e.main_roi_pct), Math.abs(e.uni_roi_pct)));
-      const maxRoi = Math.max(110, Math.ceil((Math.max.apply(null, roiVals) + 10) / 20) * 20);
-
+      const minU = Math.min(0, Math.floor((Math.min.apply(null, allU) - 5) / 10) * 10);
+      const maxU = Math.max(50, Math.ceil((Math.max.apply(null, allU) + 8) / 10) * 10);
+      const spanU = Math.max(20, maxU - minU);
+      const yForU = (v) => baseY - ((v - minU) / spanU) * plotH;
+      const zeroY = yForU(0);
       const xFor = (i) => padL + (nodes.length === 1 ? plotW / 2 : (i / (nodes.length - 1)) * plotW);
-      const yForBank = (val) => baseY - ((val - minB) / spanB) * plotH;
-      const yForRoiBar = (roi) => Math.max(0, Math.min(1, Math.max(0, roi) / maxRoi)) * (plotH * 0.56);
 
-      // Horizontal gridlines (4 steps)
       for (let g = 0; g <= 4; g++) {
         const y = padT + (g / 4) * plotH;
-        const bTick = maxB - (g / 4) * spanB;
-        const rTick = Math.round(((4 - g) / 4) * maxRoi);
-        out += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#251C36" stroke-width="1"/>';
-        out += '<text x="' + (padL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="#8F87A0" font-family="ui-monospace, monospace" font-size="10">' + bTick.toFixed(0) + 'u</text>';
-        out += '<text x="' + (W - padR + 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="start" fill="#6F6882" font-family="ui-monospace, monospace" font-size="9">+' + rTick + '%</text>';
+        const profTick = maxU - (g / 4) * spanU;
+        const bankTick = bh.start_u + profTick;
+        const isZero = Math.abs(profTick) < 0.01;
+        out += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + (isZero ? "#3F3356" : "#241B35") + '" stroke-width="' + (isZero ? "1.5" : "1") + '"/>';
+        out += '<text x="' + (padL - 10) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10">' + (profTick > 0 ? "+" : "") + Math.round(profTick) + 'u</text>';
+        out += '<text x="' + (W - padR + 10) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="start" fill="#9A91AE" font-family="ui-monospace, monospace" font-size="9.5">' + Math.round(bankTick) + 'u</text>';
       }
 
-      // Axis titles
-      out += '<text x="' + padL + '" y="14" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">CUMULATIVE BANKROLL (u)</text>';
-      out += '<text x="' + (W - padR) + '" y="14" text-anchor="end" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">SINGLE-CARD ROI %</text>';
+      out += '<text x="' + padL + '" y="15" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">PROFIT (+u) · BARS = CARD · LINE = TOTAL</text>';
+      out += '<text x="' + (W - padR) + '" y="15" text-anchor="end" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">BANKROLL (u)</text>';
 
-      // Balanced Per-Card ROI % bars behind curve (no giant raw-unit towers)
-      const barW = Math.min(34, Math.max(18, Math.floor(plotW / Math.max(4, wagered.length * 3.4))));
+      // Single-Card Profit Bars aligned 1-to-1 to yForU
+      const barW = VB_CHART_SERIES === "both" ? Math.min(22, Math.max(12, Math.floor(plotW / Math.max(6, wagered.length * 4.5)))) : Math.min(36, Math.max(18, Math.floor(plotW / Math.max(4, wagered.length * 3.2))));
       wagered.forEach((ev, idx) => {
         const cx = xFor(idx + 1);
-        const roiUse = VB_CHART_SERIES === "main" ? ev.main_roi_pct : ev.uni_roi_pct;
-        const bhPx = yForRoiBar(roiUse);
-        const by = baseY - bhPx;
         const isSel = idx === VB_SELECTED_IDX;
-        const fillCol = roiUse >= 0
-          ? (isSel ? "rgba(16,185,129,0.42)" : "rgba(16,185,129,0.22)")
-          : (isSel ? "rgba(244,63,94,0.42)" : "rgba(244,63,94,0.22)");
-        const strokeCol = roiUse >= 0 ? (isSel ? "#34D399" : "rgba(52,211,153,0.45)") : "#FB7185";
-        out += '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW + '" height="' + Math.max(3, bhPx).toFixed(1) + '" rx="4" fill="' + fillCol + '" stroke="' + strokeCol + '" stroke-width="1" style="cursor:pointer" onclick="selectBankrollPoint(' + idx + ')"/>';
-        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY - Math.max(3, bhPx) - 5).toFixed(1) + '" text-anchor="middle" fill="' + (isSel ? "#6EE7B7" : "#86EFAC") + '" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">' + fmtSignedPct(roiUse) + '</text>';
+        if (VB_CHART_SERIES === "both") {
+          const mVal = ev.main_profit_u;
+          const uVal = ev.uni_profit_u;
+          const mTop = yForU(Math.max(0, mVal));
+          const mH = Math.abs(zeroY - yForU(mVal));
+          const uTop = yForU(Math.max(0, uVal));
+          const uH = Math.abs(zeroY - yForU(uVal));
+          out += '<rect x="' + (cx - barW - 2).toFixed(1) + '" y="' + mTop.toFixed(1) + '" width="' + barW + '" height="' + Math.max(3, mH).toFixed(1) + '" rx="4" fill="' + (isSel ? "rgba(16,185,129,0.44)" : "rgba(16,185,129,0.22)") + '" stroke="' + (isSel ? "#34D399" : "rgba(52,211,153,0.48)") + '" stroke-width="1" style="cursor:pointer" onclick="selectBankrollPoint(' + idx + ')"/>';
+          out += '<rect x="' + (cx + 2).toFixed(1) + '" y="' + uTop.toFixed(1) + '" width="' + barW + '" height="' + Math.max(3, uH).toFixed(1) + '" rx="4" fill="' + (isSel ? "rgba(167,139,250,0.44)" : "rgba(167,139,250,0.22)") + '" stroke="' + (isSel ? "#C4B5FD" : "rgba(167,139,250,0.48)") + '" stroke-width="1" style="cursor:pointer" onclick="selectBankrollPoint(' + idx + ')"/>';
+        } else {
+          const val = VB_CHART_SERIES === "main" ? ev.main_profit_u : ev.uni_profit_u;
+          const bTop = yForU(Math.max(0, val));
+          const bH = Math.abs(zeroY - yForU(val));
+          const isPos = val >= 0;
+          const fill = isPos
+            ? (isSel ? "rgba(16,185,129,0.40)" : "rgba(16,185,129,0.22)")
+            : (isSel ? "rgba(244,63,94,0.40)" : "rgba(244,63,94,0.22)");
+          const stroke = isPos ? (isSel ? "#34D399" : "rgba(52,211,153,0.52)") : "#FB7185";
+          out += '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + bTop.toFixed(1) + '" width="' + barW + '" height="' + Math.max(3, bH).toFixed(1) + '" rx="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.2" style="cursor:pointer" onclick="selectBankrollPoint(' + idx + ')"/>';
+          const ly = bH > 34 ? (bTop + 16) : (isPos ? (bTop - 7) : (bTop + bH + 12));
+          out += '<text x="' + cx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" fill="' + (isPos ? (isSel ? "#ECFDF5" : "#A7F3D0") : "#FDA4AF") + '" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">' + fmtSignedU(val) + '</text>';
+        }
       });
 
-      const showMain = VB_CHART_SERIES === "both" || VB_CHART_SERIES === "main";
-      const showUni = VB_CHART_SERIES === "both" || VB_CHART_SERIES === "unified";
-
-      if (showUni) {
-        const uPts = nodes.map((nd, i) => ({ x: xFor(i), y: yForBank(nd.cum_uni_bankroll_u) }));
-        const uPath = monotonePath(uPts);
-        const uArea = uPath + " L " + uPts[uPts.length - 1].x.toFixed(1) + " " + baseY + " L " + uPts[0].x.toFixed(1) + " " + baseY + " Z";
-        out += '<path d="' + uArea + '" fill="url(#vbUniGrad)"/>';
-        out += '<path d="' + uPath + '" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-dasharray="' + (VB_CHART_SERIES === "both" ? "5 3" : "none") + '" stroke-linecap="round"/>';
-        uPts.forEach((pt, i) => {
+      const drawCurve = (key, stroke, dotStroke, areaId, labelFill, dashed, labelDy) => {
+        const pts = nodes.map((nd, i) => ({ x: xFor(i), y: yForU(nd[key]), v: nd[key] }));
+        const path = monotonePath(pts);
+        out += '<path d="' + path + ' L ' + pts[pts.length - 1].x.toFixed(1) + ' ' + zeroY.toFixed(1) + ' L ' + pts[0].x.toFixed(1) + ' ' + zeroY.toFixed(1) + ' Z" fill="url(#' + areaId + ')"/>';
+        out += '<path d="' + path + '" fill="none" stroke="' + stroke + '" stroke-width="3" ' + (dashed ? 'stroke-dasharray="6 4" ' : '') + 'stroke-linecap="round"/>';
+        pts.forEach((pt, i) => {
           if (i === 0) {
-            out += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="3.5" fill="#A78BFA"/>';
+            out += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="3.8" fill="' + stroke + '"/>';
             return;
           }
           const idx = i - 1;
           const isSel = idx === VB_SELECTED_IDX;
-          out += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (isSel ? 5.5 : 4) + '" fill="#100D19" stroke="#A78BFA" stroke-width="2.4"/>';
-          if (idx === wagered.length - 1 || isSel) {
-            out += '<text x="' + (pt.x - (idx === wagered.length - 1 ? 6 : 0)).toFixed(1) + '" y="' + (pt.y - 10).toFixed(1) + '" text-anchor="' + (idx === wagered.length - 1 ? "end" : "middle") + '" fill="#DDD6FE" font-family="ui-monospace, monospace" font-size="10" font-weight="800">' + nodes[i].cum_uni_bankroll_u.toFixed(2) + 'u</text>';
+          out += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (isSel ? 6 : 4.5) + '" fill="#100D19" stroke="' + dotStroke + '" stroke-width="2.5" style="cursor:pointer" onclick="selectBankrollPoint(' + idx + ')"/>';
+          if (VB_CHART_SERIES !== "both" || idx === wagered.length - 1 || isSel) {
+            const txt = fmtSignedU(pt.v);
+            out += '<rect x="' + (pt.x - 28).toFixed(1) + '" y="' + (pt.y + labelDy - 11).toFixed(1) + '" width="56" height="15" rx="4" fill="#100D19" fill-opacity="0.9" stroke="' + dotStroke + '" stroke-opacity="0.45" stroke-width="0.8"/>';
+            out += '<text x="' + pt.x.toFixed(1) + '" y="' + (pt.y + labelDy).toFixed(1) + '" text-anchor="middle" fill="' + labelFill + '" font-family="ui-monospace, monospace" font-size="9.5" font-weight="800">' + txt + '</text>';
           }
         });
+      };
+
+      if (VB_CHART_SERIES === "unified") {
+        drawCurve("cum_uni_profit_u", "#10B981", "#34D399", "vbMainGrad", "#ECFDF5", false, -12);
+        if (legend) {
+          legend.innerHTML =
+            '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span>Total Profit / Bankroll</span>' +
+            '<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/30 border border-emerald-400/60 inline-block"></span>Single-Card Profit (+u)</span>';
+        }
+      } else if (VB_CHART_SERIES === "main") {
+        drawCurve("cum_main_profit_u", "#10B981", "#34D399", "vbMainGrad", "#ECFDF5", false, -12);
+        if (legend) {
+          legend.innerHTML =
+            '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span>Main Total Profit</span>' +
+            '<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/30 border border-emerald-400/60 inline-block"></span>Main Card Profit (+u)</span>';
+        }
+      } else {
+        drawCurve("cum_uni_profit_u", "#A78BFA", "#C4B5FD", "vbUniGrad", "#EDE9FE", true, -13);
+        drawCurve("cum_main_profit_u", "#10B981", "#34D399", "vbMainGrad", "#6EE7B7", false, 18);
+        if (legend) {
+          legend.innerHTML =
+            '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span>Main Singles</span>' +
+            '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t-2 border-dashed border-[#A78BFA] inline-block"></span>Unified (All Bets)</span>' +
+            '<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/25 border border-emerald-400/50 inline-block"></span>Card Profit Bars</span>';
+        }
       }
 
-      if (showMain) {
-        const mPts = nodes.map((nd, i) => ({ x: xFor(i), y: yForBank(nd.cum_main_bankroll_u) }));
-        const mPath = monotonePath(mPts);
-        const mArea = mPath + " L " + mPts[mPts.length - 1].x.toFixed(1) + " " + baseY + " L " + mPts[0].x.toFixed(1) + " " + baseY + " Z";
-        out += '<path d="' + mArea + '" fill="url(#vbMainGrad)"/>';
-        out += '<path d="' + mPath + '" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>';
-        mPts.forEach((pt, i) => {
-          if (i === 0) {
-            out += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="4" fill="#10B981"/>';
-            return;
-          }
-          const idx = i - 1;
-          const isSel = idx === VB_SELECTED_IDX;
-          out += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (isSel ? 6 : 4.5) + '" fill="#100D19" stroke="#34D399" stroke-width="2.5"/>';
-          if (idx === wagered.length - 1 || (isSel && !showUni)) {
-            const yOff = showUni ? 16 : -10;
-            out += '<text x="' + (pt.x - (idx === wagered.length - 1 ? 6 : 0)).toFixed(1) + '" y="' + (pt.y + yOff).toFixed(1) + '" text-anchor="' + (idx === wagered.length - 1 ? "end" : "middle") + '" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="10" font-weight="800">' + nodes[i].cum_main_bankroll_u.toFixed(2) + 'u</text>';
-          }
-        });
-      }
-
-      // X-axis labels + generous touch/click targets for every wagered card
       nodes.forEach((nd, i) => {
         const cx = xFor(i);
         const isSel = i > 0 && (i - 1) === VB_SELECTED_IDX;
-        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY + 17) + '" text-anchor="middle" fill="' + (isSel ? "#F5F3F8" : "#AAA3B5") + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="' + (isSel ? "800" : "600") + '">' + nd.short_name + '</text>';
-        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY + 31) + '" text-anchor="middle" fill="#6F6882" font-family="ui-monospace, monospace" font-size="9.5">' + nd.date_display.replace(", 2026", "").replace(", 2027", "") + '</text>';
+        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY + 18) + '" text-anchor="middle" fill="' + (isSel ? "#F5F3F8" : "#AAA3B5") + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="' + (isSel ? "800" : "600") + '">' + nd.short_name + '</text>';
+        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY + 32) + '" text-anchor="middle" fill="#6F6882" font-family="ui-monospace, monospace" font-size="9.5">' + nd.date_display.replace(", 2026", "").replace(", 2027", "") + '</text>';
         if (i > 0) {
-          out += '<rect x="' + (cx - 42).toFixed(1) + '" y="' + padT + '" width="84" height="' + (plotH + 34) + '" fill="transparent" style="cursor:pointer" onclick="selectBankrollPoint(' + (i - 1) + ')"/>';
+          out += '<rect x="' + (cx - 46).toFixed(1) + '" y="' + padT + '" width="92" height="' + (plotH + 36) + '" fill="transparent" style="cursor:pointer" onclick="selectBankrollPoint(' + (i - 1) + ')"/>';
         }
       });
     } else {
-      // Tab 2: Per-Card ROI % vs. 580-Fight OOS Backtest Benchmark (+17.25%)
+      // Tab 2: Unified Single-Axis ROI % (Bars = Single Card, Line = Cumulative All-Time, Dashed = OOS Benchmark)
       const oosRoi = Number(bh.oos_roi_pct || 17.25);
       const allRois = [oosRoi, 0];
-      wagered.forEach((e) => { allRois.push(e.main_roi_pct, e.uni_roi_pct); });
+      wagered.forEach((e) => { allRois.push(e.main_roi_pct, e.uni_roi_pct, e.cum_main_roi_pct, e.cum_uni_roi_pct); });
       const minR = Math.min(0, Math.floor((Math.min.apply(null, allRois) - 10) / 20) * 20);
-      const maxR = Math.max(120, Math.ceil((Math.max.apply(null, allRois) + 15) / 20) * 20);
+      const maxR = Math.max(120, Math.ceil((Math.max.apply(null, allRois) + 12) / 20) * 20);
       const spanR = Math.max(40, maxR - minR);
       const yForR = (v) => baseY - ((v - minR) / spanR) * plotH;
       const zeroY = yForR(0);
       const oosY = yForR(oosRoi);
+      const stepW = plotW / wagered.length;
+      const xFor = (idx) => padL + stepW * (idx + 0.5);
 
       for (let g = 0; g <= 4; g++) {
         const y = padT + (g / 4) * plotH;
         const tick = maxR - (g / 4) * spanR;
-        out += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="#251C36" stroke-width="1"/>';
-        out += '<text x="' + (padL - 8) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="#8F87A0" font-family="ui-monospace, monospace" font-size="10">' + (tick >= 0 ? "+" : "") + Math.round(tick) + '%</text>';
+        const isZero = Math.abs(tick) < 0.01;
+        out += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + (isZero ? "#3F3356" : "#241B35") + '" stroke-width="' + (isZero ? "1.5" : "1") + '"/>';
+        out += '<text x="' + (padL - 10) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" fill="#9A91AE" font-family="ui-monospace, monospace" font-size="10">' + (tick > 0 ? "+" : "") + Math.round(tick) + '%</text>';
       }
-      out += '<text x="' + padL + '" y="14" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">SINGLE-CARD ROI % (MAIN vs. UNIFIED)</text>';
+      out += '<text x="' + padL + '" y="15" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">ROI % (BARS = SINGLE CARD · LINE = CUMULATIVE)</text>';
 
-      // OOS +17.25% benchmark line
-      out += '<line x1="' + padL + '" y1="' + oosY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + oosY.toFixed(1) + '" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 4"/>';
-      out += '<rect x="' + (W - padR - 172) + '" y="' + (oosY - 19).toFixed(1) + '" width="170" height="16" rx="4" fill="#171321" stroke="#F59E0B" stroke-opacity="0.6"/>';
-      out += '<text x="' + (W - padR - 87) + '" y="' + (oosY - 8).toFixed(1) + '" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">OOS Benchmark: +' + oosRoi.toFixed(2) + '%</text>';
+      out += '<line x1="' + padL + '" y1="' + oosY.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + oosY.toFixed(1) + '" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="5 4" stroke-opacity="0.85"/>';
+      out += '<rect x="' + (W - padR - 150) + '" y="' + (oosY - 17).toFixed(1) + '" width="148" height="15" rx="4" fill="#171321" stroke="#F59E0B" stroke-opacity="0.55"/>';
+      out += '<text x="' + (W - padR - 76) + '" y="' + (oosY - 6.5).toFixed(1) + '" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, monospace" font-size="9" font-weight="700">OOS Benchmark: +' + oosRoi.toFixed(2) + '%</text>';
 
-      const stepW = plotW / wagered.length;
-      const bw = Math.min(34, Math.max(18, Math.floor(stepW * 0.22)));
+      const barW = Math.min(44, Math.max(20, Math.floor(stepW * 0.28)));
       wagered.forEach((ev, idx) => {
-        const cx = padL + stepW * (idx + 0.5);
+        const cx = xFor(idx);
         const isSel = idx === VB_SELECTED_IDX;
-        const mTop = Math.min(zeroY, yForR(ev.main_roi_pct));
-        const mH = Math.max(3, Math.abs(yForR(ev.main_roi_pct) - zeroY));
-        const uTop = Math.min(zeroY, yForR(ev.uni_roi_pct));
-        const uH = Math.max(3, Math.abs(yForR(ev.uni_roi_pct) - zeroY));
-
-        out += '<rect x="' + (cx - bw - 3).toFixed(1) + '" y="' + mTop.toFixed(1) + '" width="' + bw + '" height="' + mH.toFixed(1) + '" rx="4" fill="' + (isSel ? "#10B981" : "rgba(16,185,129,0.72)") + '" stroke="' + (isSel ? "#A7F3D0" : "none") + '" stroke-width="1.2" style="cursor:pointer" onclick="selectBankrollPoint(' + idx + ')"/>';
-        out += '<text x="' + (cx - bw / 2 - 3).toFixed(1) + '" y="' + (mTop - 5).toFixed(1) + '" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">' + fmtSignedPct(ev.main_roi_pct) + '</text>';
-
-        out += '<rect x="' + (cx + 3).toFixed(1) + '" y="' + uTop.toFixed(1) + '" width="' + bw + '" height="' + uH.toFixed(1) + '" rx="4" fill="' + (isSel ? "#8B5CF6" : "rgba(139,92,246,0.72)") + '" stroke="' + (isSel ? "#DDD6FE" : "none") + '" stroke-width="1.2" style="cursor:pointer" onclick="selectBankrollPoint(' + idx + ')"/>';
-        out += '<text x="' + (cx + bw / 2 + 3).toFixed(1) + '" y="' + (uTop - 5).toFixed(1) + '" text-anchor="middle" fill="#DDD6FE" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">' + fmtSignedPct(ev.uni_roi_pct) + '</text>';
-
-        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY + 17) + '" text-anchor="middle" fill="' + (isSel ? "#F5F3F8" : "#AAA3B5") + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="' + (isSel ? "800" : "600") + '">' + ev.short_name + '</text>';
-        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY + 31) + '" text-anchor="middle" fill="#6F6882" font-family="ui-monospace, monospace" font-size="9.5">' + ev.main_risked_u.toFixed(1) + 'u / ' + ev.uni_risked_u.toFixed(1) + 'u</text>';
+        const val = VB_CHART_SERIES === "main" ? ev.main_roi_pct : ev.uni_roi_pct;
+        const bTop = yForR(Math.max(0, val));
+        const bH = Math.abs(zeroY - yForR(val));
+        const isPos = val >= 0;
+        out += '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + bTop.toFixed(1) + '" width="' + barW + '" height="' + Math.max(3, bH).toFixed(1) + '" rx="5" fill="' + (isPos ? (isSel ? "rgba(16,185,129,0.38)" : "rgba(16,185,129,0.20)") : (isSel ? "rgba(244,63,94,0.38)" : "rgba(244,63,94,0.20)")) + '" stroke="' + (isPos ? (isSel ? "#34D399" : "rgba(52,211,153,0.5)") : "#FB7185") + '" stroke-width="1.2" style="cursor:pointer" onclick="selectBankrollPoint(' + idx + ')"/>';
+        out += '<text x="' + cx.toFixed(1) + '" y="' + (bH > 38 ? (bTop + 16) : (bTop - 6)).toFixed(1) + '" text-anchor="middle" fill="' + (isPos ? "#A7F3D0" : "#FDA4AF") + '" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700">' + fmtSignedPct(val) + '</text>';
       });
+
+      const key = VB_CHART_SERIES === "main" ? "cum_main_roi_pct" : "cum_uni_roi_pct";
+      const pts = wagered.map((e, i) => ({ x: xFor(i), y: yForR(e[key]), v: e[key] }));
+      out += '<path d="' + monotonePath(pts) + '" fill="none" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/>';
+      pts.forEach((pt, idx) => {
+        const isSel = idx === VB_SELECTED_IDX;
+        out += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + (isSel ? 6 : 4.5) + '" fill="#100D19" stroke="#C4B5FD" stroke-width="2.5" style="cursor:pointer" onclick="selectBankrollPoint(' + idx + ')"/>';
+        out += '<rect x="' + (pt.x - 27).toFixed(1) + '" y="' + (pt.y - 22).toFixed(1) + '" width="54" height="15" rx="4" fill="#100D19" fill-opacity="0.9" stroke="#C4B5FD" stroke-opacity="0.45" stroke-width="0.8"/>';
+        out += '<text x="' + pt.x.toFixed(1) + '" y="' + (pt.y - 11).toFixed(1) + '" text-anchor="middle" fill="#EDE9FE" font-family="ui-monospace, monospace" font-size="9.5" font-weight="800">' + fmtSignedPct(pt.v) + '</text>';
+      });
+
+      wagered.forEach((ev, idx) => {
+        const cx = xFor(idx);
+        const isSel = idx === VB_SELECTED_IDX;
+        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY + 18) + '" text-anchor="middle" fill="' + (isSel ? "#F5F3F8" : "#AAA3B5") + '" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="' + (isSel ? "800" : "600") + '">' + ev.short_name + '</text>';
+        out += '<text x="' + cx.toFixed(1) + '" y="' + (baseY + 32) + '" text-anchor="middle" fill="#6F6882" font-family="ui-monospace, monospace" font-size="9.5">' + ev.date_display.replace(", 2026", "").replace(", 2027", "") + '</text>';
+        out += '<rect x="' + (cx - stepW * 0.4).toFixed(1) + '" y="' + padT + '" width="' + (stepW * 0.8).toFixed(1) + '" height="' + (plotH + 36) + '" fill="transparent" style="cursor:pointer" onclick="selectBankrollPoint(' + idx + ')"/>';
+      });
+
+      if (legend) {
+        legend.innerHTML =
+          '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-[#A78BFA] inline-block"></span>Cumulative ROI %</span>' +
+          '<span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/30 border border-emerald-400/60 inline-block"></span>Single-Card ROI %</span>' +
+          '<span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 border-t border-dashed border-amber-400 inline-block"></span>OOS (+17.25%)</span>';
+      }
     }
 
     svg.innerHTML = out;
@@ -1642,12 +1699,14 @@ if (document.readyState === "loading") {
     // Update interactive card inspector strip
     if (detail) {
       const sel = wagered[VB_SELECTED_IDX];
-      const useUni = VB_CHART_SERIES === "unified";
-      const cardProf = useUni ? sel.uni_profit_u : sel.main_profit_u;
-      const cardRisk = useUni ? sel.uni_risked_u : sel.main_risked_u;
-      const cardRoi = useUni ? sel.uni_roi_pct : sel.main_roi_pct;
-      const cumBank = useUni ? sel.cum_uni_bankroll_u : sel.cum_main_bankroll_u;
-      const modeLbl = useUni ? "Unified" : "Main Singles";
+      const useMain = VB_CHART_SERIES === "main";
+      const cardProf = useMain ? sel.main_profit_u : sel.uni_profit_u;
+      const cardRisk = useMain ? sel.main_risked_u : sel.uni_risked_u;
+      const cardRoi = useMain ? sel.main_roi_pct : sel.uni_roi_pct;
+      const cumBank = useMain ? sel.cum_main_bankroll_u : sel.cum_uni_bankroll_u;
+      const cumProf = cumBank - bh.start_u;
+      const cumRoi = useMain ? sel.cum_main_roi_pct : sel.cum_uni_roi_pct;
+      const modeLbl = useMain ? "Main Singles" : "Unified";
       detail.innerHTML =
         '<div class="col-span-2 sm:col-span-1">' +
           '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Selected Card</div>' +
@@ -1655,24 +1714,24 @@ if (document.readyState === "loading") {
           '<div class="text-[10px] font-mono text-[#A78BFA] mt-0.5">' + sel.staking_regime + '</div>' +
         '</div>' +
         '<div>' +
-          '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">' + modeLbl + ' P&amp;L</div>' +
+          '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">' + modeLbl + ' Card Profit</div>' +
           '<div class="font-mono font-extrabold ' + (cardProf >= 0 ? 'text-emerald-400' : 'text-rose-400') + ' mt-0.5">' + fmtSignedU(cardProf) + '</div>' +
-          '<div class="text-[10px] font-mono text-[#AAA3B5]">' + fmtSignedUSD(cardProf * u) + '</div>' +
+          '<div class="text-[10px] font-mono text-[#AAA3B5]">' + fmtSignedUSD(cardProf * u) + ' (' + cardRisk.toFixed(2) + 'u)</div>' +
         '</div>' +
         '<div>' +
-          '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Units Risked</div>' +
-          '<div class="font-mono font-bold text-[#F5F3F8] mt-0.5">' + cardRisk.toFixed(2) + 'u</div>' +
-          '<div class="text-[10px] font-mono text-[#AAA3B5]">' + fmtUSD(cardRisk * u) + '</div>' +
+          '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Total Profit</div>' +
+          '<div class="font-mono font-extrabold text-emerald-300 mt-0.5">' + fmtSignedU(cumProf) + '</div>' +
+          '<div class="text-[10px] font-mono text-[#AAA3B5]">' + fmtSignedUSD(cumProf * u) + '</div>' +
         '</div>' +
         '<div>' +
-          '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Card ROI %</div>' +
-          '<div class="font-mono font-extrabold ' + (cardRoi >= 0 ? 'text-emerald-300' : 'text-rose-400') + ' mt-0.5">' + fmtSignedPct(cardRoi) + '</div>' +
-          '<div class="text-[10px] font-mono text-[#AAA3B5]">Conf: ' + sel.conf_record + '</div>' +
-        '</div>' +
-        '<div>' +
-          '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Cum. Bankroll</div>' +
-          '<div class="font-mono font-extrabold text-emerald-300 mt-0.5">' + cumBank.toFixed(2) + 'u</div>' +
+          '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Bankroll</div>' +
+          '<div class="font-mono font-extrabold text-[#F5F3F8] mt-0.5">' + cumBank.toFixed(2) + 'u</div>' +
           '<div class="text-[10px] font-mono text-[#AAA3B5]">' + fmtUSD(cumBank * u) + '</div>' +
+        '</div>' +
+        '<div>' +
+          '<div class="text-[10px] font-mono uppercase text-[#AAA3B5]">Card / Cum. ROI</div>' +
+          '<div class="font-mono font-extrabold text-[#C4B5FD] mt-0.5">' + fmtSignedPct(cardRoi) + ' <span class="text-[#8F87A0] font-normal">/ ' + fmtSignedPct(cumRoi) + '</span></div>' +
+          '<div class="text-[10px] font-mono text-[#AAA3B5]">Conf: ' + sel.conf_record + '</div>' +
         '</div>';
     }
   };
